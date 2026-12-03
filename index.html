@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คู่มือ SQL ภาษาไทยแบบโต้ตอบได้ (Interactive SQL Handbook)</title>
+  <title>คู่มือ SQL และ VBA กับ MS Access แบบโต้ตอบได้</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter, Prompt, Sarabun, JetBrains Mono -->
@@ -18,16 +18,6 @@
             sans: ['Inter', 'Sarabun', 'sans-serif'],
             display: ['Prompt', 'Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
-            }
           }
         }
       }
@@ -77,17 +67,17 @@
     .rotate-y-180 {
       transform: rotateY(180deg);
     }
-    /* SQL Syntax Highlighting */
-    .sql-kw { color: #93c5fd; font-weight: 600; }
-    .sql-fn { color: #fcd34d; font-weight: 500; }
-    .sql-str { color: #6ee7b7; }
-    .sql-num { color: #f9a8d4; }
-    .sql-cmt { color: #94a3b8; font-style: italic; }
+    /* Syntax Highlighting */
+    .code-kw { color: #93c5fd; font-weight: 600; }
+    .code-fn { color: #fcd34d; font-weight: 500; }
+    .code-str { color: #6ee7b7; }
+    .code-num { color: #f9a8d4; }
+    .code-cmt { color: #94a3b8; font-style: italic; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
 
-  <!-- Toast Notification Banner (Replaces alert) -->
+  <!-- Toast Notification Banner -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none max-w-[90vw]">
     <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slate-700">
       <span id="toast-icon" class="text-emerald-400">✓</span>
@@ -97,30 +87,34 @@
 
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <!-- Brand / Title -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand & Home Button -->
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-code font-bold text-lg shadow-xs shrink-0">
-            SQL
-          </div>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="openSuite('cover')" class="w-10 h-10 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center font-code font-bold text-sm shadow-xs shrink-0 transition" title="กลับไปที่หน้าปกหลัก">
+            HUB
+          </button>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">คู่มือ SQL ภาษาไทยแบบโต้ตอบ</h1>
-            <p class="text-xs text-slate-500 truncate">มาตรฐาน • เปรียบเทียบค่าย • คำอ่านไทย • อ่านไทย เสียงชายไทย</p>
+            <div class="flex items-center gap-2">
+              <h1 id="headerTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">ศูนย์รวมคู่มือ SQL & VBA กับ MS Access</h1>
+              <button type="button" onclick="openSuite('cover')" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
+                🏠 หน้าปกหลัก
+              </button>
+            </div>
+            <p id="headerSubtitle" class="text-xs text-slate-500 truncate">เลือกชุดคู่มือที่ต้องการใช้งาน • อ่านไทย เสียงชายไทย (th-TH)</p>
           </div>
         </div>
 
         <!-- Mobile Speed Toggle -->
-        <div class="flex md:hidden items-center gap-1 bg-slate-100 p-1 rounded-2xl border border-slate-200 shrink-0">
-          <span class="text-xs text-slate-500 pl-1">เสียง:</span>
-          <button type="button" onclick="setSpeechRate(1.0)" id="rate-btn-m-1" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1.0x</button>
-          <button type="button" onclick="setSpeechRate(0.7)" id="rate-btn-m-07" class="px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition">0.7x</button>
+        <div class="flex lg:hidden items-center gap-1 bg-slate-100 p-1 rounded-2xl border border-slate-200 shrink-0">
+          <button type="button" onclick="setSpeechRate(1.0)" id="rate-m-1" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1.0x</button>
+          <button type="button" onclick="setSpeechRate(0.7)" id="rate-m-07" class="px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition">0.7x</button>
         </div>
       </div>
 
-      <!-- Search Bar, Male Voice Picker, Test Button & Speed Toggle -->
+      <!-- Search, Male Voice Picker, Test Button & Speed Toggle -->
       <div class="flex flex-wrap items-center gap-2">
-        <div class="relative flex-1 min-w-[160px] sm:w-56">
+        <div class="relative flex-1 min-w-[155px] sm:w-52">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
@@ -128,30 +122,27 @@
             type="text"
             id="globalSearch"
             oninput="handleGlobalSearch(this.value)"
-            placeholder="ค้นหาคำสั่ง SQL, คำอ่าน..."
+            placeholder="ค้นหาคำสั่ง, คำอ่าน, VBA..."
             class="w-full pl-9 pr-8 py-2 text-sm bg-slate-100 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition"
           />
           <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold p-1">✕</button>
         </div>
 
-        <!-- Thai Male Voice Selector -->
         <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-2xl border border-slate-200 text-xs">
           <span class="font-semibold text-slate-700 whitespace-nowrap">🎙️ เสียงชายไทย:</span>
-          <select id="thaiVoiceSelect" onchange="handleManualVoiceChange(this.value)" aria-label="เลือกเสียงอ่านภาษาไทยชาย" class="max-w-[155px] bg-white border border-slate-300 rounded-xl px-2 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:border-indigo-500">
+          <select id="thaiVoiceSelect" onchange="handleManualVoiceChange(this.value)" aria-label="เลือกเสียงอ่านภาษาไทยชาย" class="max-w-[150px] bg-white border border-slate-300 rounded-xl px-2 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:border-indigo-500">
             <option value="auto">อัตโนมัติ (เน้นเสียงชายไทย)</option>
           </select>
         </div>
 
-        <!-- Test Male Voice Button -->
         <button type="button" onclick="testMaleVoice()" class="px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold shadow-xs transition shrink-0">
           ▶ ทดสอบเสียงผู้ชาย
         </button>
 
-        <!-- Desktop Speech Rate Control -->
-        <div class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200 shrink-0" title="ปรับความเร็วเสียงอ่านไทย • เสียงชายไทย">
+        <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200 shrink-0" title="ปรับความเร็วเสียงอ่านไทย • เสียงชายไทย">
           <span class="text-xs font-medium text-slate-600 pl-2">ความเร็ว:</span>
-          <button type="button" onclick="setSpeechRate(1.0)" id="rate-btn-d-1" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition">1.0x ปกติ</button>
-          <button type="button" onclick="setSpeechRate(0.7)" id="rate-btn-d-07" class="px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition">0.7x ช้า</button>
+          <button type="button" onclick="setSpeechRate(1.0)" id="rate-d-1" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition">1.0x ปกติ</button>
+          <button type="button" onclick="setSpeechRate(0.7)" id="rate-d-07" class="px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition">0.7x ช้า</button>
         </div>
       </div>
     </div>
@@ -162,29 +153,61 @@
         <span>🎙️</span>
         <span id="voiceStatusText">อ่านไทย • เสียงชายไทย: กำลังตรวจสอบเสียง th-TH ในระบบ...</span>
       </div>
-      <span class="text-slate-500">ระบบจัดลำดับเสียงผู้ชายภาษาไทย (th-TH) เป็นหลัก</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openSuite('cover')" class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+          🏠 หน้าปกหลัก
+        </button>
+        <span class="text-slate-500">ระบบจัดลำดับเสียงผู้ชายภาษาไทย (th-TH) เป็นหลัก</span>
+      </div>
     </div>
 
-    <!-- Chapter Navigation Tabs -->
-    <nav class="max-w-6xl mx-auto px-3 sm:px-6 overflow-x-auto">
-      <div class="flex space-x-1.5 pb-2.5 pt-1 min-w-max" id="navTabs">
-        <button type="button" onclick="switchTab('ch1')" data-tab="ch1" class="tab-btn active px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs">
+    <!-- Suite 1 Navigation (SQL) -->
+    <nav id="sqlSubNav" class="hidden max-w-6xl mx-auto px-3 sm:px-6 overflow-x-auto border-t border-slate-100 bg-slate-50/70">
+      <div class="flex items-center space-x-1.5 py-2 min-w-max">
+        <button type="button" onclick="openSuite('cover')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+          ← หน้าปกหลัก
+        </button>
+        <button type="button" onclick="switchSqlTab('ch1')" data-sql-tab="ch1" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs">
           <span>📘</span> บทที่ 1: มาตรฐาน SQL
         </button>
-        <button type="button" onclick="switchTab('ch2')" data-tab="ch2" class="tab-btn px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
-          <span>⚖️</span> บทที่ 2: เปรียบเทียบค่ายฐานข้อมูล
+        <button type="button" onclick="switchSqlTab('ch2')" data-sql-tab="ch2" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          <span>⚖️</span> บทที่ 2: เปรียบเทียบค่าย
         </button>
-        <button type="button" onclick="switchTab('ch3')" data-tab="ch3" class="tab-btn px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
-          <span>💻</span> บทที่ 3: ตัวอย่างคำสั่งพื้นฐาน
+        <button type="button" onclick="switchSqlTab('ch3')" data-sql-tab="ch3" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          <span>💻</span> บทที่ 3: คำสั่งพื้นฐาน
         </button>
-        <button type="button" onclick="switchTab('ch4')" data-tab="ch4" class="tab-btn px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+        <button type="button" onclick="switchSqlTab('ch4')" data-sql-tab="ch4" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
           <span>📊</span> บทที่ 4: GROUP BY & HAVING
         </button>
-        <button type="button" onclick="switchTab('ch5')" data-tab="ch5" class="tab-btn px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
-          <span>🪟</span> บทที่ 5: Access Query Wizards
+        <button type="button" onclick="switchSqlTab('ch5')" data-sql-tab="ch5" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          <span>🪟</span> บทที่ 5: Access Wizards
         </button>
-        <button type="button" onclick="switchTab('flashcards')" data-tab="flashcards" class="tab-btn px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
-          <span>🗂️</span> โหมดฝึกทบทวน (Flashcards)
+        <button type="button" onclick="switchSqlTab('flashcards')" data-sql-tab="flashcards" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
+          <span>🗂️</span> Flashcards
+        </button>
+      </div>
+    </nav>
+
+    <!-- Suite 2 Navigation (VBA + MS Access) -->
+    <nav id="vbaSubNav" class="hidden max-w-6xl mx-auto px-3 sm:px-6 overflow-x-auto border-t border-slate-100 bg-slate-50/70">
+      <div class="flex items-center space-x-1.5 py-2 min-w-max">
+        <button type="button" onclick="openSuite('cover')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+          ← หน้าปกหลัก
+        </button>
+        <button type="button" onclick="switchVbaSection('connect')" data-vba-sec="connect" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs">
+          <span>🔌</span> 1. เชื่อมต่อ (Connect)
+        </button>
+        <button type="button" onclick="switchVbaSection('query')" data-vba-sec="query" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          <span>🔎</span> 2. ดึงข้อมูล (Query)
+        </button>
+        <button type="button" onclick="switchVbaSection('crud')" data-vba-sec="crud" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          <span>🛠️</span> 3. CRUD พื้นฐาน
+        </button>
+        <button type="button" onclick="switchVbaSection('params')" data-vba-sec="params" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          <span>🛡️</span> 4. Parameterized (กัน Injection & วันที่)
+        </button>
+        <button type="button" onclick="switchVbaSection('addevent')" data-vba-sec="addevent" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          <span>📅</span> 5. ฟังก์ชัน addEvent
         </button>
       </div>
     </nav>
@@ -195,7 +218,7 @@
     <div class="bg-white rounded-2xl border border-indigo-200 shadow-xs p-4 sm:p-5">
       <div class="flex items-center justify-between gap-2 mb-4">
         <h2 class="text-base sm:text-lg font-bold text-indigo-900 flex items-center gap-2">
-          <span>🔍</span> ผลการค้นหาคำศัพท์และคำสั่ง (<span id="searchCount">0</span> รายการ)
+          <span>🔍</span> ผลการค้นหา (<span id="searchCount">0</span> รายการ)
         </h2>
         <button type="button" onclick="clearSearch()" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold px-3 py-1.5 rounded-xl bg-indigo-50">ปิดการค้นหา</button>
       </div>
@@ -206,564 +229,705 @@
   <!-- Main Content Container -->
   <main id="mainContent" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
 
-    <!-- ==================== CHAPTER 1 ==================== -->
-    <div id="tab-ch1" class="tab-content space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-          บทที่ 1 • ANSI/ISO SQL Standard
-        </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">SQL เป็นมาตรฐานกลาง — แต่ทำไมจึงมีความแตกต่าง?</h2>
-        <p class="text-slate-600 text-sm sm:text-base mb-5">
-          ทำความเข้าใจประโยคเกี่ยวกับมาตรฐานของภาษา SQL พร้อมฝึกอ่านออกเสียงทีละประโยคและเรียนรู้คำศัพท์สำคัญ
-        </p>
-
-        <div class="space-y-4">
-          <!-- Sentence 1 -->
-          <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 hover:border-indigo-300 transition">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div class="space-y-1.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">ประโยคที่ 1 • หัวข้อหลัก</span>
-                <p class="font-code text-base sm:text-lg font-semibold text-slate-900">"SQL is a Standard - BUT...."</p>
-                <p class="text-sm sm:text-base font-semibold text-indigo-700">
-                  🗣️ คำอ่าน: <span class="bg-indigo-100/70 px-2 py-0.5 rounded-xl">เอส-คิว-แอล อิส อะ สแตน-ดาร์ด - บัท....</span>
-                  <span class="text-xs font-normal text-slate-500 block sm:inline sm:ml-1">(บางคนอ่าน SQL ว่า "ซี-เควล" ก็ได้)</span>
-                </p>
-                <p class="text-sm sm:text-base text-slate-700">
-                  📖 <strong>คำแปล:</strong> SQL เป็นมาตรฐานกลาง - แต่ว่า....
-                </p>
-              </div>
-              <button type="button" onclick="speakThai('เอส-คิว-แอล อิส อะ สแตน-ดาร์ด - บัท')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-xs transition">
-                🔊 อ่านไทย • เสียงชายไทย
-              </button>
-            </div>
+    <!-- ==================== หน้าปกหลัก (COVER HUB) ==================== -->
+    <section id="suite-cover" class="suite-view space-y-8">
+      <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg border border-indigo-700/60 relative overflow-hidden">
+        <div class="max-w-3xl space-y-4 relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold backdrop-blur-xs">
+            <span>📚</span> คลังคู่มือการเรียนรู้แบบโต้ตอบ • Interactive Learning Hub
           </div>
-
-          <!-- Sentence 2 -->
-          <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 hover:border-indigo-300 transition">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div class="space-y-1.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">ประโยคที่ 2 • ความหลากหลายของเวอร์ชัน</span>
-                <p class="font-code text-base sm:text-lg font-semibold text-slate-900">"Although SQL is an ANSI/ISO standard, there are different versions of the SQL language."</p>
-                <p class="text-sm sm:text-base font-semibold text-indigo-700">
-                  🗣️ คำอ่าน: <span class="bg-indigo-100/70 px-2 py-0.5 rounded-xl leading-relaxed">ออล-โด เอส-คิว-แอล อิส แอน แอน-ซี / ไอ-เอส-โอ สแตน-ดาร์ด, แดร์ อาร์ ดิฟ-เฟอ-เรินท์ เวอร์-ชันส์ ออฟ เดอะ เอส-คิว-แอล แลง-เกวจ</span>
-                </p>
-                <p class="text-sm sm:text-base text-slate-700">
-                  📖 <strong>คำแปล:</strong> ถึงแม้ SQL จะเป็นมาตรฐานของ ANSI/ISO แต่ภาษา SQL ก็มีแยกย่อยออกเป็นหลายเวอร์ชัน (แตกต่างกันไปตามแต่ละค่าย)
-                </p>
-              </div>
-              <button type="button" onclick="speakThai('ออล-โด เอส-คิว-แอล อิส แอน แอน-ซี ไอ-เอส-โอ สแตน-ดาร์ด, แดร์ อาร์ ดิฟ-เฟอ-เรินท์ เวอร์-ชันส์ ออฟ เดอะ เอส-คิว-แอล แลง-เกวจ')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-xs transition">
-                🔊 อ่านไทย • เสียงชายไทย
-              </button>
-            </div>
-          </div>
-
-          <!-- Sentence 3 -->
-          <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 hover:border-indigo-300 transition">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div class="space-y-1.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">ประโยคที่ 3 • จุดร่วมที่เป็นมาตรฐานเดียวกัน</span>
-                <p class="font-code text-base sm:text-lg font-semibold text-slate-900">"However, to be compliant with the ANSI standard, they all support at least the major commands (such as SELECT, UPDATE, DELETE, INSERT, WHERE) in a similar manner."</p>
-                <p class="text-sm sm:text-base font-semibold text-indigo-700">
-                  🗣️ คำอ่าน: <span class="bg-indigo-100/70 px-2 py-0.5 rounded-xl leading-relaxed">ฮาว-เอฟ-เวอร์, ทู บี คอม-ไพล-แอนท์ วิธ เดอะ แอน-ซี สแตน-ดาร์ด, เด ออล ซัพ-พอร์ท แอท ลีสท์ เดอะ เม-เจอร์ คอม-มานด์ส (ซัช แอส ซี-เล็คท์, อัป-เดท, ดี-ลีท, อิน-เสิร์ท, แวร์) อิน อะ ซิ-มิ-ลาร์ แมน-เนอร์</span>
-                </p>
-                <p class="text-sm sm:text-base text-slate-700">
-                  📖 <strong>คำแปล:</strong> อย่างไรก็ตาม เพื่อให้เป็นไปตามมาตรฐาน ANSI ฐานข้อมูลทุกตัวจะรองรับคำสั่งหลัก ๆ (เช่น SELECT, UPDATE, DELETE, INSERT, WHERE) ในรูปแบบที่คล้ายคลึงกันเป็นอย่างน้อย
-                </p>
-              </div>
-              <button type="button" onclick="speakThai('ฮาว-เอฟ-เวอร์, ทู บี คอม-ไพล-แอนท์ วิธ เดอะ แอน-ซี สแตน-ดาร์ด, เด ออล ซัพ-พอร์ท แอท ลีสท์ เดอะ เม-เจอร์ คอม-มานด์ส ซัช แอส ซี-เล็คท์, อัป-เดท, ดี-ลีท, อิน-เสิร์ท, แวร์ อิน อะ ซิ-มิ-ลาร์ แมน-เนอร์')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-xs transition">
-                🔊 อ่านไทย • เสียงชายไทย
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Reasons Why SQL Dialects Exist -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <h3 class="text-lg font-bold text-slate-900 mb-3">ทำไมถึงมี "BUT..." ทั้งที่เป็นมาตรฐาน ANSI/ISO? (SQL Dialects)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
-            <div class="font-bold text-amber-900 mb-1">1. มาตรฐานกำหนดแค่ "แกนกลาง"</div>
-            <p class="text-sm text-amber-800">ANSI/ISO วางโครงสร้างหลักไว้ แต่ไม่ได้ห้ามผู้สร้างฐานข้อมูลอย่าง MySQL, PostgreSQL, SQL Server หรือ Oracle เพิ่มคำสั่งเฉพาะตัวเพื่อประสิทธิภาพ</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
-            <div class="font-bold text-sky-900 mb-1">2. ประวัติศาสตร์และการพัฒนาแยกกัน</div>
-            <p class="text-sm text-sky-800">แต่ละระบบพัฒนาฟีเจอร์ใหม่ ๆ (เช่น JSON, Window Functions, Auto-increment, Date/Time) ในช่วงเวลาและรูปแบบที่ต่างกัน</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-            <div class="font-bold text-emerald-900 mb-1">3. ฟีเจอร์เสริมนอกเหนือจาก CRUD</div>
-            <p class="text-sm text-emerald-800">คำสั่งหลักอย่าง SELECT, INSERT, UPDATE, DELETE, WHERE คล้ายกันจนย้ายระบบได้ไม่ยาก แต่พอลึกขึ้นจะเริ่มเจอคำสั่งเฉพาะค่าย</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Chapter 1 Vocabulary Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-5 border-b border-slate-200">
-          <h3 class="text-lg font-bold text-slate-900">ตารางคำศัพท์สำคัญจากบทที่ 1</h3>
-          <p class="text-xs sm:text-sm text-slate-500">กดปุ่มเพื่อฟังการอ่านคำอ่านภาษาไทยด้วยเสียงชายไทย</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
-                <th class="py-3 px-4 font-semibold">คำศัพท์ภาษาอังกฤษ</th>
-                <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
-                <th class="py-3 px-4 font-semibold">ความหมาย</th>
-                <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
-              </tr>
-            </thead>
-            <tbody id="ch1-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== CHAPTER 2 ==================== -->
-    <div id="tab-ch2" class="tab-content hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-          บทที่ 2 • SQL Dialects Comparison
-        </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ความแตกต่างระหว่างค่ายฐานข้อมูล (SQL Dialects)</h2>
-        <p class="text-slate-600 text-sm sm:text-base mb-5">
-          เลือกค่ายฐานข้อมูลด้านล่างเพื่อดูรูปแบบการเขียนคำสั่งทั้ง 4 หมวดหมู่ยอดนิยม พร้อมคำอ่านออกเสียงและความหมายเปรียบเทียบกันแบบชัดเจน
-        </p>
-
-        <div class="flex flex-wrap gap-2 mb-6" id="dialectSelector">
-          <button type="button" onclick="selectDialect('all')" data-dialect="all" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition">
-            🔍 เปรียบเทียบทุกค่าย
-          </button>
-          <button type="button" onclick="selectDialect('ansi')" data-dialect="ansi" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            🏛️ ANSI Standard
-          </button>
-          <button type="button" onclick="selectDialect('mysql')" data-dialect="mysql" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            🐬 MySQL
-          </button>
-          <button type="button" onclick="selectDialect('postgres')" data-dialect="postgres" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            🐘 PostgreSQL
-          </button>
-          <button type="button" onclick="selectDialect('mssql')" data-dialect="mssql" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            🪟 SQL Server (T-SQL)
-          </button>
-          <button type="button" onclick="selectDialect('oracle')" data-dialect="oracle" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            🔴 Oracle
-          </button>
-        </div>
-
-        <div id="dialectCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-5 border-b border-slate-200">
-          <h3 class="text-lg font-bold text-slate-900">ตารางคำอ่านภาษาไทยและความหมายของคำสั่งเสริมในบทที่ 2</h3>
-          <p class="text-xs sm:text-sm text-slate-500">รวบรวมคำอ่านออกเสียงภาษาไทยของฟังก์ชันและคีย์เวิร์ดเฉพาะค่าย (อ่านไทย • เสียงชายไทย)</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
-                <th class="py-3 px-4 font-semibold">คำสั่ง / ฟังก์ชัน SQL</th>
-                <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
-                <th class="py-3 px-4 font-semibold">ความหมาย</th>
-                <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
-              </tr>
-            </thead>
-            <tbody id="ch2-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== CHAPTER 3 ==================== -->
-    <div id="tab-ch3" class="tab-content hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-          บทที่ 3 • Practical SQL Examples
-        </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างคำสั่งพื้นฐานและการใช้งานจริง</h2>
-        <p class="text-slate-600 text-sm sm:text-base">
-          สมมติว่าเรามีตารางพนักงาน <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg text-indigo-700 font-semibold">employees</code> ที่มีคอลัมน์ <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">id</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">name</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">department</code> และ <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">salary</code>
-        </p>
-      </div>
-
-      <div id="ch3-examples-container" class="space-y-5"></div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-5 border-b border-slate-200">
-          <h3 class="text-lg font-bold text-slate-900">ตารางคำอ่านภาษาไทยและความหมายของคำสั่งในบทที่ 3</h3>
-          <p class="text-xs sm:text-sm text-slate-500">ฝึกฟังคำอ่านภาษาไทยคำสั่ง CRUD, ORDER BY, DESC, INSERT, UPDATE, DELETE ด้วยเสียงชายไทย</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
-                <th class="py-3 px-4 font-semibold">คำสั่ง / วลี SQL</th>
-                <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
-                <th class="py-3 px-4 font-semibold">ความหมาย</th>
-                <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
-              </tr>
-            </thead>
-            <tbody id="ch3-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== CHAPTER 4 ==================== -->
-    <div id="tab-ch4" class="tab-content hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-          บทที่ 4 • Aggregation & Filtering Groups
-        </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">เจาะลึกคำสั่งสรุปข้อมูล: GROUP BY และ HAVING</h2>
-        <p class="text-slate-600 text-sm sm:text-base mb-4">
-          ใช้สำหรับสรุปรายงานแยกตามกลุ่ม เช่น นับจำนวนพนักงานและรวมเงินเดือนแยกตามแผนก โดยคัดกรองเฉพาะแผนกที่มีพนักงานตั้งแต่ 3 คนขึ้นไป
-        </p>
-
-        <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 text-slate-100 shadow-inner">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/80">
-            <span class="text-xs font-code text-slate-400">query_department_summary.sql</span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="speakThai('ซี-เล็คท์ ดิ-พาร์ท-เม้นท์, เคานท์ สตาร์ แอส โท-เทิล สตาฟ, ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ กรุ๊ป บาย ดิ-พาร์ท-เม้นท์ แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
-                🔊 อ่านไทย • เสียงชายไทยทั้งชุด
-              </button>
-              <button type="button" onclick="copyCode(`SELECT\n  department,\n  COUNT(*) AS total_staff,\n  SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 3;`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600 transition">
-                📋 คัดลอกโค้ด
-              </button>
-            </div>
-          </div>
-          <pre class="text-sm sm:text-base leading-relaxed overflow-x-auto"><span class="sql-kw">SELECT</span>
-  department,
-  <span class="sql-fn">COUNT</span>(*) <span class="sql-kw">AS</span> total_staff,
-  <span class="sql-fn">SUM</span>(salary) <span class="sql-kw">AS</span> total_salary
-<span class="sql-kw">FROM</span> employees
-<span class="sql-kw">GROUP BY</span> department
-<span class="sql-kw">HAVING</span> <span class="sql-fn">COUNT</span>(*) &gt;= <span class="sql-num">3</span>;</pre>
-        </div>
-      </div>
-
-      <!-- Line-by-line Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-5 border-b border-slate-200">
-          <h3 class="text-lg font-bold text-slate-900">ตารางวิเคราะห์คำอ่านออกเสียงและความหมายทีละบรรทัด</h3>
-          <p class="text-xs sm:text-sm text-slate-500">กดปุ่มในแต่ละบรรทัดเพื่อฟังคำอ่านภาษาไทยด้วยเสียงชายไทย</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
-                <th class="py-3 px-4 font-semibold">บรรทัดคำสั่ง SQL</th>
-                <th class="py-3 px-4 font-semibold">คำอ่านออกเสียงภาษาไทย</th>
-                <th class="py-3 px-4 font-semibold">คำอธิบายการทำงาน</th>
-                <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
-              </tr>
-            </thead>
-            <tbody id="ch4-line-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Interactive GROUP BY & HAVING Simulator -->
-      <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-xs p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">
-              🧪 ห้องทดลองจำลองผลลัพธ์ (Interactive Sandbox)
-            </span>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-900">ทดลองปรับเงื่อนไข HAVING และข้อมูลพนักงานแบบเรียลไทม์</h3>
-          </div>
-          <button type="button" onclick="resetSimulator()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-            ↺ รีเซ็ตข้อมูลเริ่มต้น
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100">
-          <div class="lg:col-span-6 flex flex-col justify-center">
-            <label for="havingThreshold" class="text-sm font-bold text-indigo-950 mb-1.5 flex items-center justify-between">
-              <span>ปรับเงื่อนไขกรองกลุ่ม: <code class="bg-white px-2 py-0.5 rounded-lg border border-indigo-200 text-indigo-700">HAVING COUNT(*) &gt;= <span id="thresholdVal">3</span></code></span>
-            </label>
-            <div class="flex items-center gap-3">
-              <input type="range" id="havingThreshold" min="1" max="5" value="3" oninput="updateSimulator()" class="w-full accent-indigo-600 cursor-pointer" />
-              <span class="w-10 text-center font-code font-bold text-indigo-700 bg-white border border-indigo-200 rounded-xl py-1" id="thresholdBadge">3</span>
-            </div>
-            <p class="text-xs text-slate-600 mt-1.5">เลื่อนแถบเพื่อเปลี่ยนจำนวนพนักงานขั้นต่ำต่อแผนก แล้วสังเกตผลลัพธ์ทางด้านขวา</p>
-          </div>
-
-          <div class="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-indigo-200/80 pt-3 lg:pt-0 lg:pl-4">
-            <div class="text-sm font-bold text-indigo-950 mb-2">เพิ่มพนักงานจำลองเข้าตาราง <code class="text-xs">employees</code></div>
-            <div class="flex flex-wrap sm:flex-nowrap gap-2">
-              <input type="text" id="simName" placeholder="ชื่อ (เช่น Niran)" class="flex-1 min-w-[100px] px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500" />
-              <select id="simDept" class="px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500">
-                <option value="ROUTER">ROUTER</option>
-                <option value="QA">QA</option>
-                <option value="MAINTENANCE">MAINTENANCE</option>
-              </select>
-              <input type="number" id="simSalary" value="25000" step="1000" min="10000" class="w-28 px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500" />
-              <button type="button" onclick="addSimEmployee()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shrink-0 transition">
-                + เพิ่ม
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-6 border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
-            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700 uppercase">ตารางข้อมูลดิบ: employees (<span id="rawEmpCount">9</span> แถว)</span>
-              <span class="text-xs text-slate-500">กด ✕ เพื่อลบแถว</span>
-            </div>
-            <div class="overflow-y-auto max-h-64">
-              <table class="w-full text-left text-sm">
-                <thead class="bg-slate-50 text-slate-600 text-xs border-b border-slate-200 sticky top-0">
-                  <tr>
-                    <th class="py-2 px-3">id</th>
-                    <th class="py-2 px-3">name</th>
-                    <th class="py-2 px-3">department</th>
-                    <th class="py-2 px-3 text-right">salary</th>
-                    <th class="py-2 px-2 text-center">ลบ</th>
-                  </tr>
-                </thead>
-                <tbody id="simRawTbody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 border-2 border-emerald-200 bg-emerald-50/20 rounded-2xl overflow-hidden flex flex-col">
-            <div class="bg-emerald-100/80 px-4 py-2.5 border-b border-emerald-200 flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-900 uppercase">ผลลัพธ์จากการรันคำสั่ง (Query Result)</span>
-              <span class="text-xs font-semibold text-emerald-800" id="simResultStatus">ผ่านเกณฑ์ 2 แผนก</span>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between">
-              <div class="overflow-x-auto bg-white rounded-xl border border-emerald-200">
-                <table class="w-full text-left text-sm">
-                  <thead class="bg-emerald-600 text-white text-xs">
-                    <tr>
-                      <th class="py-2.5 px-3 font-code">department</th>
-                      <th class="py-2.5 px-3 font-code text-right">total_staff</th>
-                      <th class="py-2.5 px-3 font-code text-right">total_salary</th>
-                    </tr>
-                  </thead>
-                  <tbody id="simResultTbody" class="divide-y divide-slate-200 font-code"></tbody>
-                </table>
-              </div>
-              <div id="simFilteredNote" class="mt-3 text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-slate-200"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <h3 class="text-lg font-bold text-slate-900 mb-3">⚠️ ข้อควรระวังและจุดที่มักสับสนเวลาใช้งานจริง</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
-            <div class="font-bold text-rose-900 mb-1">1. กฎเหล็กของ GROUP BY</div>
-            <p class="text-sm text-rose-800">
-              คอลัมน์ที่อยู่ใน <code>SELECT</code> (ที่ไม่ใช่ฟังก์ชันรวมอย่าง <code>COUNT</code> หรือ <code>SUM</code>) <strong>จะต้องระบุใน <code>GROUP BY</code> ด้วยเสมอ</strong> มิฉะนั้นฐานข้อมูลจะแจ้ง Error เพราะไม่รู้ว่าจะนำค่าของแถวไหนมาแสดงต่อ 1 กลุ่ม
-            </p>
-          </div>
-          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-            <div class="font-bold text-indigo-900 mb-1">2. ความต่างระหว่าง WHERE กับ HAVING</div>
-            <ul class="text-sm text-indigo-800 list-disc pl-4 space-y-1">
-              <li><strong>WHERE:</strong> กรอง "ข้อมูลดิบแต่ละแถว" <em>ก่อน</em> จัดกลุ่ม (วางไว้หน้า <code>GROUP BY</code> เช่น <code>WHERE salary &gt; 15000</code>)</li>
-              <li><strong>HAVING:</strong> กรอง "ผลลัพธ์ของกลุ่ม" <em>หลัง</em> จัดกลุ่มและคำนวณเสร็จแล้ว (วางไว้หลัง <code>GROUP BY</code>)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== CHAPTER 5: MS ACCESS NEW QUERY WIZARDS ==================== -->
-    <div id="tab-ch5" class="tab-content hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold mb-3">
-          บทที่ 5 • Microsoft Access Query Wizards
-        </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวช่วยสร้างคำสั่งใน Microsoft Access (New Query Wizards)</h2>
-        <p class="text-slate-600 text-sm sm:text-base">
-          เมื่อกดสร้าง Query ใหม่ในโปรแกรม <strong>Microsoft Access</strong> จะปรากฏหน้าต่าง <strong>New Query</strong> ที่มีตัวช่วยสำเร็จรูป 4 รูปแบบ คลิกเลือกแต่ละรายการในหน้าต่างจำลองด้านล่างเพื่อดูคำอธิบาย คำอ่านไทย คำแปล และโครงสร้าง SQL ที่เทียบเท่ากันครับ
-        </p>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-            <span>🖥️</span> จำลองหน้าต่าง New Query ใน Microsoft Access (คลิกเลือกแต่ละรายการได้)
-          </h3>
-          <span class="text-xs text-slate-500">เลือกหัวข้อทางขวาเพื่อเปลี่ยนคำอธิบายและโค้ด SQL</span>
-        </div>
-
-        <div class="max-w-3xl mx-auto rounded-2xl border-2 border-slate-400 bg-[#f0f0f0] shadow-md overflow-hidden select-none">
-          <div class="bg-white border-b border-slate-300 px-3.5 py-2 flex items-center justify-between text-slate-800">
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded-xs bg-amber-500 inline-block"></span>
-              <span class="text-sm font-semibold">New Query</span>
-            </div>
-            <div class="flex items-center gap-3 text-slate-500 text-sm font-bold">
-              <span title="Help">?</span>
-              <span title="Close">✕</span>
-            </div>
-          </div>
-
-          <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-            <div class="md:col-span-5 flex flex-col justify-between space-y-3">
-              <div id="accessWizardVisual" class="h-36 sm:h-40 rounded-xl border border-amber-500/80 bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 p-3 flex items-center justify-center shadow-inner relative overflow-hidden"></div>
-              <div class="bg-white/90 rounded-xl p-3 border border-slate-300 flex-1 flex flex-col justify-between gap-2">
-                <p id="accessDialogEnDesc" class="text-xs sm:text-sm font-medium text-slate-900 leading-snug">
-                  This wizard creates a select query from the fields you pick.
-                </p>
-                <button type="button" onclick="speakCurrentWizardDescThai()" class="self-start inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
-                  🔊 อ่านไทย • เสียงชายไทย (คำอธิบาย)
-                </button>
-              </div>
-            </div>
-
-            <div class="md:col-span-7 flex flex-col justify-between space-y-3">
-              <div class="bg-white border border-slate-400 rounded-lg p-1 h-48 sm:h-52 overflow-y-auto shadow-inner space-y-0.5" id="accessWizardList"></div>
-              <div class="flex items-center justify-end gap-2 pt-1">
-                <button type="button" onclick="speakCurrentWizardTitleThai()" class="px-4 py-1.5 rounded-xl bg-[#e1e1e1] hover:bg-[#d5d5d5] border-2 border-[#0078d7] text-slate-900 text-xs sm:text-sm font-semibold shadow-2xs transition">
-                  OK (อ่านไทย • เสียงชายไทย)
-                </button>
-                <button type="button" onclick="selectAccessWizard(0)" class="px-4 py-1.5 rounded-xl bg-[#e1e1e1] hover:bg-[#d5d5d5] border border-slate-400 text-slate-700 text-xs sm:text-sm transition">
-                  Cancel (รีเซ็ต)
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="accessWizardDetailCard" class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4"></div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-5 border-b border-slate-200">
-          <h3 class="text-lg font-bold text-slate-900">ตารางสรุปคำศัพท์ คำอ่านภาษาไทย และคำแปลของทั้ง 4 Wizard</h3>
-          <p class="text-xs sm:text-sm text-slate-500">รวมชื่อตัวช่วยทั้ง 4 ตัวและประโยคคำอธิบายหน้าจอใน Microsoft Access (อ่านไทย • เสียงชายไทย)</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
-                <th class="py-3 px-4 font-semibold">เมนู / ข้อความภาษาอังกฤษ</th>
-                <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
-                <th class="py-3 px-4 font-semibold">ความหมายและคำสั่ง SQL ที่เทียบเท่า</th>
-                <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
-              </tr>
-            </thead>
-            <tbody id="ch5-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== FLASHCARDS MODE ==================== -->
-    <div id="tab-flashcards" class="tab-content hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-2">
-              โหมดฝึกทบทวน • Interactive Flashcards
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">การ์ดคำศัพท์และคำสั่ง SQL ทั้ง 5 บท</h2>
-            <p class="text-slate-600 text-sm">แตะที่การ์ดเพื่อพลิกดูคำอ่านภาษาไทยและความหมาย หรือกดปุ่มเพื่อฝึกฟังเสียงชายไทย</p>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <label for="fcCategory" class="text-xs font-semibold text-slate-600">หมวดหมู่:</label>
-            <select id="fcCategory" onchange="filterFlashcards()" class="px-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl font-medium focus:outline-none focus:border-indigo-500">
-              <option value="all">ทั้งหมด (ทุกบท)</option>
-              <option value="บทที่ 1">บทที่ 1: มาตรฐาน SQL</option>
-              <option value="บทที่ 2">บทที่ 2: เปรียบเทียบค่าย</option>
-              <option value="บทที่ 3">บทที่ 3: คำสั่งพื้นฐาน</option>
-              <option value="บทที่ 4">บทที่ 4: GROUP BY & HAVING</option>
-              <option value="บทที่ 5">บทที่ 5: Access Query Wizards</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="max-w-xl mx-auto mb-4">
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
-            <span>การ์ดใบที่ <span id="fcCurrentIdx" class="text-indigo-600 font-bold">1</span> จาก <span id="fcTotalCount">0</span></span>
-            <button type="button" onclick="shuffleFlashcards()" class="text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
-              🔀 สลับลำดับการ์ด
+          <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+            คู่มือ SQL พื้นฐาน และเชื่อมต่อ VBA กับ MS Access
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            รวมเนื้อหาทั้ง 2 ชุดไว้ในที่เดียว พร้อมคำอ่านออกเสียงภาษาไทย คำอธิบายแยกจุด (<strong>คืออะไร • ทำอะไร • ที่ไหน • กับอะไร</strong>) ระบบอ่านออกเสียงภาษาไทยด้วยเสียงชายไทย (ปรับความเร็ว 1.0x / 0.7x ได้) ห้องทดลองจำลอง และการ์ดทบทวนคำศัพท์
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="openSuite('sql', 'ch1')" class="px-5 py-3 rounded-2xl bg-white text-indigo-900 hover:bg-indigo-50 font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span>📘</span> เข้าใช้งานชุดที่ 1: คู่มือ SQL
+            </button>
+            <button type="button" onclick="openSuite('vba', 'connect')" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span>🔌</span> เข้าใช้งานชุดที่ 2: VBA & MS Access
             </button>
           </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="fcProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Two Main Suite Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Suite 1 Card -->
+        <div class="bg-white rounded-3xl border-2 border-indigo-200 hover:border-indigo-400 shadow-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">ชุดที่ 1 • SQL HANDBOOK</span>
+              <span class="text-xs font-semibold text-slate-500">5 บท + Sandbox + Flashcards</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือ SQL ภาษาไทยแบบโต้ตอบได้</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              เรียนรู้มาตรฐาน ANSI/ISO SQL ความแตกต่างของแต่ละค่ายฐานข้อมูล คำสั่ง CRUD ห้องทดลองจำลอง <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">GROUP BY & HAVING</code> ตัวช่วย Query ใน MS Access และการ์ดคำศัพท์พลิก 3 มิติ
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+              <li>✅ <strong>บทที่ 1:</strong> มาตรฐาน ANSI/ISO SQL พร้อมคำอ่านและคำแปลทีละประโยค</li>
+              <li>✅ <strong>บทที่ 2:</strong> เปรียบเทียบค่าย (ANSI, MySQL, PostgreSQL, SQL Server, Oracle) พร้อมอธิบาย 4 จุด</li>
+              <li>✅ <strong>บทที่ 3–4:</strong> ตัวอย่าง CRUD และห้องทดลองจำลอง <code class="font-code">GROUP BY & HAVING</code></li>
+              <li>✅ <strong>บทที่ 5 & Flashcards:</strong> Access Query Wizards และการ์ดฝึกทบทวนคำศัพท์</li>
+            </ul>
           </div>
+          <button type="button" onclick="openSuite('sql', 'ch1')" class="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-99 text-white font-bold text-sm sm:text-base shadow-xs transition flex items-center justify-center gap-2">
+            <span>เปิดใช้งานชุดที่ 1: คู่มือ SQL</span>
+            <span>→</span>
+          </button>
         </div>
 
-        <div class="max-w-xl mx-auto perspective-1000 my-4">
-          <div id="flashcardInner" onclick="flipCard()" class="relative w-full h-72 sm:h-80 cursor-pointer transform-style-3d">
-            <!-- Front Face -->
-            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between border border-indigo-500">
-              <div class="flex items-center justify-between gap-2">
-                <span id="fcFrontBadge" class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-xs">บทที่ 1</span>
-                <button type="button" onclick="event.stopPropagation(); speakCurrentCard()" class="px-3.5 py-2 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 active:scale-95 text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition">
+        <!-- Suite 2 Card -->
+        <div class="bg-white rounded-3xl border-2 border-emerald-200 hover:border-emerald-400 shadow-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">ชุดที่ 2 • VBA & MS ACCESS</span>
+              <span class="text-xs font-semibold text-slate-500">5 หมวดหลัก + คำอธิบาย 4 จุด</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือเชื่อมต่อ VBA กับ MS Access</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              รวมตัวอย่างโค้ด VBA สำหรับเชื่อมต่อฐานข้อมูล Access ทั้ง ADODB และ CurrentDb การ Query ดึงข้อมูล คำสั่ง CRUD การใช้ Parameterized Query ป้องกัน SQL Injection และข้อผิดพลาดจากวันที่ รวมถึงฟังก์ชัน <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">addEvent</code>
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+              <li>✅ <strong>1. เชื่อมต่อ (Connect):</strong> ตัวอย่าง ADODB.Connection และ CurrentDb (DAO)</li>
+              <li>✅ <strong>2. ดึงข้อมูล (Query):</strong> สืบค้นข้อมูลด้วย SELECT และวนลูปอ่านค่าจาก Recordset</li>
+              <li>✅ <strong>3. CRUD พื้นฐาน:</strong> เพิ่ม (INSERT), แก้ไข (UPDATE) และลบ (DELETE) ข้อมูล</li>
+              <li>✅ <strong>4–5. Parameterized & addEvent:</strong> กัน SQL Injection, กัน Error วันที่ และฟังก์ชัน <code class="font-code">addEvent</code></li>
+            </ul>
+          </div>
+          <button type="button" onclick="openSuite('vba', 'connect')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-99 text-white font-bold text-sm sm:text-base shadow-xs transition flex items-center justify-center gap-2">
+            <span>เปิดใช้งานชุดที่ 2: VBA กับ MS Access</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ชุดที่ 1: คู่มือ SQL ==================== -->
+    <section id="suite-sql" class="suite-view hidden space-y-6">
+
+      <!-- CHAPTER 1 -->
+      <div id="tab-ch1" class="sql-tab-content space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 1 • บทที่ 1 • ANSI/ISO SQL Standard
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">SQL เป็นมาตรฐานกลาง — แต่ทำไมจึงมีความแตกต่าง?</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-5">
+            ทำความเข้าใจประโยคเกี่ยวกับมาตรฐานของภาษา SQL พร้อมฝึกอ่านออกเสียงทีละประโยคและเรียนรู้คำศัพท์สำคัญ
+          </p>
+
+          <div class="space-y-4">
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 hover:border-indigo-300 transition">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">ประโยคที่ 1 • หัวข้อหลัก</span>
+                  <p class="font-code text-base sm:text-lg font-semibold text-slate-900">"SQL is a Standard - BUT...."</p>
+                  <p class="text-sm sm:text-base font-semibold text-indigo-700">
+                    🗣️ คำอ่าน: <span class="bg-indigo-100/70 px-2 py-0.5 rounded-xl">เอส-คิว-แอล อิส อะ สแตน-ดาร์ด - บัท....</span>
+                    <span class="text-xs font-normal text-slate-500 block sm:inline sm:ml-1">(บางคนอ่าน SQL ว่า "ซี-เควล" ก็ได้)</span>
+                  </p>
+                  <p class="text-sm sm:text-base text-slate-700">
+                    📖 <strong>คำแปล:</strong> SQL เป็นมาตรฐานกลาง - แต่ว่า....
+                  </p>
+                </div>
+                <button type="button" onclick="speakThai('เอส-คิว-แอล อิส อะ สแตน-ดาร์ด - บัท')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-xs transition">
                   🔊 อ่านไทย • เสียงชายไทย
                 </button>
               </div>
-              <div class="text-center my-auto px-2">
-                <p class="text-xs uppercase tracking-widest text-indigo-200 mb-2">คำศัพท์ / คำสั่ง SQL</p>
-                <div id="fcFrontWord" class="font-code text-xl sm:text-3xl font-bold break-words leading-snug">SELECT</div>
-              </div>
-              <div class="text-center text-xs text-indigo-200 flex items-center justify-center gap-1.5">
-                <span>👆 แตะที่การ์ดเพื่อดูคำอ่านและความหมาย</span>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 hover:border-indigo-300 transition">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">ประโยคที่ 2 • ความหลากหลายของเวอร์ชัน</span>
+                  <p class="font-code text-base sm:text-lg font-semibold text-slate-900">"Although SQL is an ANSI/ISO standard, there are different versions of the SQL language."</p>
+                  <p class="text-sm sm:text-base font-semibold text-indigo-700">
+                    🗣️ คำอ่าน: <span class="bg-indigo-100/70 px-2 py-0.5 rounded-xl leading-relaxed">ออล-โด เอส-คิว-แอล อิส แอน แอน-ซี / ไอ-เอส-โอ สแตน-ดาร์ด, แดร์ อาร์ ดิฟ-เฟอ-เรินท์ เวอร์-ชันส์ ออฟ เดอะ เอส-คิว-แอล แลง-เกวจ</span>
+                  </p>
+                  <p class="text-sm sm:text-base text-slate-700">
+                    📖 <strong>คำแปล:</strong> ถึงแม้ SQL จะเป็นมาตรฐานของ ANSI/ISO แต่ภาษา SQL ก็มีแยกย่อยออกเป็นหลายเวอร์ชัน (แตกต่างกันไปตามแต่ละค่าย)
+                  </p>
+                </div>
+                <button type="button" onclick="speakThai('ออล-โด เอส-คิว-แอล อิส แอน แอน-ซี ไอ-เอส-โอ สแตน-ดาร์ด, แดร์ อาร์ ดิฟ-เฟอ-เรินท์ เวอร์-ชันส์ ออฟ เดอะ เอส-คิว-แอล แลง-เกวจ')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-xs transition">
+                  🔊 อ่านไทย • เสียงชายไทย
+                </button>
               </div>
             </div>
 
-            <!-- Back Face -->
-            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between border-2 border-indigo-200">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">คำอ่าน & ความหมาย</span>
-                <button type="button" onclick="event.stopPropagation(); speakCurrentCard()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition">
-                  🔊 ฟังเสียงอีกครั้ง
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 hover:border-indigo-300 transition">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">ประโยคที่ 3 • จุดร่วมที่เป็นมาตรฐานเดียวกัน</span>
+                  <p class="font-code text-base sm:text-lg font-semibold text-slate-900">"However, to be compliant with the ANSI standard, they all support at least the major commands (such as SELECT, UPDATE, DELETE, INSERT, WHERE) in a similar manner."</p>
+                  <p class="text-sm sm:text-base font-semibold text-indigo-700">
+                    🗣️ คำอ่าน: <span class="bg-indigo-100/70 px-2 py-0.5 rounded-xl leading-relaxed">ฮาว-เอฟ-เวอร์, ทู บี คอม-ไพล-แอนท์ วิธ เดอะ แอน-ซี สแตน-ดาร์ด, เด ออล ซัพ-พอร์ท แอท ลีสท์ เดอะ เม-เจอร์ คอม-มานด์ส (ซัช แอส ซี-เล็คท์, อัป-เดท, ดี-ลีท, อิน-เสิร์ท, แวร์) อิน อะ ซิ-มิ-ลาร์ แมน-เนอร์</span>
+                  </p>
+                  <p class="text-sm sm:text-base text-slate-700">
+                    📖 <strong>คำแปล:</strong> อย่างไรก็ตาม เพื่อให้เป็นไปตามมาตรฐาน ANSI ฐานข้อมูลทุกตัวจะรองรับคำสั่งหลัก ๆ (เช่น SELECT, UPDATE, DELETE, INSERT, WHERE) ในรูปแบบที่คล้ายคลึงกันเป็นอย่างน้อย
+                  </p>
+                </div>
+                <button type="button" onclick="speakThai('ฮาว-เอฟ-เวอร์, ทู บี คอม-ไพล-แอนท์ วิธ เดอะ แอน-ซี สแตน-ดาร์ด, เด ออล ซัพ-พอร์ท แอท ลีสท์ เดอะ เม-เจอร์ คอม-มานด์ส ซัช แอส ซี-เล็คท์, อัป-เดท, ดี-ลีท, อิน-เสิร์ท, แวร์ อิน อะ ซิ-มิ-ลาร์ แมน-เนอร์')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-xs transition">
+                  🔊 อ่านไทย • เสียงชายไทย
                 </button>
-              </div>
-              <div class="text-center my-auto space-y-3 px-2">
-                <div>
-                  <p class="text-xs font-bold text-slate-400 uppercase">คำอ่านออกเสียงภาษาไทย</p>
-                  <p id="fcBackPhonetic" class="text-lg sm:text-2xl font-bold text-indigo-700 mt-1">ซี-เล็คท์</p>
-                </div>
-                <div class="border-t border-slate-100 pt-3">
-                  <p class="text-xs font-bold text-slate-400 uppercase">ความหมายภาษาไทย</p>
-                  <p id="fcBackMeaning" class="text-sm sm:text-lg font-medium text-slate-800 mt-1">เลือก / ดึงข้อมูล</p>
-                </div>
-              </div>
-              <div class="text-center text-xs text-slate-400">
-                <span>👆 แตะเพื่อพลิกกลับด้านหน้า</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="max-w-xl mx-auto flex items-center justify-center gap-3 pt-2">
-          <button type="button" onclick="prevCard()" class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-98 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2">
-            ← ก่อนหน้า
-          </button>
-          <button type="button" onclick="flipCard()" class="py-3 px-5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm border border-indigo-200 transition">
-            🔄 พลิกการ์ด
-          </button>
-          <button type="button" onclick="nextCard()" class="flex-1 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-98 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
-            ถัดไป →
-          </button>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-3">ทำไมถึงมี "BUT..." ทั้งที่เป็นมาตรฐาน ANSI/ISO? (SQL Dialects)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="font-bold text-amber-900 mb-1">1. มาตรฐานกำหนดแค่ "แกนกลาง"</div>
+              <p class="text-sm text-amber-800">ANSI/ISO วางโครงสร้างหลักไว้ แต่ไม่ได้ห้ามผู้สร้างฐานข้อมูลอย่าง MySQL, PostgreSQL, SQL Server หรือ Oracle เพิ่มคำสั่งเฉพาะตัวเพื่อประสิทธิภาพ</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+              <div class="font-bold text-sky-900 mb-1">2. ประวัติศาสตร์และการพัฒนาแยกกัน</div>
+              <p class="text-sm text-sky-800">แต่ละระบบพัฒนาฟีเจอร์ใหม่ ๆ (เช่น JSON, Window Functions, Auto-increment, Date/Time) ในช่วงเวลาและรูปแบบที่ต่างกัน</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="font-bold text-emerald-900 mb-1">3. ฟีเจอร์เสริมนอกเหนือจาก CRUD</div>
+              <p class="text-sm text-emerald-800">คำสั่งหลักอย่าง SELECT, INSERT, UPDATE, DELETE, WHERE คล้ายกันจนย้ายระบบได้ไม่ยาก แต่พอลึกขึ้นจะเริ่มเจอคำสั่งเฉพาะค่าย</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900">ตารางคำศัพท์สำคัญจากบทที่ 1</h3>
+            <p class="text-xs sm:text-sm text-slate-500">กดปุ่มเพื่อฟังการอ่านคำอ่านภาษาไทยด้วยเสียงชายไทย</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">คำศัพท์ภาษาอังกฤษ</th>
+                  <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
+                  <th class="py-3 px-4 font-semibold">ความหมาย</th>
+                  <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
+                </tr>
+              </thead>
+              <tbody id="ch1-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
+
+      <!-- CHAPTER 2 -->
+      <div id="tab-ch2" class="sql-tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 1 • บทที่ 2 • SQL Dialects Comparison
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ความแตกต่างระหว่างค่ายฐานข้อมูล (SQL Dialects)</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-5">
+            เลือกค่ายฐานข้อมูลด้านล่างเพื่อดูรูปแบบการเขียนคำสั่งทั้ง 4 หมวดหมู่ยอดนิยม พร้อมคำอ่านออกเสียง คำอธิบาย <strong>คืออะไร • ทำอะไร • ที่ไหน • กับอะไร</strong> และความหมาย
+          </p>
+
+          <div class="flex flex-wrap gap-2 mb-6" id="dialectSelector">
+            <button type="button" onclick="selectDialect('all')" data-dialect="all" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition">🔍 เปรียบเทียบทุกค่าย</button>
+            <button type="button" onclick="selectDialect('ansi')" data-dialect="ansi" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🏛️ ANSI Standard</button>
+            <button type="button" onclick="selectDialect('mysql')" data-dialect="mysql" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🐬 MySQL</button>
+            <button type="button" onclick="selectDialect('postgres')" data-dialect="postgres" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🐘 PostgreSQL</button>
+            <button type="button" onclick="selectDialect('mssql')" data-dialect="mssql" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🪟 SQL Server (T-SQL)</button>
+            <button type="button" onclick="selectDialect('oracle')" data-dialect="oracle" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🔴 Oracle</button>
+          </div>
+
+          <div id="dialectCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900">ตารางคำอ่านภาษาไทยและความหมายของคำสั่งเสริมในบทที่ 2</h3>
+            <p class="text-xs sm:text-sm text-slate-500">รวบรวมคำอ่านออกเสียงภาษาไทยของฟังก์ชันและคีย์เวิร์ดเฉพาะค่าย (อ่านไทย • เสียงชายไทย)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">คำสั่ง / ฟังก์ชัน SQL</th>
+                  <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
+                  <th class="py-3 px-4 font-semibold">ความหมาย</th>
+                  <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
+                </tr>
+              </thead>
+              <tbody id="ch2-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 3 -->
+      <div id="tab-ch3" class="sql-tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 1 • บทที่ 3 • Practical SQL Examples
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างคำสั่งพื้นฐานและการใช้งานจริง</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            สมมติว่าเรามีตารางพนักงาน <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg text-indigo-700 font-semibold">employees</code> ที่มีคอลัมน์ <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">id</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">name</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">department</code> และ <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">salary</code>
+          </p>
+        </div>
+
+        <div id="ch3-examples-container" class="space-y-5"></div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900">ตารางคำอ่านภาษาไทยและความหมายของคำสั่งในบทที่ 3</h3>
+            <p class="text-xs sm:text-sm text-slate-500">ฝึกฟังคำอ่านภาษาไทยคำสั่ง CRUD, ORDER BY, DESC, INSERT, UPDATE, DELETE ด้วยเสียงชายไทย</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">คำสั่ง / วลี SQL</th>
+                  <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
+                  <th class="py-3 px-4 font-semibold">ความหมาย</th>
+                  <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
+                </tr>
+              </thead>
+              <tbody id="ch3-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 4 -->
+      <div id="tab-ch4" class="sql-tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 1 • บทที่ 4 • Aggregation & Filtering Groups
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">เจาะลึกคำสั่งสรุปข้อมูล: GROUP BY และ HAVING</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-4">
+            ใช้สำหรับสรุปรายงานแยกตามกลุ่ม เช่น นับจำนวนพนักงานและรวมเงินเดือนแยกตามแผนก โดยคัดกรองเฉพาะแผนกที่มีพนักงานตั้งแต่ 3 คนขึ้นไป
+          </p>
+
+          <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 text-slate-100 shadow-inner">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/80">
+              <span class="text-xs font-code text-slate-400">query_department_summary.sql</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="speakThai('ซี-เล็คท์ ดิ-พาร์ท-เม้นท์, เคานท์ สตาร์ แอส โท-เทิล สตาฟ, ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ กรุ๊ป บาย ดิ-พาร์ท-เม้นท์ แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+                  🔊 อ่านไทย • เสียงชายไทยทั้งชุด
+                </button>
+                <button type="button" onclick="copyCode(`SELECT\n  department,\n  COUNT(*) AS total_staff,\n  SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 3;`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600 transition">
+                  📋 คัดลอกโค้ด
+                </button>
+              </div>
+            </div>
+            <pre class="text-sm sm:text-base leading-relaxed overflow-x-auto"><span class="code-kw">SELECT</span>
+  department,
+  <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> total_staff,
+  <span class="code-fn">SUM</span>(salary) <span class="code-kw">AS</span> total_salary
+<span class="code-kw">FROM</span> employees
+<span class="code-kw">GROUP BY</span> department
+<span class="code-kw">HAVING</span> <span class="code-fn">COUNT</span>(*) &gt;= <span class="code-num">3</span>;</pre>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900">ตารางวิเคราะห์คำอ่านออกเสียงและความหมายทีละบรรทัด</h3>
+            <p class="text-xs sm:text-sm text-slate-500">กดปุ่มในแต่ละบรรทัดเพื่อฟังคำอ่านภาษาไทยด้วยเสียงชายไทย</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">บรรทัดคำสั่ง SQL</th>
+                  <th class="py-3 px-4 font-semibold">คำอ่านออกเสียงภาษาไทย</th>
+                  <th class="py-3 px-4 font-semibold">คำอธิบายการทำงาน</th>
+                  <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
+                </tr>
+              </thead>
+              <tbody id="ch4-line-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">
+                🧪 ห้องทดลองจำลองผลลัพธ์ (Interactive Sandbox)
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">ทดลองปรับเงื่อนไข HAVING และข้อมูลพนักงานแบบเรียลไทม์</h3>
+            </div>
+            <button type="button" onclick="resetSimulator()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              ↺ รีเซ็ตข้อมูลเริ่มต้น
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100">
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <label for="havingThreshold" class="text-sm font-bold text-indigo-950 mb-1.5 flex items-center justify-between">
+                <span>ปรับเงื่อนไขกรองกลุ่ม: <code class="bg-white px-2 py-0.5 rounded-lg border border-indigo-200 text-indigo-700">HAVING COUNT(*) &gt;= <span id="thresholdVal">3</span></code></span>
+              </label>
+              <div class="flex items-center gap-3">
+                <input type="range" id="havingThreshold" min="1" max="5" value="3" oninput="updateSimulator()" class="w-full accent-indigo-600 cursor-pointer" />
+                <span class="w-10 text-center font-code font-bold text-indigo-700 bg-white border border-indigo-200 rounded-xl py-1" id="thresholdBadge">3</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5">เลื่อนแถบเพื่อเปลี่ยนจำนวนพนักงานขั้นต่ำต่อแผนก แล้วสังเกตผลลัพธ์ทางด้านขวา</p>
+            </div>
+
+            <div class="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-indigo-200/80 pt-3 lg:pt-0 lg:pl-4">
+              <div class="text-sm font-bold text-indigo-950 mb-2">เพิ่มพนักงานจำลองเข้าตาราง <code class="text-xs">employees</code></div>
+              <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                <input type="text" id="simName" placeholder="ชื่อ (เช่น Niran)" class="flex-1 min-w-[100px] px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500" />
+                <select id="simDept" class="px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500">
+                  <option value="ROUTER">ROUTER</option>
+                  <option value="QA">QA</option>
+                  <option value="MAINTENANCE">MAINTENANCE</option>
+                </select>
+                <input type="number" id="simSalary" value="25000" step="1000" min="10000" class="w-28 px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500" />
+                <button type="button" onclick="addSimEmployee()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shrink-0 transition">
+                  + เพิ่ม
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+              <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 uppercase">ตารางข้อมูลดิบ: employees (<span id="rawEmpCount">9</span> แถว)</span>
+                <span class="text-xs text-slate-500">กด ✕ เพื่อลบแถว</span>
+              </div>
+              <div class="overflow-y-auto max-h-64">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-slate-50 text-slate-600 text-xs border-b border-slate-200 sticky top-0">
+                    <tr>
+                      <th class="py-2 px-3">id</th>
+                      <th class="py-2 px-3">name</th>
+                      <th class="py-2 px-3">department</th>
+                      <th class="py-2 px-3 text-right">salary</th>
+                      <th class="py-2 px-2 text-center">ลบ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="simRawTbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 border-2 border-emerald-200 bg-emerald-50/20 rounded-2xl overflow-hidden flex flex-col">
+              <div class="bg-emerald-100/80 px-4 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-900 uppercase">ผลลัพธ์จากการรันคำสั่ง (Query Result)</span>
+                <span class="text-xs font-semibold text-emerald-800" id="simResultStatus">ผ่านเกณฑ์ 2 แผนก</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div class="overflow-x-auto bg-white rounded-xl border border-emerald-200">
+                  <table class="w-full text-left text-sm">
+                    <thead class="bg-emerald-600 text-white text-xs">
+                      <tr>
+                        <th class="py-2.5 px-3 font-code">department</th>
+                        <th class="py-2.5 px-3 font-code text-right">total_staff</th>
+                        <th class="py-2.5 px-3 font-code text-right">total_salary</th>
+                      </tr>
+                    </thead>
+                    <tbody id="simResultTbody" class="divide-y divide-slate-200 font-code"></tbody>
+                  </table>
+                </div>
+                <div id="simFilteredNote" class="mt-3 text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-slate-200"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-3">⚠️ ข้อควรระวังและจุดที่มักสับสนเวลาใช้งานจริง</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+              <div class="font-bold text-rose-900 mb-1">1. กฎเหล็กของ GROUP BY</div>
+              <p class="text-sm text-rose-800">
+                คอลัมน์ที่อยู่ใน <code>SELECT</code> (ที่ไม่ใช่ฟังก์ชันรวมอย่าง <code>COUNT</code> หรือ <code>SUM</code>) <strong>จะต้องระบุใน <code>GROUP BY</code> ด้วยเสมอ</strong> มิฉะนั้นฐานข้อมูลจะแจ้ง Error เพราะไม่รู้ว่าจะนำค่าของแถวไหนมาแสดงต่อ 1 กลุ่ม
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <div class="font-bold text-indigo-900 mb-1">2. ความต่างระหว่าง WHERE กับ HAVING</div>
+              <ul class="text-sm text-indigo-800 list-disc pl-4 space-y-1">
+                <li><strong>WHERE:</strong> กรอง "ข้อมูลดิบแต่ละแถว" <em>ก่อน</em> จัดกลุ่ม (วางไว้หน้า <code>GROUP BY</code> เช่น <code>WHERE salary &gt; 15000</code>)</li>
+                <li><strong>HAVING:</strong> กรอง "ผลลัพธ์ของกลุ่ม" <em>หลัง</em> จัดกลุ่มและคำนวณเสร็จแล้ว (วางไว้หลัง <code>GROUP BY</code>)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 5 -->
+      <div id="tab-ch5" class="sql-tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold mb-3">
+            ชุดที่ 1 • บทที่ 5 • Microsoft Access Query Wizards
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวช่วยสร้างคำสั่งใน Microsoft Access (New Query Wizards)</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            เมื่อกดสร้าง Query ใหม่ในโปรแกรม <strong>Microsoft Access</strong> จะปรากฏหน้าต่าง <strong>New Query</strong> ที่มีตัวช่วยสำเร็จรูป 4 รูปแบบ คลิกเลือกแต่ละรายการในหน้าต่างจำลองด้านล่างเพื่อดูคำอธิบาย คำอ่านไทย คำแปล และโครงสร้าง SQL ที่เทียบเท่ากันครับ
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>🖥️</span> จำลองหน้าต่าง New Query ใน Microsoft Access (คลิกเลือกแต่ละรายการได้)
+            </h3>
+            <span class="text-xs text-slate-500">เลือกหัวข้อทางขวาเพื่อเปลี่ยนคำอธิบายและโค้ด SQL</span>
+          </div>
+
+          <div class="max-w-3xl mx-auto rounded-2xl border-2 border-slate-400 bg-[#f0f0f0] shadow-md overflow-hidden select-none">
+            <div class="bg-white border-b border-slate-300 px-3.5 py-2 flex items-center justify-between text-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-xs bg-amber-500 inline-block"></span>
+                <span class="text-sm font-semibold">New Query</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-500 text-sm font-bold">
+                <span title="Help">?</span>
+                <span title="Close">✕</span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+              <div class="md:col-span-5 flex flex-col justify-between space-y-3">
+                <div id="accessWizardVisual" class="h-36 sm:h-40 rounded-xl border border-amber-500/80 bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 p-3 flex items-center justify-center shadow-inner relative overflow-hidden"></div>
+                <div class="bg-white/90 rounded-xl p-3 border border-slate-300 flex-1 flex flex-col justify-between gap-2">
+                  <p id="accessDialogEnDesc" class="text-xs sm:text-sm font-medium text-slate-900 leading-snug">
+                    This wizard creates a select query from the fields you pick.
+                  </p>
+                  <button type="button" onclick="speakCurrentWizardDescThai()" class="self-start inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                    🔊 อ่านไทย • เสียงชายไทย (คำอธิบาย)
+                  </button>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 flex flex-col justify-between space-y-3">
+                <div class="bg-white border border-slate-400 rounded-lg p-1 h-48 sm:h-52 overflow-y-auto shadow-inner space-y-0.5" id="accessWizardList"></div>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                  <button type="button" onclick="speakCurrentWizardTitleThai()" class="px-4 py-1.5 rounded-xl bg-[#e1e1e1] hover:bg-[#d5d5d5] border-2 border-[#0078d7] text-slate-900 text-xs sm:text-sm font-semibold shadow-2xs transition">
+                    OK (อ่านไทย • เสียงชายไทย)
+                  </button>
+                  <button type="button" onclick="selectAccessWizard(0)" class="px-4 py-1.5 rounded-xl bg-[#e1e1e1] hover:bg-[#d5d5d5] border border-slate-400 text-slate-700 text-xs sm:text-sm transition">
+                    Cancel (รีเซ็ต)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="accessWizardDetailCard" class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900">ตารางสรุปคำศัพท์ คำอ่านภาษาไทย และคำแปลของทั้ง 4 Wizard</h3>
+            <p class="text-xs sm:text-sm text-slate-500">รวมชื่อตัวช่วยทั้ง 4 ตัวและประโยคคำอธิบายหน้าจอใน Microsoft Access (อ่านไทย • เสียงชายไทย)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">เมนู / ข้อความภาษาอังกฤษ</th>
+                  <th class="py-3 px-4 font-semibold">คำอ่านภาษาไทย</th>
+                  <th class="py-3 px-4 font-semibold">ความหมายและคำสั่ง SQL ที่เทียบเท่า</th>
+                  <th class="py-3 px-4 font-semibold text-center w-32">อ่านไทย • เสียงชายไทย</th>
+                </tr>
+              </thead>
+              <tbody id="ch5-vocab-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASHCARDS -->
+      <div id="tab-flashcards" class="sql-tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-2">
+                โหมดฝึกทบทวน • Interactive Flashcards
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900">การ์ดคำศัพท์และคำสั่ง SQL ทั้ง 5 บท</h2>
+              <p class="text-slate-600 text-sm">แตะที่การ์ดเพื่อพลิกดูคำอ่านภาษาไทยและความหมาย หรือกดปุ่มเพื่อฝึกฟังเสียงชายไทย</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="fcCategory" class="text-xs font-semibold text-slate-600">หมวดหมู่:</label>
+              <select id="fcCategory" onchange="filterFlashcards()" class="px-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl font-medium focus:outline-none focus:border-indigo-500">
+                <option value="all">ทั้งหมด (ทุกบท)</option>
+                <option value="บทที่ 1">บทที่ 1: มาตรฐาน SQL</option>
+                <option value="บทที่ 2">บทที่ 2: เปรียบเทียบค่าย</option>
+                <option value="บทที่ 3">บทที่ 3: คำสั่งพื้นฐาน</option>
+                <option value="บทที่ 4">บทที่ 4: GROUP BY & HAVING</option>
+                <option value="บทที่ 5">บทที่ 5: Access Query Wizards</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="max-w-xl mx-auto mb-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>การ์ดใบที่ <span id="fcCurrentIdx" class="text-indigo-600 font-bold">1</span> จาก <span id="fcTotalCount">0</span></span>
+              <button type="button" onclick="shuffleFlashcards()" class="text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                🔀 สลับลำดับการ์ด
+              </button>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="fcProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
+            </div>
+          </div>
+
+          <div class="max-w-xl mx-auto perspective-1000 my-4">
+            <div id="flashcardInner" onclick="flipCard()" class="relative w-full h-72 sm:h-80 cursor-pointer transform-style-3d">
+              <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between border border-indigo-500">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fcFrontBadge" class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-xs">บทที่ 1</span>
+                  <button type="button" onclick="event.stopPropagation(); speakCurrentCard()" class="px-3.5 py-2 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 active:scale-95 text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition">
+                    🔊 อ่านไทย • เสียงชายไทย
+                  </button>
+                </div>
+                <div class="text-center my-auto px-2">
+                  <p class="text-xs uppercase tracking-widest text-indigo-200 mb-2">คำศัพท์ / คำสั่ง SQL</p>
+                  <div id="fcFrontWord" class="font-code text-xl sm:text-3xl font-bold break-words leading-snug">SELECT</div>
+                </div>
+                <div class="text-center text-xs text-indigo-200 flex items-center justify-center gap-1.5">
+                  <span>👆 แตะที่การ์ดเพื่อดูคำอ่านและความหมาย</span>
+                </div>
+              </div>
+
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between border-2 border-indigo-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">คำอ่าน & ความหมาย</span>
+                  <button type="button" onclick="event.stopPropagation(); speakCurrentCard()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition">
+                    🔊 ฟังเสียงอีกครั้ง
+                  </button>
+                </div>
+                <div class="text-center my-auto space-y-3 px-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">คำอ่านออกเสียงภาษาไทย</p>
+                    <p id="fcBackPhonetic" class="text-lg sm:text-2xl font-bold text-indigo-700 mt-1">ซี-เล็คท์</p>
+                  </div>
+                  <div class="border-t border-slate-100 pt-3">
+                    <p class="text-xs font-bold text-slate-400 uppercase">ความหมายภาษาไทย</p>
+                    <p id="fcBackMeaning" class="text-sm sm:text-lg font-medium text-slate-800 mt-1">เลือก / ดึงข้อมูล</p>
+                  </div>
+                </div>
+                <div class="text-center text-xs text-slate-400">
+                  <span>👆 แตะเพื่อพลิกกลับด้านหน้า</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="max-w-xl mx-auto flex items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="prevCard()" class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-98 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2">← ก่อนหน้า</button>
+            <button type="button" onclick="flipCard()" class="py-3 px-5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm border border-indigo-200 transition">🔄 พลิกการ์ด</button>
+            <button type="button" onclick="nextCard()" class="flex-1 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-98 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">ถัดไป →</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== ชุดที่ 2: VBA & MS ACCESS ==================== -->
+    <section id="suite-vba" class="suite-view hidden space-y-6">
+
+      <div id="vba-sec-connect" class="vba-sec-panel space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 2 • หัวข้อที่ 1 • Connection to MS Access
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">การเชื่อมต่อ VBA กับ Microsoft Access</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-5">
+            การเชื่อมต่อแบ่งเป็น 2 รูปแบบหลัก คือ <strong>ADODB (ActiveX Data Objects)</strong> เหมาะสำหรับเชื่อมต่อไฟล์ <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">.accdb</code> / <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">.mdb</code> จาก Excel หรือภายนอก และ <strong>CurrentDb (DAO)</strong> สำหรับโค้ดที่รันอยู่ภายในไฟล์ Access เอง
+          </p>
+          <div id="connect-cards" class="space-y-5"></div>
+        </div>
+      </div>
+
+      <div id="vba-sec-query" class="vba-sec-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 2 • หัวข้อที่ 2 • Query Data with Recordset
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างการ Query ดึงข้อมูลจาก Access</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-5">
+            ดึงข้อมูลด้วย <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">SELECT</code> ผ่าน <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">ADODB.Recordset</code> เพื่อวนลูปอ่านค่า วางลงเซลล์ Excel หรือแสดงผลอย่างปลอดภัย
+          </p>
+          <div id="query-cards" class="space-y-5"></div>
+        </div>
+      </div>
+
+      <div id="vba-sec-crud" class="vba-sec-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 2 • หัวข้อที่ 3 • Create, Read, Update, Delete
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างคำสั่ง CRUD พื้นฐานจาก VBA</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-5">
+            ครอบคลุมทั้ง 4 การทำงานหลัก: <strong>Create (INSERT)</strong>, <strong>Read (SELECT)</strong>, <strong>Update (UPDATE)</strong> และ <strong>Delete (DELETE)</strong> พร้อมการปิด Connection และจัดการ Error
+          </p>
+          <div id="crud-cards" class="space-y-5"></div>
+        </div>
+      </div>
+
+      <div id="vba-sec-params" class="vba-sec-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold mb-3">
+            ชุดที่ 2 • หัวข้อที่ 4 • Parameterized Query (SQL Injection & Date Safe)
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Parameterized Query ป้องกัน SQL Injection และ Error จากวันที่</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-4">
+            การต่อสตริงข้อความตรง ๆ เช่น <code class="bg-slate-100 px-1.5 py-0.5 rounded text-rose-700">"WHERE Name = '" & txtName & "'"</code> เสี่ยงต่อ <strong>SQL Injection</strong> และเสี่ยง <strong>Data Type Mismatch / Syntax Error</strong> เมื่อรูปแบบวันที่ในเครื่องผู้ใช้ไม่ตรงกับ Access
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+              <div class="font-bold text-rose-900 mb-1">❌ ความเสี่ยงของการต่อสตริงตรง ๆ</div>
+              <ul class="text-sm text-rose-800 list-disc pl-4 space-y-1">
+                <li><strong>SQL Injection:</strong> ข้อมูลที่มีเครื่องหมาย <code class="bg-white/80 px-1 rounded">'</code> ทำลายโครงสร้างคำสั่ง SQL</li>
+                <li><strong>Date Locale Error:</strong> วันที่ <code class="bg-white/80 px-1 rounded">03/12/2026</code> หรือปี พ.ศ. ทำให้ Access ตีความเดือน/วันผิด หรือเกิด Type Mismatch</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="font-bold text-emerald-900 mb-1">✅ ข้อดีของ ADODB.Command + Parameters</div>
+              <ul class="text-sm text-emerald-800 list-disc pl-4 space-y-1">
+                <li>แยก "โครงสร้างคำสั่ง SQL" ออกจาก "ค่าพารามิเตอร์ (?)" ชัดเจน ป้องกัน SQL Injection ได้ตรงจุด</li>
+                <li>ส่งค่าวันที่เป็นชนิด <code class="bg-white/80 px-1 rounded">adDate</code> (7) จากตัวแปร <code class="bg-white/80 px-1 rounded">Date</code> ใน VBA โดยตรง</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="params-cards" class="space-y-5"></div>
+        </div>
+      </div>
+
+      <div id="vba-sec-addevent" class="vba-sec-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
+            ชุดที่ 2 • หัวข้อที่ 5 • Reusable Helper Function: addEvent
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างฟังก์ชัน addEvent ใน VBA</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-5">
+            สร้างฟังก์ชัน <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700 font-semibold">addEvent</code> แบบใช้ซ้ำได้สำหรับบันทึกเหตุการณ์ลงตารางใน MS Access ด้วย Parameterized Query ที่ปลอดภัยทั้งข้อความและวันที่
+          </p>
+          <div id="addevent-cards" class="space-y-5"></div>
+        </div>
+      </div>
+
+    </section>
 
   </main>
 
-  <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-5 px-3 sm:px-6 mt-8">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>คู่มือ SQL ภาษาไทยแบบโต้ตอบได้ (Interactive SQL Handbook)</p>
+      <p>ศูนย์รวมคู่มือ SQL และ VBA กับ MS Access แบบโต้ตอบได้</p>
       <p>อ่านคำอ่านภาษาไทยด้วยเสียงชายไทย (th-TH) • ปรับความเร็ว 1.0x / 0.7x ได้ที่แถบด้านบน</p>
     </div>
   </footer>
 
   <script>
     // ==========================================
-    // 1. VOCABULARY, DIALECTS, QUERIES & WIZARDS DATA
+    // 1. SQL SUITE DATA
     // ==========================================
     const vocabData = [
       { chapter: 'บทที่ 1', term: 'SQL', speakThai: 'เอส-คิว-แอล หรือ ซี-เควล', phonetic: 'เอส-คิว-แอล (หรือ ซี-เควล)', meaning: 'ภาษาที่ใช้จัดการและสืบค้นข้อมูลในฐานข้อมูลเชิงสัมพันธ์' },
@@ -810,54 +974,251 @@
         topic: '1. จำกัดจำนวนแถว (Limit / Top Rows)',
         desc: 'ดึงข้อมูลมาแสดงเฉพาะจำนวนแถวที่ต้องการ (เช่น 5 แถวแรก)',
         items: [
-          { dialect: 'ansi', label: 'ANSI Standard', code: 'SELECT name, salary FROM employees ORDER BY salary DESC FETCH FIRST 5 ROWS ONLY;', phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง เฟทช์ เฟิร์สท์ ไฟฟ์ โรวส์ โอน-ลี่' },
-          { dialect: 'mysql', label: 'MySQL', code: 'SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5;', phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง ลิ-มิท ไฟฟ์' },
-          { dialect: 'postgres', label: 'PostgreSQL', code: 'SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5;', phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง ลิ-มิท ไฟฟ์' },
-          { dialect: 'mssql', label: 'SQL Server (T-SQL)', code: 'SELECT TOP 5 name, salary FROM employees ORDER BY salary DESC;', phonetic: 'ซี-เล็คท์ ท็อป ไฟฟ์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง' },
-          { dialect: 'oracle', label: 'Oracle (12c+)', code: 'SELECT name, salary FROM employees ORDER BY salary DESC FETCH FIRST 5 ROWS ONLY;', phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง เฟทช์ เฟิร์สท์ ไฟฟ์ โรวส์ โอน-ลี่' }
+          {
+            dialect: 'ansi', label: 'ANSI Standard',
+            code: 'SELECT name, salary FROM employees ORDER BY salary DESC FETCH FIRST 5 ROWS ONLY;',
+            phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง เฟทช์ เฟิร์สท์ ไฟฟ์ โรวส์ โอน-ลี่',
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลมาตรฐาน ANSI โดยเรียงลำดับแล้วตัดเอาเฉพาะ 5 แถวบนสุด',
+              whatItDoes: 'เลือกคอลัมน์ชื่อและเงินเดือน แล้วเรียงจากมากไปน้อยก่อนจำกัดจำนวนแถว',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: 'กับคอลัมน์ name และ salary เรียงตาม salary (DESC) เอาแค่ 5 แถวแรก (FETCH FIRST 5 ROWS ONLY)'
+            }
+          },
+          {
+            dialect: 'mysql', label: 'MySQL',
+            code: 'SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5;',
+            phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง ลิ-มิท ไฟฟ์',
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ MySQL โดยใช้ LIMIT 5 เพื่อจำกัดผลลัพธ์',
+              whatItDoes: 'ดึงข้อมูลชื่อและเงินเดือนที่เรียงจากมากไปน้อย แล้วตัดให้เหลือ 5 แถวแรก',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: 'กับคอลัมน์ name และ salary เรียงจากมากไปน้อย (DESC) แล้วจำกัดด้วย LIMIT 5'
+            }
+          },
+          {
+            dialect: 'postgres', label: 'PostgreSQL',
+            code: 'SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5;',
+            phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง ลิ-มิท ไฟฟ์',
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ PostgreSQL โดยใช้ LIMIT 5 เพื่อจำกัดจำนวนแถว',
+              whatItDoes: 'เลือกชื่อและเงินเดือน เรียงลำดับเงินเดือนจากสูงไปต่ำ แล้วเอาเฉพาะ 5 แถวแรก',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: 'กับคอลัมน์ name และ salary เรียงตาม salary (DESC) และจำกัด 5 แถวด้วย LIMIT 5'
+            }
+          },
+          {
+            dialect: 'mssql', label: 'SQL Server (T-SQL)',
+            code: 'SELECT TOP 5 name, salary FROM employees ORDER BY salary DESC;',
+            phonetic: 'ซี-เล็คท์ ท็อป ไฟฟ์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง',
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ SQL Server (T-SQL) ที่วาง TOP 5 ไว้หลัง SELECT',
+              whatItDoes: 'ระบุเอา 5 แถวบนสุดของชื่อและเงินเดือน แล้วเรียงจากมากไปน้อย',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: 'กับคอลัมน์ name และ salary (TOP 5) เรียงตาม salary แบบมากไปน้อย (DESC)'
+            }
+          },
+          {
+            dialect: 'oracle', label: 'Oracle (12c+)',
+            code: 'SELECT name, salary FROM employees ORDER BY salary DESC FETCH FIRST 5 ROWS ONLY;',
+            phonetic: 'ซี-เล็คท์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง เฟทช์ เฟิร์สท์ ไฟฟ์ โรวส์ โอน-ลี่',
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลมาตรฐานบน Oracle รุ่น 12c ขึ้นไปโดยใช้ FETCH FIRST 5 ROWS ONLY',
+              whatItDoes: 'ดึงชื่อและเงินเดือน เรียงจากมากไปน้อย แล้วจำกัดให้แสดงแค่ 5 แถวแรก',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: 'กับคอลัมน์ name และ salary เรียงตาม salary (DESC) และจำกัดด้วย FETCH FIRST 5 ROWS ONLY'
+            }
+          }
         ]
       },
       {
         topic: '2. คอลัมน์รันเลขอัตโนมัติ (Auto Number)',
         desc: 'สร้างคอลัมน์รหัสที่เพิ่มค่าอัตโนมัติเมื่อเพิ่มแถวใหม่',
         items: [
-          { dialect: 'ansi', label: 'ANSI Standard', code: 'id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY', phonetic: 'ไอ-ดี อินท์ เจ-เน-เร-เต็ด ออล-เวย์ส แอส ไอ-เดน-ทิ-ตี้ ไพ-มา-รี่ คีย์' },
-          { dialect: 'mysql', label: 'MySQL', code: 'id INT AUTO_INCREMENT PRIMARY KEY', phonetic: 'ไอ-ดี อินท์ ออ-โต้ อิน-ครี-เม้นท์ ไพ-มา-รี่ คีย์' },
-          { dialect: 'postgres', label: 'PostgreSQL', code: 'id SERIAL PRIMARY KEY', phonetic: 'ไอ-ดี ซี-เรียล ไพ-มา-รี่ คีย์' },
-          { dialect: 'mssql', label: 'SQL Server (T-SQL)', code: 'id INT IDENTITY(1,1) PRIMARY KEY', phonetic: 'ไอ-ดี อินท์ ไอ-เดน-ทิ-ตี้ วัน คอมม่า วัน ไพ-มา-รี่ คีย์' },
-          { dialect: 'oracle', label: 'Oracle (12c+)', code: 'id NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY', phonetic: 'ไอ-ดี นัม-เบอร์ เจ-เน-เร-เต็ด บาย ดี-ฟอลท์ แอส ไอ-เดน-ทิ-ตี้ ไพ-มา-รี่ คีย์' }
+          {
+            dialect: 'ansi', label: 'ANSI Standard',
+            code: 'id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY',
+            phonetic: 'ไอ-ดี อินท์ เจ-เน-เร-เต็ด ออล-เวย์ส แอส ไอ-เดน-ทิ-ตี้ ไพ-มา-รี่ คีย์',
+            breakdown: {
+              whatIsIt: 'นิยามคอลัมน์ตัวเลขรันอัตโนมัติตามมาตรฐาน SQL และตั้งเป็นคีย์หลัก',
+              whatItDoes: 'สร้างเลขลำดับให้อัตโนมัติทุกครั้งที่มีการเพิ่มข้อมูลแถวใหม่โดยไม่ต้องกรอกเอง',
+              where: 'ที่คอลัมน์ id ในโครงสร้างตาราง (CREATE / ALTER TABLE)',
+              withWhat: 'กับชนิดข้อมูลจำนวนเต็ม (INT), IDENTITY และตั้งเป็น PRIMARY KEY'
+            }
+          },
+          {
+            dialect: 'mysql', label: 'MySQL',
+            code: 'id INT AUTO_INCREMENT PRIMARY KEY',
+            phonetic: 'ไอ-ดี อินท์ ออ-โต้ อิน-ครี-เม้นท์ ไพ-มา-รี่ คีย์',
+            breakdown: {
+              whatIsIt: 'นิยามคอลัมน์รันเลขอัตโนมัติแบบ MySQL ด้วยคำสั่ง AUTO_INCREMENT',
+              whatItDoes: 'บวกเลขเพิ่มทีละ 1 อัตโนมัติเมื่อเพิ่มแถวใหม่ และใช้เป็นคีย์หลักของตาราง',
+              where: 'ที่คอลัมน์ id ในตารางของ MySQL',
+              withWhat: 'กับชนิดข้อมูล INT, AUTO_INCREMENT และ PRIMARY KEY'
+            }
+          },
+          {
+            dialect: 'postgres', label: 'PostgreSQL',
+            code: 'id SERIAL PRIMARY KEY',
+            phonetic: 'ไอ-ดี ซี-เรียล ไพ-มา-รี่ คีย์',
+            breakdown: {
+              whatIsIt: 'นิยามคอลัมน์รันเลขอัตโนมัติแบบ PostgreSQL ด้วยชนิดข้อมูล SERIAL',
+              whatItDoes: 'สร้างลำดับตัวเลขอัตโนมัติให้แต่ละแถวที่เพิ่มเข้ามา และกำหนดเป็นคีย์หลัก',
+              where: 'ที่คอลัมน์ id ในตารางของ PostgreSQL',
+              withWhat: 'กับชนิดข้อมูล SERIAL และ PRIMARY KEY'
+            }
+          },
+          {
+            dialect: 'mssql', label: 'SQL Server (T-SQL)',
+            code: 'id INT IDENTITY(1,1) PRIMARY KEY',
+            phonetic: 'ไอ-ดี อินท์ ไอ-เดน-ทิ-ตี้ วัน คอมม่า วัน ไพ-มา-รี่ คีย์',
+            breakdown: {
+              whatIsIt: 'นิยามคอลัมน์รันเลขอัตโนมัติแบบ SQL Server โดยเริ่มที่ 1 และเพิ่มทีละ 1',
+              whatItDoes: 'สร้างรหัสลำดับอัตโนมัติตั้งแต่ค่าเริ่มต้น 1 เพิ่มครั้งละ 1 เมื่อเพิ่มข้อมูลใหม่',
+              where: 'ที่คอลัมน์ id ในตารางของ SQL Server',
+              withWhat: 'กับชนิดข้อมูล INT, IDENTITY(1,1) และ PRIMARY KEY'
+            }
+          },
+          {
+            dialect: 'oracle', label: 'Oracle (12c+)',
+            code: 'id NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY',
+            phonetic: 'ไอ-ดี นัม-เบอร์ เจ-เน-เร-เต็ด บาย ดี-ฟอลท์ แอส ไอ-เดน-ทิ-ตี้ ไพ-มา-รี่ คีย์',
+            breakdown: {
+              whatIsIt: 'นิยามคอลัมน์รันเลขอัตโนมัติแบบ Oracle โดยสร้างค่าให้อัตโนมัติหากไม่ได้ระบุค่ามา',
+              whatItDoes: 'สร้างเลขลำดับอัตโนมัติให้แถวใหม่ (หรือรับค่าที่กำหนดเองได้) และเป็นคีย์หลัก',
+              where: 'ที่คอลัมน์ id ในตารางของ Oracle',
+              withWhat: 'กับชนิดข้อมูล NUMBER, GENERATED BY DEFAULT AS IDENTITY และ PRIMARY KEY'
+            }
+          }
         ]
       },
       {
         topic: '3. การต่อข้อความ (String Concatenation)',
         desc: 'เชื่อมชื่อพนักงานและชื่อแผนกเข้าด้วยกันเป็นข้อความเดียว',
         items: [
-          { dialect: 'ansi', label: 'ANSI Standard', code: "SELECT name || ' (' || department || ')' AS info FROM employees;", phonetic: "ซี-เล็คท์ เนม ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'mysql', label: 'MySQL', code: "SELECT CONCAT(name, ' (', department, ')') AS info FROM employees;", phonetic: "ซี-เล็คท์ คอน-แคท เนม, ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'postgres', label: 'PostgreSQL', code: "SELECT name || ' (' || department || ')' AS info FROM employees;", phonetic: "ซี-เล็คท์ เนม ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'mssql', label: 'SQL Server (T-SQL)', code: "SELECT name + ' (' + department + ')' AS info FROM employees;", phonetic: "ซี-เล็คท์ เนม พลัส ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'oracle', label: 'Oracle', code: "SELECT name || ' (' || department || ')' AS info FROM employees;", phonetic: "ซี-เล็คท์ เนม ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์" }
+          {
+            dialect: 'ansi', label: 'ANSI Standard',
+            code: "SELECT name || ' (' || department || ')' AS info FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งรวมข้อความมาตรฐาน SQL โดยใช้เครื่องหมาย || เชื่อมข้อความเข้าด้วยกัน',
+              whatItDoes: 'นำชื่อพนักงาน วงเล็บเปิด ชื่อแผนก และวงเล็บปิด มาต่อเป็นคอลัมน์ info เดียว',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name, ข้อความ ' (', คอลัมน์ department และ ')' ตั้งชื่อผลลัพธ์ว่า info"
+            }
+          },
+          {
+            dialect: 'mysql', label: 'MySQL',
+            code: "SELECT CONCAT(name, ' (', department, ')') AS info FROM employees;",
+            phonetic: "ซี-เล็คท์ คอน-แคท เนม, ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งรวมข้อความแบบ MySQL โดยใช้ฟังก์ชัน CONCAT(...)',
+              whatItDoes: 'นำข้อความหลายส่วนมาต่อเรียงกันเป็นข้อความเดียวแล้วตั้งชื่อคอลัมน์ว่า info',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับฟังก์ชัน CONCAT ที่รับ name, ' (', department และ ')'"
+            }
+          },
+          {
+            dialect: 'postgres', label: 'PostgreSQL',
+            code: "SELECT name || ' (' || department || ')' AS info FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งรวมข้อความแบบ PostgreSQL โดยใช้ตัวดำเนินการ ||',
+              whatItDoes: 'เชื่อมชื่อพนักงานกับชื่อแผนกที่มีวงเล็บล้อมรอบ แล้วตั้งชื่อคอลัมน์ว่า info',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name, ' (', department และ ')'"
+            }
+          },
+          {
+            dialect: 'mssql', label: 'SQL Server (T-SQL)',
+            code: "SELECT name + ' (' + department + ')' AS info FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม พลัส ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งรวมข้อความแบบ SQL Server โดยใช้เครื่องหมาย + เชื่อมสตริง',
+              whatItDoes: 'นำชื่อพนักงานและชื่อแผนกมาบวกต่อกันเป็นข้อความเดียวในคอลัมน์ info',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name, เครื่องหมาย +, ' (', department และ ')'"
+            }
+          },
+          {
+            dialect: 'oracle', label: 'Oracle',
+            code: "SELECT name || ' (' || department || ')' AS info FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งรวมข้อความแบบ Oracle โดยใช้เครื่องหมาย ||',
+              whatItDoes: 'เชื่อมชื่อพนักงานและชื่อแผนกเป็นข้อความเดียวแล้วตั้งชื่อผลลัพธ์ว่า info',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name, ' (', department และ ')'"
+            }
+          }
         ]
       },
       {
         topic: '4. จัดการค่าว่าง NULL (Null Handling)',
         desc: 'หากคอลัมน์แผนกเป็นค่าว่าง (NULL) ให้แสดงคำว่า Unassigned แทน',
         items: [
-          { dialect: 'ansi', label: 'ANSI (แนะนำใช้ได้เกือบทุกค่าย)', code: "SELECT name, COALESCE(department, 'Unassigned') AS dept FROM employees;", phonetic: "ซี-เล็คท์ เนม, โค-อะ-เลส ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'mysql', label: 'MySQL', code: "SELECT name, IFNULL(department, 'Unassigned') AS dept FROM employees;", phonetic: "ซี-เล็คท์ เนม, อิฟ-นัล ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'postgres', label: 'PostgreSQL', code: "SELECT name, COALESCE(department, 'Unassigned') AS dept FROM employees;", phonetic: "ซี-เล็คท์ เนม, โค-อะ-เลส ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'mssql', label: 'SQL Server (T-SQL)', code: "SELECT name, ISNULL(department, 'Unassigned') AS dept FROM employees;", phonetic: "ซี-เล็คท์ เนม, อิส-นัล ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์" },
-          { dialect: 'oracle', label: 'Oracle', code: "SELECT name, NVL(department, 'Unassigned') AS dept FROM employees;", phonetic: "ซี-เล็คท์ เนม, เอ็น-วี-แอล ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์" }
+          {
+            dialect: 'ansi', label: 'ANSI (แนะนำใช้ได้เกือบทุกค่าย)',
+            code: "SELECT name, COALESCE(department, 'Unassigned') AS dept FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม, โค-อะ-เลส ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลพร้อมแทนที่ค่าว่าง (NULL) ด้วย COALESCE ซึ่งเป็นฟังก์ชันมาตรฐาน',
+              whatItDoes: 'ตรวจสอบค่าในแผนก ถ้าเป็น NULL ให้แสดงคำว่า Unassigned แทนในคอลัมน์ dept',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name และ COALESCE(department, 'Unassigned') ตั้งชื่อว่า dept"
+            }
+          },
+          {
+            dialect: 'mysql', label: 'MySQL',
+            code: "SELECT name, IFNULL(department, 'Unassigned') AS dept FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม, อิฟ-นัล ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ MySQL ที่ใช้ IFNULL เพื่อดักจับค่าว่าง',
+              whatItDoes: 'หาก department เป็น NULL จะเปลี่ยนเป็น Unassigned แล้วแสดงในคอลัมน์ dept',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name และ IFNULL(department, 'Unassigned')"
+            }
+          },
+          {
+            dialect: 'postgres', label: 'PostgreSQL',
+            code: "SELECT name, COALESCE(department, 'Unassigned') AS dept FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม, โค-อะ-เลส ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ PostgreSQL ที่ใช้ COALESCE คืนค่าแรกที่ไม่ใช่ NULL',
+              whatItDoes: 'หากไม่มีค่าแผนก (NULL) ให้แสดง Unassigned แทนในคอลัมน์ dept',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name และ COALESCE(department, 'Unassigned')"
+            }
+          },
+          {
+            dialect: 'mssql', label: 'SQL Server (T-SQL)',
+            code: "SELECT name, ISNULL(department, 'Unassigned') AS dept FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม, อิส-นัล ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ SQL Server ที่ใช้ ISNULL แทนที่ค่าว่าง',
+              whatItDoes: 'แทนที่ค่า NULL ของแผนกด้วยคำว่า Unassigned แล้วตั้งชื่อคอลัมน์ว่า dept',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name และ ISNULL(department, 'Unassigned')"
+            }
+          },
+          {
+            dialect: 'oracle', label: 'Oracle',
+            code: "SELECT name, NVL(department, 'Unassigned') AS dept FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม, เอ็น-วี-แอล ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ Oracle ที่ใช้ NVL แทนที่ค่าว่าง (NULL)',
+              whatItDoes: 'หาก department เป็น NULL ให้แสดงคำว่า Unassigned แทนในคอลัมน์ dept',
+              where: 'ที่ตารางพนักงาน (employees)',
+              withWhat: "กับคอลัมน์ name และ NVL(department, 'Unassigned')"
+            }
+          }
         ]
       }
     ];
 
     const accessWizardsData = [
       {
-        id: 0,
-        title: 'Simple Query Wizard',
-        phonetic: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด',
-        speakTitleThai: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด',
+        id: 0, title: 'Simple Query Wizard', phonetic: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด', speakTitleThai: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด',
         enDesc: 'This wizard creates a select query from the fields you pick.',
         enDescPhonetic: 'ดิส วิ-ซาร์ด ครี-เอทส์ อะ ซี-เล็คท์ เควีย-รี่ ฟรอม เดอะ ฟีลด์ส ยู พิค',
         speakDescThai: 'ดิส วิ-ซาร์ด ครี-เอทส์ อะ ซี-เล็คท์ เควีย-รี่ ฟรอม เดอะ ฟีลด์ส ยู พิค — ตัวช่วยนี้จะสร้างคำสั่งดึงข้อมูลจากฟิลด์ที่คุณเลือก',
@@ -884,10 +1245,7 @@
           </div>`
       },
       {
-        id: 1,
-        title: 'Crosstab Query Wizard',
-        phonetic: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด',
-        speakTitleThai: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด',
+        id: 1, title: 'Crosstab Query Wizard', phonetic: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด', speakTitleThai: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด',
         enDesc: 'This wizard creates a crosstab query that displays data in a compact, spreadsheet-like format.',
         enDescPhonetic: 'ดิส วิ-ซาร์ด ครี-เอทส์ อะ ครอส-แท็บ เควีย-รี่ แดท ดิส-เพลย์ส เด-ต้า อิน อะ คอม-แพคท์ สเปรด-ชีท-ไลค์ ฟอร์-แมท',
         speakDescThai: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด — ตัวช่วยสร้างตารางสรุปข้อมูลแบบไขว้ คล้ายตารางสรุปผลแบบตารางไขว้ในสเปรดชีต',
@@ -913,10 +1271,7 @@
           </div>`
       },
       {
-        id: 2,
-        title: 'Find Duplicates Query Wizard',
-        phonetic: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด',
-        speakTitleThai: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด',
+        id: 2, title: 'Find Duplicates Query Wizard', phonetic: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด', speakTitleThai: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด',
         enDesc: 'This wizard creates a query that finds records with duplicate field values in a single table or query.',
         enDescPhonetic: 'ดิส วิ-ซาร์ด ครี-เอทส์ อะ เควีย-รี่ แดท ไฟน์ดส์ เร็ค-คอร์ดส วิธ ดิว-พลิ-เคท ฟีลด์ แวล-ยูส์',
         speakDescThai: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด — ตัวช่วยค้นหาข้อมูลที่ซ้ำกันในตาราง',
@@ -935,10 +1290,7 @@
           </div>`
       },
       {
-        id: 3,
-        title: 'Find Unmatched Query Wizard',
-        phonetic: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด',
-        speakTitleThai: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด',
+        id: 3, title: 'Find Unmatched Query Wizard', phonetic: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด', speakTitleThai: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด',
         enDesc: 'This wizard creates a query that finds records in one table that have no related records in another table.',
         enDescPhonetic: 'ดิส วิ-ซาร์ด ครี-เอทส์ อะ เควีย-รี่ แดท ไฟน์ดส์ เร็ค-คอร์ดส อิน วัน เท-เบิล แดท แฮฟ โน รี-เล-เท็ด เร็ค-คอร์ดส',
         speakDescThai: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด — ตัวช่วยค้นหาข้อมูลในตารางหนึ่งที่ไม่มีคู่ตรงกันในอีกตารางหนึ่ง',
@@ -1005,11 +1357,477 @@
     ];
 
     // ==========================================
-    // 2. THAI MALE VOICE ENGINE & TOAST UTILITIES
+    // 2. VBA + MS ACCESS SUITE DATA
     // ==========================================
+    const vbaSectionsData = {
+      connect: [
+        {
+          title: '1.1 เชื่อมต่อด้วย ADODB.Connection (Late Binding - ไม่ต้องติ๊ก Reference)',
+          desc: 'เหมาะสำหรับเขียนจาก Excel VBA ไปยังไฟล์ฐานข้อมูล Access (.accdb) โดยไม่ต้องไปตั้งค่า Tools > References บนเครื่องอื่น',
+          code: `Sub ConnectAccess_ADODB()
+    ' ประกาศตัวแปรสำหรับเก็บอ็อบเจกต์เชื่อมต่อฐานข้อมูล (ADODB.Connection), ที่อยู่ไฟล์ และสตริงการเชื่อมต่อ
+    Dim conn As Object
+    Dim dbPath As String
+    Dim connStr As String
+
+    ' ระบุตำแหน่งไฟล์ฐานข้อมูล Access (.accdb) ที่อยู่ในโฟลเดอร์เดียวกับไฟล์งานปัจจุบัน
+    dbPath = ThisWorkbook.Path & "\\Database1.accdb"
+
+    ' สร้าง Connection String โดยใช้ Provider ของ Microsoft Access (.accdb/.mdb)
+    connStr = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";Persist Security Info=False;"
+
+    ' สร้างอ็อบเจกต์ ADODB.Connection แบบ Late Binding (ไม่ต้องอ้างอิงไลบรารีล่วงหน้าใน Tools > References)
+    Set conn = CreateObject("ADODB.Connection")
+
+    ' สั่งเปิดการเชื่อมต่อเข้าสู่ฐานข้อมูล Access
+    conn.Open connStr
+
+    ' ตรวจสอบสถานะการเชื่อมต่อ (conn.State = 1 หมายถึง adStateOpen หรือเชื่อมต่อสำเร็จแล้ว)
+    If conn.State = 1 Then
+        MsgBox "เชื่อมต่อฐานข้อมูล Access สำเร็จแล้วครับ", vbInformation
+    End If
+
+    ' ปิดการเชื่อมต่อและคืนหน่วยความจำทุกครั้งหลังใช้งานเสร็จ เพื่อป้องกันไฟล์ค้างหรือล็อก
+    conn.Close
+    Set conn = Nothing
+End Sub`,
+          phonetic: 'ซับ คอน-เน็คท์ แอค-เซส เอ-ดี-โอ-ดี-บี, ดิม คอนน์ แอส อ็อบ-เจ็คท์, ดิม ดี-บี พาธ แอส สตริง, ดิม คอนน์ สตริง แอส สตริง, เซ็ท คอนน์ อี-ควอลส์ ครี-เอท อ็อบ-เจ็คท์ แอค-ทีฟ-เอ็กซ์ ดา-ต้า อ็อบ-เจ็คท์ส คอน-เน็ค-ชั่น, คอนน์ โอ-เพ่น คอนน์ สตริง, คอนน์ โคลส, เซ็ท คอนน์ อี-ควอลส์ นัท-ธิง',
+          detailedNote: 'วิธีนี้เหมาะอย่างยิ่งเวลาส่งไฟล์ Excel ที่มีโค้ด VBA ให้เพื่อนร่วมงานหรือนำไปรันบนหลายเครื่อง เพราะใช้ CreateObject ไม่ต้องกังวลว่าเครื่องปลายทางจะติ๊ก Reference ของ ADODB ไว้หรือไม่ และต้องปิด conn.Close พร้อม Set conn = Nothing เสมอเพื่อไม่ให้เกิดไฟล์ล็อก (.laccdb) ค้าง',
+          breakdown: {
+            whatIsIt: 'โค้ด VBA สร้างอ็อบเจกต์ ADODB.Connection เพื่อเปิดการเชื่อมต่อกับไฟล์ .accdb',
+            whatItDoes: 'กำหนดที่อยู่ไฟล์ฐานข้อมูลและ Connection String แล้วเปิดการเชื่อมต่อและปิดเมื่อเสร็จ',
+            where: 'ที่ไฟล์ฐานข้อมูล Microsoft Access (.accdb) ที่ระบุใน dbPath',
+            withWhat: 'กับ Provider Microsoft.ACE.OLEDB.12.0 และเมธอด .Open / .Close'
+          }
+        },
+        {
+          title: '1.2 เชื่อมต่อภายในไฟล์ Access เองด้วย CurrentDb (DAO)',
+          desc: 'หากโค้ด VBA อยู่ในฟอร์มหรือโมดูลของไฟล์ Access โดยตรง สามารถเรียกใช้ CurrentDb ได้ทันที',
+          code: `Sub ConnectInsideAccess_DAO()
+    ' ประกาศตัวแปร db ให้เป็นชนิด DAO.Database สำหรับอ้างอิงฐานข้อมูลปัจจุบันใน MS Access
+    Dim db As DAO.Database
+
+    ' ดึงอ้างอิงของฐานข้อมูลที่เปิดใช้งานอยู่ ณ ขณะนั้นมาเก็บไว้ในตัวแปร db
+    Set db = CurrentDb
+
+    ' แสดงชื่อและเส้นทางไฟล์ของฐานข้อมูลปัจจุบันผ่านกล่องข้อความ MsgBox
+    MsgBox "ชื่อฐานข้อมูลปัจจุบัน: " & db.Name, vbInformation
+
+    ' คืนค่าอ็อบเจกต์เมื่อใช้งานเสร็จสิ้น
+    Set db = Nothing
+End Sub`,
+          phonetic: 'ซับ คอน-เน็คท์ อิน-ไซด์ แอค-เซส ดี-เอ-โอ, ดิม ดี-บี แอส ดี-เอ-โอ ดา-ต้า-เบส, เซ็ท ดี-บี อี-ควอลส์ เคอร์-เร็นท์ ดี-บี, เซ็ท ดี-บี อี-ควอลส์ นัท-ธิง',
+          detailedNote: 'CurrentDb เป็นคำสั่งมาตรฐานของ DAO (Data Access Objects) ที่ใช้ได้เฉพาะเมื่อเขียน VBA อยู่ภายในโปรแกรม Microsoft Access เท่านั้น ไม่สามารถเรียกใช้จาก Excel VBA ได้โดยตรง หากเรียกจาก Excel ต้องใช้ ADODB เหมือนข้อ 1.1',
+          breakdown: {
+            whatIsIt: 'การอ้างอิงฐานข้อมูลปัจจุบันใน Microsoft Access ผ่านอ็อบเจกต์ CurrentDb (DAO)',
+            whatItDoes: 'เข้าถึงฐานข้อมูลที่เปิดอยู่โดยตรงและอ่านชื่อไฟล์ฐานข้อมูลมาแสดง',
+            where: 'ที่ฐานข้อมูล Microsoft Access ปัจจุบันที่กำลังทำงานอยู่',
+            withWhat: 'กับตัวแปร db ชนิด DAO.Database และฟังก์ชัน CurrentDb'
+          }
+        }
+      ],
+      query: [
+        {
+          title: '2.1 ดึงข้อมูลด้วย SELECT และวนลูปอ่านค่าจาก Recordset',
+          desc: 'ใช้ ADODB.Recordset ดึงข้อมูลพนักงานแผนก ROUTER แล้ววนลูปอ่านค่าทีละแถวด้วย Do Until rs.EOF',
+          code: `Sub QueryEmployeesFromAccess()
+    ' ประกาศตัวแปรสำหรับ Connection, Recordset, คำสั่ง SQL และที่อยู่ไฟล์ฐานข้อมูล
+    Dim conn As Object
+    Dim rs As Object
+    Dim sql As String
+    Dim dbPath As String
+
+    ' เปิดการเชื่อมต่อกับไฟล์ Database1.accdb
+    dbPath = ThisWorkbook.Path & "\\Database1.accdb"
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
+
+    ' เขียนคำสั่ง SQL SELECT เพื่อดึงคอลัมน์ ID, FullName, Department, Salary เฉพาะแผนก ROUTER และเรียงเงินเดือนจากมากไปน้อย
+    sql = "SELECT ID, FullName, Department, Salary FROM Employees WHERE Department = 'ROUTER' ORDER BY Salary DESC;"
+
+    ' สร้างอ็อบเจกต์ ADODB.Recordset เพื่อรับชุดข้อมูลผลลัพธ์จากการ Query
+    Set rs = CreateObject("ADODB.Recordset")
+
+    ' เปิด Recordset โดยระบุโหมดอ่านอย่างเดียว (adOpenForwardOnly = 0, adLockReadOnly = 1) เพื่อประสิทธิภาพและความปลอดภัย
+    rs.Open sql, conn, 0, 1
+
+    ' วนลูปอ่านข้อมูลทีละแถวจนกว่าจะถึงจุดสิ้นสุดของข้อมูล (rs.EOF = End Of File)
+    Do Until rs.EOF
+        ' อ่านค่าจากแต่ละคอลัมน์ผ่าน rs.Fields("ชื่อคอลัมน์").Value แล้วพิมพ์ลงหน้าต่าง Immediate (Ctrl+G)
+        Debug.Print rs.Fields("ID").Value, _
+                    rs.Fields("FullName").Value, _
+                    rs.Fields("Salary").Value
+
+        ' เลื่อนตัวชี้ไปยังแถวถัดไป มิฉะนั้นจะเกิด Infinite Loop (วนซ้ำไม่รู้จบ)
+        rs.MoveNext
+    Loop
+
+    ' ปิด Recordset และ Connection พร้อมล้างค่าอ็อบเจกต์ออกจากหน่วยความจำ
+    rs.Close
+    conn.Close
+    Set rs = Nothing
+    Set conn = Nothing
+End Sub`,
+          phonetic: 'ซับ คิว-เวอ-รี่ เอ็ม-พลอย-ยีส์ ฟรอม แอค-เซส, ดิม คอนน์ แอส อ็อบ-เจ็คท์, ดิม อาร์-เอส แอส อ็อบ-เจ็คท์, ซี-เล็คท์ ไอ-ดี, ฟูล-เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ดิ-พาร์ท-เม้นท์ อี-ควอลส์ เรา-เตอร์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง, อาร์-เอส โอ-เพ่น เอส-คิว-แอล คอนน์, ดู อัน-ทิล อาร์-เอส อี-โอ-เอฟ, อาร์-เอส มูฟ เน็กซ์, ลูป',
+          detailedNote: 'หัวใจของการอ่านข้อมูลใน VBA คือการเช็ก rs.EOF และเรียก rs.MoveNext ทุกครั้งในลูป หากไม่มี rs.MoveNext โปรแกรมจะค้างอยู่ที่แถวแรกตลอดไป และสามารถนำค่า rs.Fields(...).Value ไปใส่ในเซลล์ Excel ได้ เช่น ws.Cells(r, c).Value = rs.Fields("FullName").Value',
+          breakdown: {
+            whatIsIt: 'โค้ดสืบค้นข้อมูลจากตาราง Employees ใน Access และวนอ่านผลลัพธ์ทีละแถว',
+            whatItDoes: 'รันคำสั่ง SELECT กรองเฉพาะแผนก ROUTER เรียงเงินเดือนจากมากไปน้อย และพิมพ์ค่าออกทาง Immediate Window',
+            where: 'ที่ตาราง Employees ในฐานข้อมูล Access',
+            withWhat: 'กับอ็อบเจกต์ ADODB.Recordset, rs.Fields(...).Value และ rs.MoveNext'
+          }
+        }
+      ],
+      crud: [
+        {
+          title: '3.1 Create (INSERT), Read (SELECT), Update (UPDATE) และ Delete (DELETE)',
+          desc: 'ตัวอย่างคำสั่งพื้นฐานครบทั้ง 4 แบบ โดยใช้ conn.Execute สำหรับคำสั่งที่เปลี่ยนแปลงข้อมูล (INSERT, UPDATE, DELETE)',
+          code: `Sub BasicCRUD_Access()
+    ' ประกาศตัวแปรสำหรับ Connection, เส้นทางไฟล์ และจำนวนแถวที่ได้รับผลกระทบ (recordsAffected)
+    Dim conn As Object
+    Dim dbPath As String
+    Dim recordsAffected As Long
+
+    dbPath = ThisWorkbook.Path & "\\Database1.accdb"
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
+
+    ' เปิดระบบดักจับข้อผิดพลาด หากคำสั่ง SQL หรือการเชื่อมต่อผิดพลาด ให้กระโดดไปที่ ErrHandler
+    On Error GoTo ErrHandler
+
+    ' 1. CREATE (INSERT) - เพิ่มข้อมูลพนักงานแถวใหม่ลงในตาราง Employees
+    conn.Execute "INSERT INTO Employees (FullName, Department, Salary) " & _
+                 "VALUES ('Somchai', 'ROUTER', 25000);", recordsAffected
+
+    ' 2. READ (SELECT) - อ่านข้อมูลจากตาราง (ดูรายละเอียดการเปิด Recordset ในหัวข้อที่ 2 Query)
+
+    ' 3. UPDATE - แก้ไขเงินเดือนของพนักงานชื่อ Somchai เป็น 27500 (ควรระบุ WHERE เพื่อไม่ให้แก้ทุกแถว)
+    conn.Execute "UPDATE Employees SET Salary = 27500 " & _
+                 "WHERE FullName = 'Somchai';", recordsAffected
+
+    ' 4. DELETE - ลบข้อมูลแถวที่ตรงกับเงื่อนไขออกจากตาราง (ควรตรวจสอบเงื่อนไข WHERE ให้รัดกุมก่อนลบจริง)
+    conn.Execute "DELETE FROM Employees " & _
+                 "WHERE FullName = 'Somchai' AND Salary = 27500;", recordsAffected
+
+    MsgBox "ดำเนินการ CRUD เสร็จสมบูรณ์", vbInformation
+    GoTo CleanExit
+
+ErrHandler:
+    ' แจ้งรายละเอียดข้อผิดพลาดที่เกิดขึ้นให้ผู้ใช้ทราบ
+    MsgBox "เกิดข้อผิดพลาด: " & Err.Description, vbExclamation
+
+CleanExit:
+    ' ปิดการเชื่อมต่อและล้างตัวแปรอ็อบเจกต์เสมอ ไม่ว่าจะทำงานสำเร็จหรือเกิด Error
+    If Not conn Is Nothing Then
+        If conn.State = 1 Then conn.Close
+        Set conn = Nothing
+    End If
+End Sub`,
+          phonetic: 'ซับ เบ-สิค ซี-อาร์-ยู-ดี แอค-เซส, คอนน์ เอ็ก-ซี-คิวท์ อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์ แวล-ยูส์ สม-ชาย เรา-เตอร์ ทเวน-ตี้-ไฟว์ เธา-ซันด์, อัป-เดท เอ็ม-พลอย-ยีส์ เซ็ท แซ-ละ-รี่ อี-ควอลส์ ทเวน-ตี้-เซ-เว่น ไฟฟ์ ฮัน-เดร็ด แวร์ ฟูล-เนม อี-ควอลส์ สม-ชาย, ดี-ลีท ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ฟูล-เนม อี-ควอลส์ สม-ชาย',
+          detailedNote: 'ข้อควรระวังสำคัญที่สุดของ UPDATE และ DELETE คือ "อย่าลืมเงื่อนไข WHERE" เพราะหากลืม WHERE คำสั่ง UPDATE จะแก้ค่าทุกแถวในทั้งตาราง และคำสั่ง DELETE จะลบข้อมูลทุกแถวในตารางทิ้งทั้งหมดทันที',
+          breakdown: {
+            whatIsIt: 'รวมคำสั่งเพิ่ม แก้ไข และลบข้อมูลในฐานข้อมูล Access จาก VBA พร้อมโครงสร้างดักจับข้อผิดพลาด',
+            whatItDoes: 'แทรกข้อมูลพนักงานใหม่ อัปเดตเงินเดือน และลบข้อมูลที่ทดสอบออกตามลำดับ',
+            where: 'ที่ตาราง Employees ในฐานข้อมูล Access',
+            withWhat: 'กับเมธอด conn.Execute และคำสั่ง SQL INSERT, UPDATE, DELETE'
+          }
+        }
+      ],
+      params: [
+        {
+          title: '4.1 Parameterized Query ป้องกัน SQL Injection และ Error จากวันที่ (ADODB.Command)',
+          desc: 'ใช้เครื่องหมาย ? แทนค่าพารามิเตอร์ และระบุชนิดข้อมูลชัดเจน เช่น adVarWChar (202) สำหรับข้อความไทย/อังกฤษ และ adDate (7) สำหรับวันที่โดยตรง (ไม่ต้องแปลงวันที่เป็นสตริงที่เสี่ยงต่อ Locale ของเครื่อง)',
+          code: `Sub InsertEventSafe(ByVal eventTitle As String, ByVal eventDate As Date, ByVal amount As Currency)
+    ' กำหนดค่าคงที่ของ ADODB ไว้ในโค้ด เพื่อให้รันได้ทุกเครื่องโดยไม่ต้องพึ่ง Type Library
+    Const adCmdText As Long = 1
+    Const adVarWChar As Long = 202 ' ชนิดข้อความ Unicode (รองรับภาษาไทยและอักขระพิเศษ)
+    Const adDate As Long = 7      ' ชนิดวันที่/เวลาโดยตรง (แก้ปัญหาวัน/เดือนสลับกันตาม Locale)
+    Const adCurrency As Long = 6  ' ชนิดสกุลเงิน/ทศนิยมทางการเงิน
+    Const adParamInput As Long = 1
+
+    Dim conn As Object
+    Dim cmd As Object
+    Dim dbPath As String
+    Dim cleanDate As Date
+
+    ' ใช้ DateValue เพื่อตัดเศษเวลาออกและยืนยันค่าให้เป็นชนิด Date ที่ถูกต้อง
+    cleanDate = DateValue(eventDate)
+
+    dbPath = ThisWorkbook.Path & "\\Database1.accdb"
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
+
+    ' สร้างอ็อบเจกต์ ADODB.Command เพื่อส่งคำสั่ง SQL แบบแยกพารามิเตอร์
+    Set cmd = CreateObject("ADODB.Command")
+    Set cmd.ActiveConnection = conn
+    cmd.CommandType = adCmdText
+    cmd.Prepared = True
+
+    ' ใช้เครื่องหมาย ? แทนค่าข้อมูลทั้งหมด ระบบจะผูกค่าแยกต่างหาก ไม่นำข้อมูลไปต่อเป็นโค้ด SQL โดยตรง
+    cmd.CommandText = "INSERT INTO EventLogs (EventTitle, EventDate, Amount) VALUES (?, ?, ?);"
+
+    ' ผูกพารามิเตอร์ลำดับที่ 1: ชื่อเหตุการณ์ (ต่อให้มีเครื่องหมาย ' หรือคำสั่ง SQL ปะปนมาก็ไม่เกิด SQL Injection)
+    cmd.Parameters.Append cmd.CreateParameter("@EventTitle", adVarWChar, adParamInput, 255, eventTitle)
+
+    ' ผูกพารามิเตอร์ลำดับที่ 2: วันที่ชนิด adDate โดยตรง (ไม่ต้องจัดรูปแบบสตริง #dd/mm/yyyy# หรือ #mm/dd/yyyy# เอง)
+    cmd.Parameters.Append cmd.CreateParameter("@EventDate", adDate, adParamInput, , cleanDate)
+
+    ' ผูกพารามิเตอร์ลำดับที่ 3: จำนวนเงิน
+    cmd.Parameters.Append cmd.CreateParameter("@Amount", adCurrency, adParamInput, , amount)
+
+    ' สั่งประมวลผลคำสั่งพร้อมพารามิเตอร์
+    cmd.Execute
+
+    Set cmd = Nothing
+    conn.Close
+    Set conn = Nothing
+End Sub`,
+          phonetic: 'ซับ อิน-เสิร์ท อี-เว้นท์ เซฟ, คอนส์ แอด-วาร์-ดับเบิล-ยู-ชาร์ อี-ควอลส์ ทู ซี-โร ทู, คอนส์ แอด-เดท อี-ควอลส์ เซ-เว่น, เซ็ท ซี-เอ็ม-ดี อี-ควอลส์ ครี-เอท อ็อบ-เจ็คท์ แอค-ทีฟ-เอ็กซ์ ดา-ต้า อ็อบ-เจ็คท์ส คอม-มานด์, ซี-เอ็ม-ดี พา-รา-มิ-เตอร์ส แอป-เพนด์, ซี-เอ็ม-ดี เอ็ก-ซี-คิวท์',
+          detailedNote: 'การส่งค่าผ่าน Parameters ช่วยให้ฐานข้อมูลมองข้อมูลที่ผู้ใช้กรอกเป็น "ข้อมูลล้วน ๆ" ไม่ใช่ส่วนหนึ่งของคำสั่ง SQL จึงป้องกัน SQL Injection ได้อย่างมีประสิทธิภาพ และเมื่อส่งวันที่เป็น adDate จากตัวแปร Date จะช่วยลด Error จากการที่เครื่องผู้ใช้ตั้งค่าภูมิภาค (Locale) ต่างกัน เช่น วัน/เดือน/ปี หรือปี พ.ศ.',
+          breakdown: {
+            whatIsIt: 'การส่งค่าเข้าคำสั่ง SQL ผ่าน ADODB.Command และ CreateParameter แทนการต่อสตริงโดยตรง',
+            whatItDoes: 'ป้องกัน SQL Injection จากอักขระพิเศษ และส่งค่าวันที่เป็นชนิด Date ตรง ๆ เพื่อเลี่ยง Error จากรูปแบบวันที่',
+            where: 'ที่ตาราง EventLogs ในฐานข้อมูล Access',
+            withWhat: 'กับเครื่องหมาย ?, adVarWChar (202), adDate (7) และ DateValue(eventDate)'
+          }
+        },
+        {
+          title: '4.2 ฟังก์ชันช่วยแปลงวันที่เป็นสตริงมาตรฐาน #MM/DD/YYYY# และค้นหาช่วงวันที่แบบปลอดภัย',
+          desc: 'ตัวอย่างฟังก์ชัน FormatAccessDate และการใช้ BETWEEN ? AND ? แบบ Parameterized เพื่อค้นหาข้อมูลระหว่างวันอย่างปลอดภัย',
+          code: `Public Function FormatAccessDate(ByVal dt As Date) As String
+    ' หากจำเป็นต้องเขียนวันที่ลงในสตริงของ Access SQL โดยตรง ต้องใช้รูปแบบเดือน/วัน/ปี (mm/dd/yyyy) ครอบด้วย #
+    FormatAccessDate = "#" & Format$(DateValue(dt), "mm/dd/yyyy") & "#"
+End Function
+
+Sub QueryByDateRangeSafe(ByVal startDate As Date, ByVal endDate As Date)
+    Const adCmdText As Long = 1
+    Const adDate As Long = 7
+    Const adParamInput As Long = 1
+
+    Dim conn As Object
+    Dim cmd As Object
+    Dim rs As Object
+    Dim dbPath As String
+
+    dbPath = ThisWorkbook.Path & "\\Database1.accdb"
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
+
+    Set cmd = CreateObject("ADODB.Command")
+    Set cmd.ActiveConnection = conn
+    cmd.CommandType = adCmdText
+
+    ' ใช้ BETWEEN ? AND ? ร่วมกับพารามิเตอร์ชนิด adDate เพื่อกรองช่วงวันที่อย่างปลอดภัย
+    cmd.CommandText = "SELECT EventTitle, EventDate FROM EventLogs WHERE EventDate BETWEEN ? AND ? ORDER BY EventDate;"
+
+    ' ส่งวันเริ่มต้นและวันสิ้นสุดเป็นชนิด adDate โดยใช้ DateValue เพื่อความแม่นยำของวันที่
+    cmd.Parameters.Append cmd.CreateParameter("@StartDate", adDate, adParamInput, , DateValue(startDate))
+    cmd.Parameters.Append cmd.CreateParameter("@EndDate", adDate, adParamInput, , DateValue(endDate))
+
+    ' รัน Command แล้วรับผลลัพธ์กลับมาเป็น Recordset เพื่อวนลูปอ่านค่า
+    Set rs = cmd.Execute
+
+    Do Until rs.EOF
+        Debug.Print rs.Fields("EventTitle").Value, rs.Fields("EventDate").Value
+        rs.MoveNext
+    Loop
+
+    rs.Close
+    Set rs = Nothing
+    Set cmd = Nothing
+    conn.Close
+    Set conn = Nothing
+End Sub`,
+          phonetic: 'พับ-ลิค ฟัง-ก์-ชั่น ฟอร์-แมท แอค-เซส เดท, ฟอร์-แมท เดท-แวล-ยู ดี-ที, เอ็ม-เอ็ม แสลช ดี-ดี แสลช วาย-วาย-วาย-วาย, ซับ คิว-เวอ-รี่ บาย เดท เรนจ์ เซฟ, แวร์ อี-เว้นท์ เดท บี-ทวีน แอนด์',
+          detailedNote: 'ใน Microsoft Access หากเขียนวันที่แบบสตริงตรง ๆ ใน SQL เช่น #12/03/2026# Access จะตีความเป็นเดือนธันวาคม วันที่ 3 (mm/dd/yyyy) เสมอ แม้ว่าวินโดวส์เครื่องนั้นจะตั้งเป็น dd/mm/yyyy ก็ตาม การใช้ Parameterized Query ชนิด adDate จึงช่วยให้จัดการวันที่ได้แม่นยำและลดความผิดพลาด',
+          breakdown: {
+            whatIsIt: 'ตัวช่วยจัดการช่วงวันที่ (BETWEEN ? AND ?) และฟังก์ชันแปลงวันที่สำหรับ Access',
+            whatItDoes: 'ค้นหาข้อมูลระหว่างวันเริ่มต้นและวันสิ้นสุดโดยไม่ติดปัญหาเครื่องหมายคำพูดหรือลำดับวัน/เดือนสลับกัน',
+            where: 'ที่คอลัมน์ EventDate ในตาราง EventLogs',
+            withWhat: 'กับพารามิเตอร์ชนิด adDate, DateValue() และ Format$(..., "mm/dd/yyyy")'
+          }
+        }
+      ],
+      addevent: [
+        {
+          title: '5.1 ฟังก์ชัน addEvent สำหรับบันทึกเหตุการณ์ลง Access และตัวอย่างการเรียกใช้',
+          desc: 'ออกแบบเป็น Function ที่คืนค่า True เมื่อบันทึกสำเร็จ และ False เมื่อเกิดข้อผิดพลาด พร้อมตรวจสอบค่าว่างและวันที่อัตโนมัติ',
+          code: `Public Function addEvent( _
+    ByVal eventTitle As String, _
+    ByVal eventDate As Variant, _
+    Optional ByVal locationName As String = "", _
+    Optional ByVal notes As String = "" _
+) As Boolean
+    ' ค่าคงที่ของ ADODB สำหรับกำหนดชนิดข้อมูลและประเภทคำสั่ง
+    Const adCmdText As Long = 1
+    Const adVarWChar As Long = 202
+    Const adDate As Long = 7
+    Const adParamInput As Long = 1
+
+    Dim conn As Object
+    Dim cmd As Object
+    Dim dbPath As String
+    Dim validDate As Date
+
+    ' เริ่มต้นการดักจับข้อผิดพลาด หากมีจุดใดผิดพลาดจะไปที่ ErrHandler และคืนค่า False
+    On Error GoTo ErrHandler
+
+    ' ขั้นตอนที่ 1: ตรวจสอบว่ามีการระบุชื่อเหตุการณ์หรือไม่ (ห้ามเป็นค่าว่างหรือมีแต่ช่องว่าง)
+    If Len(Trim$(eventTitle)) = 0 Then
+        Err.Raise vbObjectError + 1001, "addEvent", "กรุณาระบุชื่อเหตุการณ์ (eventTitle)"
+    End If
+
+    ' ขั้นตอนที่ 2: ตรวจสอบและแปลงค่าวันที่ให้ปลอดภัย
+    ' - ถ้าไม่ส่งมา, เป็น Null หรือเป็นสตริงว่าง -> ใช้วันที่ปัจจุบัน (Date)
+    ' - ถ้าเป็นวันที่ที่ถูกต้อง (IsDate) -> แปลงเป็น DateValue(CDate(...))
+    ' - ถ้าส่งค่าที่ไม่ใช่วันที่ -> แจ้ง Error ชัดเจน
+    If IsMissing(eventDate) Or IsNull(eventDate) Or Trim$(CStr(eventDate)) = "" Then
+        validDate = Date
+    ElseIf IsDate(eventDate) Then
+        validDate = DateValue(CDate(eventDate))
+    Else
+        Err.Raise vbObjectError + 1002, "addEvent", "รูปแบบวันที่ไม่ถูกต้อง: " & CStr(eventDate)
+    End If
+
+    ' ขั้นตอนที่ 3: เปิดการเชื่อมต่อกับไฟล์ฐานข้อมูล Access
+    dbPath = ThisWorkbook.Path & "\\Database1.accdb"
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
+
+    ' ขั้นตอนที่ 4: สร้าง Parameterized Command เพื่อเพิ่มข้อมูลลงตาราง Events อย่างปลอดภัย
+    Set cmd = CreateObject("ADODB.Command")
+    Set cmd.ActiveConnection = conn
+    cmd.CommandType = adCmdText
+    cmd.Prepared = True
+    cmd.CommandText = "INSERT INTO Events (EventTitle, EventDate, LocationName, Notes, CreatedAt) " & _
+                      "VALUES (?, ?, ?, ?, ?);"
+
+    ' ผูกค่าพารามิเตอร์ทีละคอลัมน์ตามลำดับเครื่องหมาย ?
+    cmd.Parameters.Append cmd.CreateParameter("@EventTitle", adVarWChar, adParamInput, 255, Trim$(eventTitle))
+    cmd.Parameters.Append cmd.CreateParameter("@EventDate", adDate, adParamInput, , validDate)
+    cmd.Parameters.Append cmd.CreateParameter("@LocationName", adVarWChar, adParamInput, 255, Trim$(locationName))
+    cmd.Parameters.Append cmd.CreateParameter("@Notes", adVarWChar, adParamInput, 255, Trim$(notes))
+    cmd.Parameters.Append cmd.CreateParameter("@CreatedAt", adDate, adParamInput, , Now)
+
+    ' สั่งบันทึกข้อมูลลงตารางและตั้งค่าผลลัพธ์ของฟังก์ชันเป็น True
+    cmd.Execute
+    addEvent = True
+    GoTo CleanExit
+
+ErrHandler:
+    ' หากเกิดข้อผิดพลาด ให้คืนค่า False และแสดงข้อความแจ้งเตือน
+    addEvent = False
+    MsgBox "addEvent ล้มเหลว: " & Err.Description, vbExclamation, "ข้อผิดพลาด"
+
+CleanExit:
+    ' ปิดการเชื่อมต่อและล้างอ็อบเจกต์ทุกครั้งก่อนออกจากฟังก์ชัน
+    If Not cmd Is Nothing Then Set cmd = Nothing
+    If Not conn Is Nothing Then
+        If conn.State = 1 Then conn.Close
+        Set conn = Nothing
+    End If
+End Function
+
+' --- ตัวอย่างการเรียกใช้งานฟังก์ชัน addEvent ---
+Sub Test_addEvent()
+    Dim ok As Boolean
+
+    ' ทดลองส่งชื่อเหตุการณ์ที่มีเครื่องหมาย ' ปะปนอยู่ เพื่อยืนยันว่า Parameterized Query จัดการได้ปลอดภัย
+    ok = addEvent( _
+        eventTitle:="Audit Router Line 'A'", _
+        eventDate:=#12/03/2026#, _
+        locationName:="Plant 2", _
+        notes:="ตรวจสอบระบบเรียบร้อย" _
+    )
+
+    If ok Then
+        MsgBox "บันทึกเหตุการณ์ลง Access เรียบร้อยแล้วครับ", vbInformation
+    End If
+End Sub`,
+          phonetic: 'พับ-ลิค ฟัง-ก์-ชั่น แอด อี-เว้นท์, บาย แวล อี-เว้นท์ ไท-เทิล แอส สตริง, บาย แวล อี-เว้นท์ เดท แอส แว-รี-แอ้นท์, ออพ-ชั่น-แนล บาย แวล โล-เค-ชั่น เนม แอส สตริง, ออพ-ชั่น-แนล บาย แวล โนทส์ แอส สตริง, แอส บูล-เลี่ยน, ซับ เทสท์ แอด อี-เว้นท์',
+          detailedNote: 'ฟังก์ชัน addEvent ถูกออกแบบให้เรียกใช้ง่ายจากปุ่มกดหรือฟอร์มต่าง ๆ โดยกำหนดพารามิเตอร์ locationName และ notes เป็น Optional (จะใส่หรือไม่ใส่ก็ได้) และหากไม่ระบุ eventDate ระบบจะใช้วันที่ปัจจุบันให้อัตโนมัติ พร้อมคืนค่า True/False เพื่อนำไปตรวจสอบต่อได้ทันที',
+          breakdown: {
+            whatIsIt: 'ฟังก์ชัน addEvent ที่รับข้อมูลเหตุการณ์และวันที่เพื่อบันทึกลงตาราง Events ใน Access แบบปลอดภัย',
+            whatItDoes: 'ตรวจความถูกต้องของชื่อและวันที่ ใช้พารามิเตอร์ป้องกัน SQL Injection และคืนค่า True/False',
+            where: 'ที่ตาราง Events ในฐานข้อมูล Access',
+            withWhat: 'กับพารามิเตอร์ eventTitle, eventDate, locationName, notes และ ADODB.Command'
+          }
+        }
+      ]
+    };
+
+    // ==========================================
+    // 3. THAI MALE VOICE ENGINE & SUITE SWITCHING
+    // ==========================================
+    let currentSuite = 'cover';
     let currentSpeechRate = 1.0;
     let availableThaiVoices = [];
     let selectedMaleVoiceURI = 'auto';
+
+    function openSuite(suiteName, subTarget = null) {
+      currentSuite = suiteName;
+      document.querySelectorAll('.suite-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`suite-${suiteName}`).classList.remove('hidden');
+
+      const sqlNav = document.getElementById('sqlSubNav');
+      const vbaNav = document.getElementById('vbaSubNav');
+      const titleEl = document.getElementById('headerTitle');
+      const subEl = document.getElementById('headerSubtitle');
+
+      sqlNav.classList.add('hidden');
+      vbaNav.classList.add('hidden');
+
+      if (suiteName === 'cover') {
+        titleEl.textContent = 'ศูนย์รวมคู่มือ SQL & VBA กับ MS Access';
+        subEl.textContent = 'หน้าปกหลัก • เลือกชุดคู่มือที่ต้องการใช้งาน • อ่านไทย เสียงชายไทย (th-TH)';
+      } else if (suiteName === 'sql') {
+        sqlNav.classList.remove('hidden');
+        titleEl.textContent = 'คู่มือ SQL ภาษาไทยแบบโต้ตอบ';
+        subEl.textContent = 'ชุดที่ 1 • มาตรฐาน • เปรียบเทียบค่าย • คำอ่านไทย • อ่านไทย เสียงชายไทย';
+        switchSqlTab(subTarget || 'ch1', false);
+      } else if (suiteName === 'vba') {
+        vbaNav.classList.remove('hidden');
+        titleEl.textContent = 'คู่มือเชื่อมต่อ VBA กับ MS Access แบบโต้ตอบ';
+        subEl.textContent = 'ชุดที่ 2 • Connect • Query • CRUD • Parameterized • addEvent';
+        switchVbaSection(subTarget || 'connect', false);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSqlTab(tabId, shouldScroll = true) {
+      document.querySelectorAll('.sql-tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.sql-tab-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-sql-tab') === tabId;
+        if (tabId === 'flashcards' && isTarget) {
+          btn.className = 'sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs';
+        } else if (btn.getAttribute('data-sql-tab') === 'flashcards') {
+          btn.className = 'sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100';
+        } else if (isTarget) {
+          btn.className = 'sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs';
+        } else {
+          btn.className = 'sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+        }
+      });
+
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchVbaSection(secId, shouldScroll = true) {
+      document.querySelectorAll('.vba-sec-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`vba-sec-${secId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.vba-sec-btn').forEach(btn => {
+        const active = btn.getAttribute('data-vba-sec') === secId;
+        btn.className = active
+          ? 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs'
+          : 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+      });
+
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function showToast(msg, icon = '✓') {
       const toast = document.getElementById('toast');
@@ -1025,29 +1843,13 @@
     }
 
     function scoreThaiMaleVoice(voice) {
-      const name = (voice.name || '').toLowerCase();
-      const uri = (voice.voiceURI || '').toLowerCase();
-      const combined = `${name} ${uri}`;
-      let score = 0;
-
-      if ((voice.lang || '').toLowerCase().startsWith('th')) {
-        score += 100;
-      }
-
+      const combined = `${voice.name || ''} ${voice.voiceURI || ''}`.toLowerCase();
+      let score = (voice.lang || '').toLowerCase().startsWith('th') ? 100 : 0;
       const maleKeywords = ['niwat', 'male', 'man', 'ชาย', 'ผู้ชาย', 'kris', 'ananda', 'somchai', 'nattapong', 'athit'];
-      if (maleKeywords.some(kw => combined.includes(kw))) {
-        score += 250;
-      }
-
       const femaleKeywords = ['premwadee', 'achara', 'female', 'woman', 'หญิง', 'ผู้หญิง', 'lady', 'girl'];
-      if (femaleKeywords.some(kw => combined.includes(kw))) {
-        score -= 150;
-      }
-
-      if (voice.localService) {
-        score += 10;
-      }
-
+      if (maleKeywords.some(kw => combined.includes(kw))) score += 250;
+      if (femaleKeywords.some(kw => combined.includes(kw))) score -= 150;
+      if (voice.localService) score += 10;
       return score;
     }
 
@@ -1057,29 +1859,24 @@
           updateVoiceStatusUI(null, false, true);
           return;
         }
-
         const allVoices = window.speechSynthesis.getVoices() || [];
-        const thVoices = allVoices.filter(v => (v.lang || '').toLowerCase().startsWith('th'));
-        availableThaiVoices = [...thVoices].sort((a, b) => scoreThaiMaleVoice(b) - scoreThaiMaleVoice(a));
+        availableThaiVoices = allVoices
+          .filter(v => (v.lang || '').toLowerCase().startsWith('th'))
+          .sort((a, b) => scoreThaiMaleVoice(b) - scoreThaiMaleVoice(a));
 
         const selectEl = document.getElementById('thaiVoiceSelect');
         if (selectEl) {
           const prevVal = selectedMaleVoiceURI;
           selectEl.innerHTML = `<option value="auto">อัตโนมัติ (เน้นเสียงชายไทย)</option>` + availableThaiVoices.map((v, i) => {
-            const isLikelyMale = scoreThaiMaleVoice(v) >= 200;
-            const tag = isLikelyMale ? ' [เสียงชายไทย]' : ' [เสียง th-TH]';
-            return `<option value="${encodeURIComponent(v.voiceURI || v.name || String(i))}">${v.name}${tag}</option>`;
+            const isMale = scoreThaiMaleVoice(v) >= 200;
+            return `<option value="${encodeURIComponent(v.voiceURI || v.name || String(i))}">${v.name}${isMale ? ' [เสียงชายไทย]' : ' [เสียง th-TH]'}</option>`;
           }).join('');
-
-          if ([...selectEl.options].some(o => o.value === prevVal)) {
-            selectEl.value = prevVal;
-          }
+          if ([...selectEl.options].some(o => o.value === prevVal)) selectEl.value = prevVal;
         }
 
         const activeVoice = resolveThaiMaleVoice();
-        const hasMale = activeVoice ? scoreThaiMaleVoice(activeVoice) >= 200 : false;
-        updateVoiceStatusUI(activeVoice, hasMale, false);
-      } catch (err) {
+        updateVoiceStatusUI(activeVoice, activeVoice ? scoreThaiMaleVoice(activeVoice) >= 200 : false, false);
+      } catch (e) {
         updateVoiceStatusUI(null, false, true);
       }
     }
@@ -1088,8 +1885,8 @@
       if (!availableThaiVoices.length) return null;
       if (selectedMaleVoiceURI !== 'auto') {
         const decoded = decodeURIComponent(selectedMaleVoiceURI);
-        const manual = availableThaiVoices.find(v => (v.voiceURI || v.name) === decoded);
-        if (manual) return manual;
+        const found = availableThaiVoices.find(v => (v.voiceURI || v.name) === decoded);
+        if (found) return found;
       }
       return availableThaiVoices[0];
     }
@@ -1098,52 +1895,46 @@
       const statusText = document.getElementById('voiceStatusText');
       const badge = document.getElementById('voiceStatusBadge');
       if (!statusText || !badge) return;
-
       if (unsupported) {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-medium';
-        statusText.textContent = 'อ่านไทย • เสียงชายไทย: เบราว์เซอร์ไม่รองรับ Web Speech API (แสดงคำอ่านไทยแทน)';
+        statusText.textContent = 'อ่านไทย • เสียงชายไทย: เบราว์เซอร์ไม่รองรับ Web Speech API';
         return;
       }
-
       if (!voice) {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-medium';
-        statusText.textContent = 'อ่านไทย • เสียงชายไทย: ไม่พบเสียง th-TH ในระบบ (ใช้อ่านภาษาไทยมาตรฐานแทน)';
+        statusText.textContent = 'อ่านไทย • เสียงชายไทย: ไม่พบเสียง th-TH ในระบบ';
         return;
       }
-
-      if (isMale) {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium';
-        statusText.textContent = `อ่านไทย • เสียงชายไทย: พร้อมใช้งาน (${voice.name})`;
-      } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium';
-        statusText.textContent = `อ่านไทย • เสียงชายไทย (สำรองเสียง th-TH: ${voice.name})`;
-      }
+      badge.className = isMale
+        ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium'
+        : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium';
+      statusText.textContent = isMale
+        ? `อ่านไทย • เสียงชายไทย: พร้อมใช้งาน (${voice.name})`
+        : `อ่านไทย • เสียงชายไทย (สำรองเสียง th-TH: ${voice.name})`;
     }
 
     function handleManualVoiceChange(value) {
       selectedMaleVoiceURI = value;
       const voice = resolveThaiMaleVoice();
-      const isMale = voice ? scoreThaiMaleVoice(voice) >= 200 : false;
-      updateVoiceStatusUI(voice, isMale, false);
-      showToast(voice ? `เลือกเสียงอ่านไทย: ${voice.name}` : 'ใช้โหมดอ่านไทยอัตโนมัติ');
+      updateVoiceStatusUI(voice, voice ? scoreThaiMaleVoice(voice) >= 200 : false, false);
+      showToast(voice ? `เลือกเสียง: ${voice.name}` : 'ใช้โหมดอัตโนมัติ');
     }
 
     function setSpeechRate(rate) {
       currentSpeechRate = rate;
-      document.getElementById('rate-btn-d-1').className = rate === 1.0
-        ? 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition'
-        : 'px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition';
-      document.getElementById('rate-btn-d-07').className = rate === 0.7
-        ? 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition'
-        : 'px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition';
-      document.getElementById('rate-btn-m-1').className = rate === 1.0
-        ? 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
-        : 'px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition';
-      document.getElementById('rate-btn-m-07').className = rate === 0.7
-        ? 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
-        : 'px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition';
-
-      showToast(`ปรับความเร็วอ่านไทย • เสียงชายไทยเป็น ${rate}x`);
+      ['rate-d-1', 'rate-m-1'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = rate === 1.0
+          ? 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition'
+          : 'px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition';
+      });
+      ['rate-d-07', 'rate-m-07'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = rate === 0.7
+          ? 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition'
+          : 'px-2.5 py-1 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white transition';
+      });
+      showToast(`ปรับความเร็วเสียงเป็น ${rate}x`);
     }
 
     function normalizeThaiSpeech(thaiText) {
@@ -1158,24 +1949,18 @@
     function speakThai(thaiText) {
       const cleanText = normalizeThaiSpeech(thaiText);
       if (!cleanText) return;
-
       try {
         if (!('speechSynthesis' in window)) {
           showToast('เบราว์เซอร์ไม่รองรับระบบอ่านออกเสียง', '⚠️');
           return;
         }
-
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'th-TH';
         utterance.rate = currentSpeechRate;
-
-        const maleVoice = resolveThaiMaleVoice();
-        if (maleVoice) {
-          utterance.voice = maleVoice;
-        }
         utterance.pitch = 0.92;
-
+        const maleVoice = resolveThaiMaleVoice();
+        if (maleVoice) utterance.voice = maleVoice;
         window.speechSynthesis.speak(utterance);
         showToast(`อ่านไทย • เสียงชายไทย (${currentSpeechRate}x)...`, '🔊');
       } catch (err) {
@@ -1184,14 +1969,154 @@
     }
 
     function testMaleVoice() {
-      speakThai('สวัสดีครับ นี่คือเสียงอ่านภาษาไทย สำหรับฝึกออกเสียงคำสั่ง เอส คิว แอล');
+      speakThai('สวัสดีครับ นี่คือเสียงอ่านภาษาไทย สำหรับคู่มือ เอส คิว แอล และ วี บี เอ กับ เอ็ม เอส แอค เซส');
+    }
+
+    function copyCode(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกโค้ดเรียบร้อยแล้ว');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกโค้ดได้', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function highlightCode(code) {
+      let escaped = code
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      escaped = escaped.replace(/(--[^\n]*|'[^\n]*)/g, '<span class="code-cmt">$1</span>');
+      escaped = escaped.replace(/("[^"]*")/g, '<span class="code-str">$1</span>');
+      const keywords = /\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|DESC|ASC|INSERT INTO|VALUES|UPDATE|SET|DELETE|GROUP BY|HAVING|AS|FETCH FIRST|ROWS ONLY|LIMIT|TOP|INT|SERIAL|PRIMARY KEY|GENERATED ALWAYS|BY DEFAULT|IDENTITY|AUTO_INCREMENT|NUMBER|TRANSFORM|PIVOT|LEFT JOIN|ON|IS NULL|Sub|End Sub|Function|End Function|Public|Private|ByVal|ByRef|Optional|Dim|As|Set|Const|If|Then|Else|ElseIf|End If|Do|Until|Loop|Between|On Error GoTo|GoTo|Err\.Raise|Nothing|True|False|Null|Missing)\b/g;
+      escaped = escaped.replace(keywords, '<span class="code-kw">$1</span>');
+      const funcs = /\b(COUNT|SUM|CONCAT|COALESCE|IFNULL|ISNULL|NVL|CAST|CreateObject|CurrentDb|MsgBox|DateValue|Date|Now|Trim\$|Len|CStr|IsMissing|IsNull|IsDate|CDate|Format\$)\b/g;
+      escaped = escaped.replace(funcs, '<span class="code-fn">$1</span>');
+      escaped = escaped.replace(/\b(\d+)\b/g, '<span class="code-num">$1</span>');
+      return escaped;
     }
 
     // ==========================================
-    // 3. CHAPTER 5 WIZARDS & CODE UTILITIES
+    // 4. RENDERERS (SQL + VBA + SEARCH + SIM + FLASHCARDS)
     // ==========================================
-    let currentWizardIndex = 0;
+    function renderVocabTable(chapterName, tbodyId) {
+      const rows = vocabData.filter(v => v.chapter === chapterName);
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = rows.map(row => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-code font-semibold text-slate-900">${row.term}</td>
+          <td class="py-3 px-4 font-semibold text-indigo-700">${row.phonetic}</td>
+          <td class="py-3 px-4 text-slate-700">${row.meaning}</td>
+          <td class="py-3 px-4 text-center">
+            <button type="button" onclick="speakThai('${row.speakThai.replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">
+              🔊 ชายไทย
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
 
+    let selectedDialect = 'all';
+    function selectDialect(dialect) {
+      selectedDialect = dialect;
+      document.querySelectorAll('.dialect-btn').forEach(btn => {
+        const active = btn.getAttribute('data-dialect') === dialect;
+        btn.className = active
+          ? 'dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition'
+          : 'dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      renderDialectCards();
+    }
+
+    function renderDialectCards() {
+      const container = document.getElementById('dialectCardsContainer');
+      container.innerHTML = dialectComparisons.map(group => {
+        const filteredItems = selectedDialect === 'all'
+          ? group.items
+          : group.items.filter(i => i.dialect === selectedDialect);
+
+        return `
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">${group.topic}</h3>
+              <p class="text-xs text-slate-500 mb-3">${group.desc}</p>
+              <div class="space-y-2.5">
+                ${filteredItems.map(item => `
+                  <div class="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-md ${item.dialect === 'ansi' ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'}">${item.label}</span>
+                      <div class="flex items-center gap-1">
+                        <button type="button" onclick="speakThai('${item.phonetic.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">🔊 ชายไทย</button>
+                        <button type="button" onclick="copyCode(\`${item.code}\`)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition" title="คัดลอก">📋</button>
+                      </div>
+                    </div>
+                    <pre class="bg-slate-900 text-slate-100 text-xs p-2.5 rounded-lg overflow-x-auto leading-relaxed">${highlightCode(item.code)}</pre>
+                    <p class="text-xs text-indigo-700 font-semibold mt-1.5">🗣️ คำอ่าน: ${item.phonetic}</p>
+                    ${item.breakdown ? `
+                      <div class="mt-2 pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700">
+                        <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg"><span class="font-bold text-slate-900">คืออะไร:</span> ${item.breakdown.whatIsIt}</div>
+                        <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg"><span class="font-bold text-slate-900">ทำอะไร:</span> ${item.breakdown.whatItDoes}</div>
+                        <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg"><span class="font-bold text-slate-900">ที่ไหน:</span> ${item.breakdown.where}</div>
+                        <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg"><span class="font-bold text-slate-900">กับอะไร:</span> ${item.breakdown.withWhat}</div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChapter3Examples() {
+      const container = document.getElementById('ch3-examples-container');
+      container.innerHTML = ch3Examples.map(ex => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">${ex.title}</h3>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakThai('${ex.speakThai.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                🔊 อ่านไทย • เสียงชายไทย
+              </button>
+              <button type="button" onclick="copyCode(\`${ex.rawCode}\`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition">
+                📋 คัดลอก
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 mb-3">${ex.desc}</p>
+          <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed mb-3">${highlightCode(ex.rawCode)}</pre>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs sm:text-sm text-indigo-900">
+            <strong>🗣️ คำอ่านภาษาไทย:</strong> ${ex.phonetic}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChapter4Lines() {
+      const tbody = document.getElementById('ch4-line-tbody');
+      tbody.innerHTML = ch4Lines.map(line => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-code font-semibold text-slate-900 whitespace-nowrap">${line.code}</td>
+          <td class="py-3 px-4 font-semibold text-indigo-700">${line.phonetic}</td>
+          <td class="py-3 px-4 text-slate-700">${line.meaning}</td>
+          <td class="py-3 px-4 text-center">
+            <button type="button" onclick="speakThai('${line.speakThai.replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">
+              🔊 ชายไทย
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    let currentWizardIndex = 0;
     function selectAccessWizard(index) {
       currentWizardIndex = index;
       const wiz = accessWizardsData[index];
@@ -1249,7 +2174,7 @@
 
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-600">ตัวอย่างคำสั่ง SQL ที่ทำงานเหมือนกันเบื้องหลัง:</span>
-          <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed">${highlightSQL(wiz.sqlCode)}</pre>
+          <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed">${highlightCode(wiz.sqlCode)}</pre>
           <p class="text-xs sm:text-sm text-slate-600 bg-white p-3 rounded-xl border border-slate-200">
             💡 <strong>หลักการทำงาน:</strong> ${wiz.sqlExplain}
           </p>
@@ -1267,58 +2192,54 @@
       if (wiz) speakThai(wiz.speakDescThai);
     }
 
-    function copyCode(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('คัดลอกโค้ด SQL เรียบร้อยแล้ว');
-      } catch (err) {
-        showToast('ไม่สามารถคัดลอกโค้ดได้', '⚠️');
-      }
-      document.body.removeChild(textarea);
-    }
+    function renderVbaSectionCards(sectionKey, containerId) {
+      const container = document.getElementById(containerId);
+      const items = vbaSectionsData[sectionKey] || [];
+      container.innerHTML = items.map(item => `
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${item.title}</h3>
+              <p class="text-sm text-slate-600">${item.desc}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="speakThai('${item.phonetic.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                🔊 อ่านไทย • เสียงชายไทย
+              </button>
+              <button type="button" onclick="copyCode(\`${item.code.replace(/`/g, '\\`')}\`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-300 transition">
+                📋 คัดลอก
+              </button>
+            </div>
+          </div>
 
-    function highlightSQL(code) {
-      let escaped = code
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-      escaped = escaped.replace(/(--[^\n]*)/g, '<span class="sql-cmt">$1</span>');
-      escaped = escaped.replace(/('[^']*')/g, '<span class="sql-str">$1</span>');
-      const keywords = /\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|DESC|ASC|INSERT INTO|VALUES|UPDATE|SET|DELETE|GROUP BY|HAVING|AS|FETCH FIRST|ROWS ONLY|LIMIT|TOP|INT|SERIAL|PRIMARY KEY|GENERATED ALWAYS|BY DEFAULT|IDENTITY|AUTO_INCREMENT|NUMBER|TRANSFORM|PIVOT|LEFT JOIN|ON|IS NULL)\b/g;
-      escaped = escaped.replace(keywords, '<span class="sql-kw">$1</span>');
-      const funcs = /\b(COUNT|SUM|CONCAT|COALESCE|IFNULL|ISNULL|NVL|CAST)\b/g;
-      escaped = escaped.replace(funcs, '<span class="sql-fn">$1</span>');
-      escaped = escaped.replace(/\b(\d+)\b/g, '<span class="sql-num">$1</span>');
-      return escaped;
-    }
+          <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed">${highlightCode(item.code)}</pre>
 
-    // ==========================================
-    // 4. TABS, SEARCH & RENDERERS
-    // ==========================================
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+          <p class="text-xs sm:text-sm text-indigo-800 font-semibold bg-indigo-50/80 border border-indigo-100 px-3.5 py-2.5 rounded-xl">
+            🗣️ คำอ่าน: ${item.phonetic}
+          </p>
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const isTarget = btn.getAttribute('data-tab') === tabId;
-        if (tabId === 'flashcards' && isTarget) {
-          btn.className = 'tab-btn active px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs';
-        } else if (btn.getAttribute('data-tab') === 'flashcards') {
-          btn.className = 'tab-btn px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100';
-        } else if (isTarget) {
-          btn.className = 'tab-btn active px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs';
-        } else {
-          btn.className = 'tab-btn px-3.5 py-2 rounded-2xl text-sm font-heading font-medium transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200';
-        }
-      });
+          ${item.detailedNote ? `
+            <div class="text-xs sm:text-sm text-slate-700 bg-amber-50/80 border border-amber-200 px-3.5 py-3 rounded-xl leading-relaxed">
+              <span class="font-bold text-amber-950">📖 คำอธิบายโค้ด VBA โดยละเอียด:</span> ${item.detailedNote}
+            </div>
+          ` : ''}
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+          <div class="bg-white border border-indigo-100 rounded-2xl p-3.5 space-y-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-900">📌 สรุปจุดสำคัญ (คืออะไร • ทำอะไร • ที่ไหน • กับอะไร)</span>
+              <button type="button" onclick="speakThai('คืออะไร: ${item.breakdown.whatIsIt.replace(/'/g, "\\'")} ทำอะไร: ${item.breakdown.whatItDoes.replace(/'/g, "\\'")} ที่ไหน: ${item.breakdown.where.replace(/'/g, "\\'")} กับอะไร: ${item.breakdown.withWhat.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg transition">
+                🔊 ฟังคำอธิบาย 4 จุด
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">คืออะไร:</span> ${item.breakdown.whatIsIt}</div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">ทำอะไร:</span> ${item.breakdown.whatItDoes}</div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">ที่ไหน:</span> ${item.breakdown.where}</div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">กับอะไร:</span> ${item.breakdown.withWhat}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
     function handleGlobalSearch(query) {
@@ -1336,147 +2257,78 @@
       clearBtn.classList.remove('hidden');
       searchSection.classList.remove('hidden');
 
-      const matches = vocabData.filter(item =>
-        item.term.toLowerCase().includes(q) ||
-        item.phonetic.toLowerCase().includes(q) ||
-        item.meaning.toLowerCase().includes(q) ||
-        item.chapter.toLowerCase().includes(q)
-      );
+      const sqlMatches = vocabData
+        .filter(item =>
+          item.term.toLowerCase().includes(q) ||
+          item.phonetic.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.chapter.toLowerCase().includes(q)
+        )
+        .map(item => ({
+          badge: `SQL • ${item.chapter}`,
+          title: item.term,
+          phonetic: item.phonetic,
+          desc: item.meaning,
+          speak: item.speakThai || item.phonetic,
+          action: () => openSuite('sql', item.chapter.replace('บทที่ ', 'ch'))
+        }));
 
-      document.getElementById('searchCount').textContent = matches.length;
+      const vbaMatches = [];
+      Object.entries(vbaSectionsData).forEach(([secKey, list]) => {
+        list.forEach(item => {
+          if (
+            item.title.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.phonetic.toLowerCase().includes(q) ||
+            item.code.toLowerCase().includes(q)
+          ) {
+            vbaMatches.push({
+              badge: `VBA • ${secKey.toUpperCase()}`,
+              title: item.title,
+              phonetic: item.phonetic,
+              desc: item.desc,
+              speak: item.phonetic,
+              action: () => openSuite('vba', secKey)
+            });
+          }
+        });
+      });
 
-      if (matches.length === 0) {
-        listEl.innerHTML = `<div class="col-span-full text-center py-6 text-slate-500 text-sm">ไม่พบคำศัพท์หรือคำสั่งที่ตรงกับ "${query}"</div>`;
+      const allMatches = [...sqlMatches, ...vbaMatches];
+      document.getElementById('searchCount').textContent = allMatches.length;
+
+      if (allMatches.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full text-center py-6 text-slate-500 text-sm">ไม่พบรายการที่ตรงกับ "${query}"</div>`;
         return;
       }
 
-      listEl.innerHTML = matches.map(item => `
+      listEl.innerHTML = allMatches.map((m, idx) => `
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700">${item.chapter}</span>
-              <code class="font-bold text-slate-900 text-sm">${item.term}</code>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700">${m.badge}</span>
+              <code class="font-bold text-slate-900 text-sm break-words">${m.title}</code>
             </div>
-            <p class="text-xs font-semibold text-indigo-700">🗣️ ${item.phonetic}</p>
-            <p class="text-xs text-slate-600 mt-0.5">${item.meaning}</p>
+            <p class="text-xs font-semibold text-indigo-700 truncate">🗣️ ${m.phonetic}</p>
+            <p class="text-xs text-slate-600 mt-0.5 line-clamp-2">${m.desc}</p>
+            <button type="button" onclick="window.__searchJump[${idx}]()" class="mt-2 text-xs font-bold text-indigo-600 hover:underline">ไปยังหัวข้อนี้ →</button>
           </div>
-          <button type="button" onclick="speakThai('${item.speakThai.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">
+          <button type="button" onclick="speakThai('${m.speak.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
             🔊 ชายไทย
           </button>
         </div>
       `).join('');
+
+      window.__searchJump = allMatches.map(m => m.action);
     }
 
     function clearSearch() {
-      const input = document.getElementById('globalSearch');
-      input.value = '';
+      document.getElementById('globalSearch').value = '';
       handleGlobalSearch('');
     }
 
-    function renderVocabTable(chapterName, tbodyId) {
-      const rows = vocabData.filter(v => v.chapter === chapterName);
-      const tbody = document.getElementById(tbodyId);
-      tbody.innerHTML = rows.map(row => `
-        <tr class="hover:bg-slate-50/80 transition">
-          <td class="py-3 px-4 font-code font-semibold text-slate-900">${row.term}</td>
-          <td class="py-3 px-4 font-semibold text-indigo-700">${row.phonetic}</td>
-          <td class="py-3 px-4 text-slate-700">${row.meaning}</td>
-          <td class="py-3 px-4 text-center">
-            <button type="button" onclick="speakThai('${row.speakThai.replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">
-              🔊 ชายไทย
-            </button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    let selectedDialect = 'all';
-    function selectDialect(dialect) {
-      selectedDialect = dialect;
-      document.querySelectorAll('.dialect-btn').forEach(btn => {
-        const active = btn.getAttribute('data-dialect') === dialect;
-        btn.className = active
-          ? 'dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition'
-          : 'dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-      });
-      renderDialectCards();
-    }
-
-    function renderDialectCards() {
-      const container = document.getElementById('dialectCardsContainer');
-      container.innerHTML = dialectComparisons.map(group => {
-        const filteredItems = selectedDialect === 'all'
-          ? group.items
-          : group.items.filter(i => i.dialect === selectedDialect);
-
-        return `
-          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between space-y-3">
-            <div>
-              <h3 class="font-bold text-slate-900 text-base">${group.topic}</h3>
-              <p class="text-xs text-slate-500 mb-3">${group.desc}</p>
-              <div class="space-y-2.5">
-                ${filteredItems.map(item => `
-                  <div class="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <span class="text-xs font-bold px-2 py-0.5 rounded-md ${item.dialect === 'ansi' ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'}">${item.label}</span>
-                      <div class="flex items-center gap-1">
-                        <button type="button" onclick="speakThai('${item.phonetic.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">🔊 ชายไทย</button>
-                        <button type="button" onclick="copyCode(\`${item.code}\`)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition" title="คัดลอก">📋</button>
-                      </div>
-                    </div>
-                    <pre class="bg-slate-900 text-slate-100 text-xs p-2.5 rounded-lg overflow-x-auto leading-relaxed">${highlightSQL(item.code)}</pre>
-                    <p class="text-xs text-indigo-700 font-semibold mt-1.5">🗣️ คำอ่าน: ${item.phonetic}</p>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderChapter3Examples() {
-      const container = document.getElementById('ch3-examples-container');
-      container.innerHTML = ch3Examples.map(ex => `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">${ex.title}</h3>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="speakThai('${ex.speakThai.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
-                🔊 อ่านไทย • เสียงชายไทย
-              </button>
-              <button type="button" onclick="copyCode(\`${ex.rawCode}\`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition">
-                📋 คัดลอก
-              </button>
-            </div>
-          </div>
-          <p class="text-sm text-slate-600 mb-3">${ex.desc}</p>
-          <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed mb-3">${highlightSQL(ex.rawCode)}</pre>
-          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs sm:text-sm text-indigo-900">
-            <strong>🗣️ คำอ่านภาษาไทย:</strong> ${ex.phonetic}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderChapter4Lines() {
-      const tbody = document.getElementById('ch4-line-tbody');
-      tbody.innerHTML = ch4Lines.map(line => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3 px-4 font-code font-semibold text-slate-900 whitespace-nowrap">${line.code}</td>
-          <td class="py-3 px-4 font-semibold text-indigo-700">${line.phonetic}</td>
-          <td class="py-3 px-4 text-slate-700">${line.meaning}</td>
-          <td class="py-3 px-4 text-center">
-            <button type="button" onclick="speakThai('${line.speakThai.replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">
-              🔊 ชายไทย
-            </button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
     // ==========================================
-    // 5. CHAPTER 4 SANDBOX SIMULATOR
+    // 5. CHAPTER 4 SANDBOX & FLASHCARDS
     // ==========================================
     const initialEmployees = [
       { id: 1, name: 'Somchai', department: 'ROUTER', salary: 25000 },
@@ -1489,7 +2341,6 @@
       { id: 8, name: 'Prasert', department: 'MAINTENANCE', salary: 26000 },
       { id: 9, name: 'Chaiwat', department: 'MAINTENANCE', salary: 26000 },
     ];
-
     let simEmployees = JSON.parse(JSON.stringify(initialEmployees));
 
     function resetSimulator() {
@@ -1505,7 +2356,6 @@
       const salary = parseInt(document.getElementById('simSalary').value, 10) || 20000;
       const name = nameInput.value.trim() || `Staff_${simEmployees.length + 1}`;
       const nextId = simEmployees.length > 0 ? Math.max(...simEmployees.map(e => e.id)) + 1 : 1;
-
       simEmployees.push({ id: nextId, name, department: dept, salary });
       nameInput.value = '';
       updateSimulator();
@@ -1523,26 +2373,19 @@
       document.getElementById('thresholdBadge').textContent = threshold;
       document.getElementById('rawEmpCount').textContent = simEmployees.length;
 
-      const rawTbody = document.getElementById('simRawTbody');
-      rawTbody.innerHTML = simEmployees.map(emp => `
+      document.getElementById('simRawTbody').innerHTML = simEmployees.map(emp => `
         <tr class="hover:bg-slate-50">
           <td class="py-1.5 px-3 font-code text-xs text-slate-500">${emp.id}</td>
           <td class="py-1.5 px-3 font-medium text-slate-800">${emp.name}</td>
-          <td class="py-1.5 px-3">
-            <span class="text-xs font-code px-2 py-0.5 rounded bg-slate-100 text-slate-700">${emp.department}</span>
-          </td>
+          <td class="py-1.5 px-3"><span class="text-xs font-code px-2 py-0.5 rounded bg-slate-100 text-slate-700">${emp.department}</span></td>
           <td class="py-1.5 px-3 font-code text-xs text-right">${emp.salary.toLocaleString()}</td>
-          <td class="py-1.5 px-2 text-center">
-            <button type="button" onclick="removeSimEmployee(${emp.id})" class="text-rose-500 hover:text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded hover:bg-rose-50" title="ลบแถวนี้">✕</button>
-          </td>
+          <td class="py-1.5 px-2 text-center"><button type="button" onclick="removeSimEmployee(${emp.id})" class="text-rose-500 hover:text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded hover:bg-rose-50">✕</button></td>
         </tr>
       `).join('');
 
       const groups = {};
       simEmployees.forEach(emp => {
-        if (!groups[emp.department]) {
-          groups[emp.department] = { department: emp.department, total_staff: 0, total_salary: 0 };
-        }
+        if (!groups[emp.department]) groups[emp.department] = { department: emp.department, total_staff: 0, total_salary: 0 };
         groups[emp.department].total_staff += 1;
         groups[emp.department].total_salary += emp.salary;
       });
@@ -1552,41 +2395,28 @@
       const excludedGroups = allGroups.filter(g => g.total_staff < threshold);
 
       document.getElementById('simResultStatus').textContent = `ผ่านเกณฑ์ ${passedGroups.length} จาก ${allGroups.length} แผนก`;
-
-      const resultTbody = document.getElementById('simResultTbody');
-      if (passedGroups.length === 0) {
-        resultTbody.innerHTML = `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500 font-sans text-xs">ไม่มีแผนกใดที่มีพนักงานตั้งแต่ ${threshold} คนขึ้นไป</td></tr>`;
-      } else {
-        resultTbody.innerHTML = passedGroups.map(g => `
+      document.getElementById('simResultTbody').innerHTML = passedGroups.length === 0
+        ? `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500 font-sans text-xs">ไม่มีแผนกใดที่มีพนักงานตั้งแต่ ${threshold} คนขึ้นไป</td></tr>`
+        : passedGroups.map(g => `
           <tr class="bg-white">
             <td class="py-2.5 px-3 font-bold text-slate-900">${g.department}</td>
             <td class="py-2.5 px-3 text-right font-bold text-emerald-700">${g.total_staff}</td>
             <td class="py-2.5 px-3 text-right text-slate-800">${g.total_salary.toLocaleString()}</td>
           </tr>
         `).join('');
-      }
 
-      const noteEl = document.getElementById('simFilteredNote');
-      if (excludedGroups.length > 0) {
-        const excludedText = excludedGroups.map(g => `${g.department} (${g.total_staff} คน)`).join(', ');
-        noteEl.innerHTML = `<strong>กลุ่มที่ถูก HAVING ตัดออก:</strong> ${excludedText} เนื่องจากมีจำนวนพนักงานน้อยกว่า ${threshold} คน`;
-      } else {
-        noteEl.innerHTML = `<strong>ทุกแผนกผ่านเงื่อนไข:</strong> ไม่มีแผนกใดถูกตัดออกในเงื่อนไข <code>COUNT(*) &gt;= ${threshold}</code>`;
-      }
+      document.getElementById('simFilteredNote').innerHTML = excludedGroups.length > 0
+        ? `<strong>กลุ่มที่ถูก HAVING ตัดออก:</strong> ${excludedGroups.map(g => `${g.department} (${g.total_staff} คน)`).join(', ')} เนื่องจากมีจำนวนพนักงานน้อยกว่า ${threshold} คน`
+        : `<strong>ทุกแผนกผ่านเงื่อนไข:</strong> ไม่มีแผนกใดถูกตัดออกในเงื่อนไข <code>COUNT(*) &gt;= ${threshold}</code>`;
     }
 
-    // ==========================================
-    // 6. FLASHCARDS LOGIC
-    // ==========================================
     let filteredFlashcards = [...vocabData];
     let currentCardIndex = 0;
     let isFlipped = false;
 
     function filterFlashcards() {
       const cat = document.getElementById('fcCategory').value;
-      filteredFlashcards = cat === 'all'
-        ? [...vocabData]
-        : vocabData.filter(v => v.chapter === cat);
+      filteredFlashcards = cat === 'all' ? [...vocabData] : vocabData.filter(v => v.chapter === cat);
       currentCardIndex = 0;
       isFlipped = false;
       renderFlashcard();
@@ -1604,51 +2434,28 @@
     }
 
     function renderFlashcard() {
-      if (filteredFlashcards.length === 0) return;
+      if (!filteredFlashcards.length) return;
       const card = filteredFlashcards[currentCardIndex];
       const inner = document.getElementById('flashcardInner');
-
-      if (isFlipped) {
-        inner.classList.add('rotate-y-180');
-      } else {
-        inner.classList.remove('rotate-y-180');
-      }
+      if (isFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
 
       document.getElementById('fcFrontBadge').textContent = card.chapter;
       document.getElementById('fcFrontWord').textContent = card.term;
       document.getElementById('fcBackPhonetic').textContent = card.phonetic;
       document.getElementById('fcBackMeaning').textContent = card.meaning;
-
       document.getElementById('fcCurrentIdx').textContent = currentCardIndex + 1;
       document.getElementById('fcTotalCount').textContent = filteredFlashcards.length;
-      const pct = ((currentCardIndex + 1) / filteredFlashcards.length) * 100;
-      document.getElementById('fcProgressBar').style.width = `${pct}%`;
+      document.getElementById('fcProgressBar').style.width = `${((currentCardIndex + 1) / filteredFlashcards.length) * 100}%`;
     }
 
-    function flipCard() {
-      isFlipped = !isFlipped;
-      renderFlashcard();
-    }
-
-    function nextCard() {
-      isFlipped = false;
-      currentCardIndex = (currentCardIndex + 1) % filteredFlashcards.length;
-      renderFlashcard();
-    }
-
-    function prevCard() {
-      isFlipped = false;
-      currentCardIndex = (currentCardIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
-      renderFlashcard();
-    }
-
-    function speakCurrentCard() {
-      const card = filteredFlashcards[currentCardIndex];
-      if (card) speakThai(card.speakThai || card.phonetic);
-    }
+    function flipCard() { isFlipped = !isFlipped; renderFlashcard(); }
+    function nextCard() { isFlipped = false; currentCardIndex = (currentCardIndex + 1) % filteredFlashcards.length; renderFlashcard(); }
+    function prevCard() { isFlipped = false; currentCardIndex = (currentCardIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length; renderFlashcard(); }
+    function speakCurrentCard() { const card = filteredFlashcards[currentCardIndex]; if (card) speakThai(card.speakThai || card.phonetic); }
 
     // ==========================================
-    // 7. INITIALIZATION ON LOAD
+    // 6. INITIALIZATION ON LOAD
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
       populateThaiVoices();
@@ -1665,6 +2472,14 @@
       selectAccessWizard(0);
       renderVocabTable('บทที่ 5', 'ch5-vocab-tbody');
       renderFlashcard();
+
+      renderVbaSectionCards('connect', 'connect-cards');
+      renderVbaSectionCards('query', 'query-cards');
+      renderVbaSectionCards('crud', 'crud-cards');
+      renderVbaSectionCards('params', 'params-cards');
+      renderVbaSectionCards('addevent', 'addevent-cards');
+
+      openSuite('cover');
     });
   </script>
 </body>
