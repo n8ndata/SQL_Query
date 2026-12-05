@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คู่มือ SQL และ VBA กับ MS Access แบบโต้ตอบได้</title>
+  <title>คู่มือ SQL และ VBA กับ MS Access แบบเจาะลึกและปฏิบัติได้จริง</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter, Prompt, Sarabun, JetBrains Mono -->
@@ -96,12 +96,12 @@
           </button>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 id="headerTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">ศูนย์รวมคู่มือ SQL & VBA กับ MS Access</h1>
+              <h1 id="headerTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">ศูนย์รวมคู่มือ SQL & VBA กับ MS Access (ฉบับเจาะลึก)</h1>
               <button type="button" onclick="openSuite('cover')" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
                 🏠 หน้าปกหลัก
               </button>
             </div>
-            <p id="headerSubtitle" class="text-xs text-slate-500 truncate">เลือกชุดคู่มือที่ต้องการใช้งาน • อ่านไทย เสียงชายไทย (th-TH)</p>
+            <p id="headerSubtitle" class="text-xs text-slate-500 truncate">เรียนรู้ตั้งแต่รากฐานจนลงมือเขียนโค้ดปฏิบัติจริง • อ่านไทย เสียงชายไทย (th-TH)</p>
           </div>
         </div>
 
@@ -122,7 +122,7 @@
             type="text"
             id="globalSearch"
             oninput="handleGlobalSearch(this.value)"
-            placeholder="ค้นหาคำสั่ง, คำอ่าน, VBA..."
+            placeholder="ค้นหาคำสั่ง, JOIN, VBA, Error..."
             class="w-full pl-9 pr-8 py-2 text-sm bg-slate-100 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition"
           />
           <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold p-1">✕</button>
@@ -157,7 +157,7 @@
         <button type="button" onclick="openSuite('cover')" class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-semibold">
           🏠 หน้าปกหลัก
         </button>
-        <span class="text-slate-500">ระบบจัดลำดับเสียงผู้ชายภาษาไทย (th-TH) เป็นหลัก</span>
+        <span class="text-slate-500">เจาะลึกโครงสร้างเบื้องหลัง + เวิร์กชอปปฏิบัติจริงทีละขั้นตอน</span>
       </div>
     </div>
 
@@ -174,13 +174,13 @@
           <span>⚖️</span> บทที่ 2: เปรียบเทียบค่าย
         </button>
         <button type="button" onclick="switchSqlTab('ch3')" data-sql-tab="ch3" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
-          <span>💻</span> บทที่ 3: คำสั่งพื้นฐาน
+          <span>💻</span> บทที่ 3: CRUD & สร้างตาราง
         </button>
         <button type="button" onclick="switchSqlTab('ch4')" data-sql-tab="ch4" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
-          <span>📊</span> บทที่ 4: GROUP BY & HAVING
+          <span>📊</span> บทที่ 4: GROUP BY & ลำดับทำงาน
         </button>
         <button type="button" onclick="switchSqlTab('ch5')" data-sql-tab="ch5" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
-          <span>🪟</span> บทที่ 5: Access Wizards
+          <span>🔗</span> บทที่ 5: JOIN & Access Wizards
         </button>
         <button type="button" onclick="switchSqlTab('flashcards')" data-sql-tab="flashcards" class="sql-tab-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
           <span>🗂️</span> Flashcards
@@ -194,20 +194,26 @@
         <button type="button" onclick="openSuite('cover')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
           ← หน้าปกหลัก
         </button>
-        <button type="button" onclick="switchVbaSection('connect')" data-vba-sec="connect" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs">
+        <button type="button" onclick="switchVbaSection('workshop')" data-vba-sec="workshop" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs">
+          <span>🚀</span> 0. ลงมือทำจริง (Step-by-Step Lab)
+        </button>
+        <button type="button" onclick="switchVbaSection('connect')" data-vba-sec="connect" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
           <span>🔌</span> 1. เชื่อมต่อ (Connect)
         </button>
         <button type="button" onclick="switchVbaSection('query')" data-vba-sec="query" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
-          <span>🔎</span> 2. ดึงข้อมูล (Query)
+          <span>🔎</span> 2. ดึงข้อมูลลง Excel (Query)
         </button>
         <button type="button" onclick="switchVbaSection('crud')" data-vba-sec="crud" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
-          <span>🛠️</span> 3. CRUD พื้นฐาน
+          <span>🛠️</span> 3. CRUD & Transaction
         </button>
         <button type="button" onclick="switchVbaSection('params')" data-vba-sec="params" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
           <span>🛡️</span> 4. Parameterized (กัน Injection & วันที่)
         </button>
         <button type="button" onclick="switchVbaSection('addevent')" data-vba-sec="addevent" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
           <span>📅</span> 5. ฟังก์ชัน addEvent
+        </button>
+        <button type="button" onclick="switchVbaSection('basics')" data-vba-sec="basics" class="vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+          <span>🎓</span> 6. คู่มือคำศัพท์ & แก้ Error
         </button>
       </div>
     </nav>
@@ -234,22 +240,51 @@
       <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg border border-indigo-700/60 relative overflow-hidden">
         <div class="max-w-3xl space-y-4 relative z-10">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold backdrop-blur-xs">
-            <span>📚</span> คลังคู่มือการเรียนรู้แบบโต้ตอบ • Interactive Learning Hub
+            <span>🎯</span> คู่มือฉบับเจาะลึกและลงมือปฏิบัติจริง • Deep-Dive & Practical Guide
           </div>
           <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
-            คู่มือ SQL พื้นฐาน และเชื่อมต่อ VBA กับ MS Access
+            เจาะลึก SQL พื้นฐาน และเชื่อม VBA กับ MS Access จนทำงานได้จริง
           </h2>
           <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
-            รวมเนื้อหาทั้ง 2 ชุดไว้ในที่เดียว พร้อมคำอ่านออกเสียงภาษาไทย คำอธิบายแยกจุด (<strong>คืออะไร • ทำอะไร • ที่ไหน • กับอะไร</strong>) ระบบอ่านออกเสียงภาษาไทยด้วยเสียงชายไทย (ปรับความเร็ว 1.0x / 0.7x ได้) ห้องทดลองจำลอง และการ์ดทบทวนคำศัพท์
+            ออกแบบมาเพื่อให้อ่านเข้าใจกลไกเบื้องหลังอย่างทะลุปรุโปร่งและนำไปเปิดโปรแกรมทำตามได้ทันที ครบทั้ง <strong>การออกแบบตารางและคีย์ (PK/FK)</strong>, <strong>การเชื่อมตาราง (JOIN)</strong>, <strong>ลำดับการประมวลผลจริงของ SQL</strong>, <strong>เวิร์กชอปสร้างไฟล์ Access + เขียนโค้ด VBA ทีละขั้น</strong>, <strong>การดึงข้อมูลลง Excel อัตโนมัติ</strong> และ <strong>การแก้ Error ยอดฮิตในงานจริง</strong>
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
-            <button type="button" onclick="openSuite('sql', 'ch1')" class="px-5 py-3 rounded-2xl bg-white text-indigo-900 hover:bg-indigo-50 font-bold text-sm shadow-sm transition flex items-center gap-2">
-              <span>📘</span> เข้าใช้งานชุดที่ 1: คู่มือ SQL
+            <button type="button" onclick="openSuite('sql', 'ch3')" class="px-5 py-3 rounded-2xl bg-white text-indigo-900 hover:bg-indigo-50 font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span>📘</span> ชุดที่ 1: เจาะลึก SQL (สร้างตาราง, JOIN, Sandbox)
             </button>
-            <button type="button" onclick="openSuite('vba', 'connect')" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-sm transition flex items-center gap-2">
-              <span>🔌</span> เข้าใช้งานชุดที่ 2: VBA & MS Access
+            <button type="button" onclick="openSuite('vba', 'workshop')" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span>🚀</span> ชุดที่ 2: เวิร์กชอป VBA & MS Access (ทำตามทีละขั้น)
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Learning Roadmap Overview -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span>🗺️</span> เส้นทางการเรียนรู้และลงมือปฏิบัติจริง (แนะนำทำตามลำดับ 4 ขั้นนี้)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" onclick="openSuite('sql', 'ch3')" class="text-left p-4 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-200 transition space-y-1.5">
+            <span class="text-xs font-bold text-indigo-700">ขั้นที่ 1 • โครงสร้างฐานข้อมูล</span>
+            <div class="font-bold text-slate-900 text-sm">สร้างตาราง (DDL) & คำสั่ง CRUD</div>
+            <p class="text-xs text-slate-600">เข้าใจ Primary Key, Foreign Key, ชนิดข้อมูล และการเพิ่ม/แก้/ลบอย่างปลอดภัย</p>
+          </button>
+          <button type="button" onclick="openSuite('sql', 'ch4')" class="text-left p-4 rounded-2xl bg-sky-50/70 hover:bg-sky-100/70 border border-sky-200 transition space-y-1.5">
+            <span class="text-xs font-bold text-sky-700">ขั้นที่ 2 • กลไกการประมวลผล</span>
+            <div class="font-bold text-slate-900 text-sm">ลำดับทำงาน SQL, GROUP BY & JOIN</div>
+            <p class="text-xs text-slate-600">เข้าใจว่าทำไม SQL รัน FROM ก่อน SELECT และลองเชื่อม 2 ตารางจริง</p>
+          </button>
+          <button type="button" onclick="openSuite('vba', 'workshop')" class="text-left p-4 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 transition space-y-1.5">
+            <span class="text-xs font-bold text-emerald-700">ขั้นที่ 3 • ตั้งค่าและลงมือทำจริง</span>
+            <div class="font-bold text-slate-900 text-sm">เวิร์กชอปสร้าง .accdb & รัน VBA</div>
+            <p class="text-xs text-slate-600">เปิด Access สร้างตาราง เปิด Excel กด Alt+F11 วางโค้ดและดูผลลัพธ์ทีละขั้น</p>
+          </button>
+          <button type="button" onclick="openSuite('vba', 'params')" class="text-left p-4 rounded-2xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200 transition space-y-1.5">
+            <span class="text-xs font-bold text-amber-800">ขั้นที่ 4 • ระดับใช้งานจริงในองค์กร</span>
+            <div class="font-bold text-slate-900 text-sm">Parameterized, Transaction & แก้ Error</div>
+            <p class="text-xs text-slate-600">กัน SQL Injection, แก้ปัญหาวันที่ พ.ศ./ค.ศ., Transaction Rollback และ Error 3706/3061</p>
+          </button>
         </div>
       </div>
 
@@ -259,22 +294,22 @@
         <div class="bg-white rounded-3xl border-2 border-indigo-200 hover:border-indigo-400 shadow-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">ชุดที่ 1 • SQL HANDBOOK</span>
-              <span class="text-xs font-semibold text-slate-500">5 บท + Sandbox + Flashcards</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">ชุดที่ 1 • DEEP SQL HANDBOOK</span>
+              <span class="text-xs font-semibold text-slate-500">5 บทเจาะลึก + Sandbox + Flashcards</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือ SQL ภาษาไทยแบบโต้ตอบได้</h3>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือ SQL เจาะลึก: ตั้งแต่สร้างตารางจนถึง JOIN & สรุปผล</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              เรียนรู้มาตรฐาน ANSI/ISO SQL ความแตกต่างของแต่ละค่ายฐานข้อมูล คำสั่ง CRUD ห้องทดลองจำลอง <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">GROUP BY & HAVING</code> ตัวช่วย Query ใน MS Access และการ์ดคำศัพท์พลิก 3 มิติ
+              ไม่เพียงแค่จำคำสั่ง แต่เข้าใจโครงสร้างฐานข้อมูลเชิงสัมพันธ์จริง ตั้งแต่การสร้างตาราง <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">CREATE TABLE</code> การกำหนด <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">PRIMARY KEY / FOREIGN KEY</code> ลำดับการประมวลผลภายในของ SQL Engine ไปจนถึงการเชื่อมตารางด้วย <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">INNER JOIN / LEFT JOIN</code>
             </p>
             <ul class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-              <li>✅ <strong>บทที่ 1:</strong> มาตรฐาน ANSI/ISO SQL พร้อมคำอ่านและคำแปลทีละประโยค</li>
-              <li>✅ <strong>บทที่ 2:</strong> เปรียบเทียบค่าย (ANSI, MySQL, PostgreSQL, SQL Server, Oracle) พร้อมอธิบาย 4 จุด</li>
-              <li>✅ <strong>บทที่ 3–4:</strong> ตัวอย่าง CRUD และห้องทดลองจำลอง <code class="font-code">GROUP BY & HAVING</code></li>
-              <li>✅ <strong>บทที่ 5 & Flashcards:</strong> Access Query Wizards และการ์ดฝึกทบทวนคำศัพท์</li>
+              <li>✅ <strong>บทที่ 1–2:</strong> มาตรฐาน ANSI/ISO SQL และเปรียบเทียบ Syntax 5 ค่ายแบบละเอียด 4 จุด</li>
+              <li>✅ <strong>บทที่ 3 (ใหม่):</strong> โครงสร้างตารางจริง (DDL: <code>CREATE TABLE</code>, PK, FK, Constraints) + CRUD พร้อมผลลัพธ์</li>
+              <li>✅ <strong>บทที่ 4 (เจาะลึก):</strong> ลำดับการทำงานจริงของ SQL (Execution Order) + ห้องทดลองจำลอง <code>GROUP BY & HAVING</code></li>
+              <li>✅ <strong>บทที่ 5 (เจาะลึก):</strong> การเชื่อมหลายตาราง (<code>INNER JOIN</code> vs <code>LEFT JOIN</code>) + Access Query Wizards</li>
             </ul>
           </div>
-          <button type="button" onclick="openSuite('sql', 'ch1')" class="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-99 text-white font-bold text-sm sm:text-base shadow-xs transition flex items-center justify-center gap-2">
-            <span>เปิดใช้งานชุดที่ 1: คู่มือ SQL</span>
+          <button type="button" onclick="openSuite('sql', 'ch3')" class="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-99 text-white font-bold text-sm sm:text-base shadow-xs transition flex items-center justify-center gap-2">
+            <span>เปิดใช้งานชุดที่ 1: คู่มือ SQL เจาะลึก</span>
             <span>→</span>
           </button>
         </div>
@@ -283,22 +318,22 @@
         <div class="bg-white rounded-3xl border-2 border-emerald-200 hover:border-emerald-400 shadow-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">ชุดที่ 2 • VBA & MS ACCESS</span>
-              <span class="text-xs font-semibold text-slate-500">5 หมวดหลัก + คำอธิบาย 4 จุด</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">ชุดที่ 2 • PRACTICAL VBA & MS ACCESS</span>
+              <span class="text-xs font-semibold text-slate-500">เวิร์กชอป 6 ขั้น + โค้ดพร้อมรันจริง</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือเชื่อมต่อ VBA กับ MS Access</h3>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือเชื่อมต่อ VBA กับ MS Access แบบลงมือปฏิบัติจริง</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              รวมตัวอย่างโค้ด VBA สำหรับเชื่อมต่อฐานข้อมูล Access ทั้ง ADODB และ CurrentDb การ Query ดึงข้อมูล คำสั่ง CRUD การใช้ Parameterized Query ป้องกัน SQL Injection และข้อผิดพลาดจากวันที่ รวมถึงฟังก์ชัน <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">addEvent</code>
+              พาทำจริงตั้งแต่การสร้างไฟล์ <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">Database1.accdb</code> การเปิดหน้าต่าง VBA Editor (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">Alt + F11</code>) การรันทีละบรรทัด (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">F8</code>) ไปจนถึงการดึงข้อมูลลงชีต Excel ด้วย <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">CopyFromRecordset</code> และระบบ Transaction
             </p>
             <ul class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-              <li>✅ <strong>1. เชื่อมต่อ (Connect):</strong> ตัวอย่าง ADODB.Connection และ CurrentDb (DAO)</li>
-              <li>✅ <strong>2. ดึงข้อมูล (Query):</strong> สืบค้นข้อมูลด้วย SELECT และวนลูปอ่านค่าจาก Recordset</li>
-              <li>✅ <strong>3. CRUD พื้นฐาน:</strong> เพิ่ม (INSERT), แก้ไข (UPDATE) และลบ (DELETE) ข้อมูล</li>
-              <li>✅ <strong>4–5. Parameterized & addEvent:</strong> กัน SQL Injection, กัน Error วันที่ และฟังก์ชัน <code class="font-code">addEvent</code></li>
+              <li>✅ <strong>0. ลงมือทำจริง (Step-by-Step Lab):</strong> เวิร์กชอป 6 ขั้นตอนตั้งแต่สร้างตาราง Access จนรันโค้ดสำเร็จ</li>
+              <li>✅ <strong>1–2. Connect & Query ลง Excel:</strong> โค้ดดึงข้อมูลลงตาราง Excel อัตโนมัติพร้อมสร้างหัวคอลัมน์</li>
+              <li>✅ <strong>3. CRUD & Transaction:</strong> ใช้ <code>BeginTrans / CommitTrans / RollbackTrans</code> ป้องกันข้อมูลพังกลางทาง</li>
+              <li>✅ <strong>4–6. Parameterized, addEvent & แก้ Error:</strong> ตารางรวมรหัส Error ยอดฮิต (3706, 3061, 3021, 94) และวิธีแก้</li>
             </ul>
           </div>
-          <button type="button" onclick="openSuite('vba', 'connect')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-99 text-white font-bold text-sm sm:text-base shadow-xs transition flex items-center justify-center gap-2">
-            <span>เปิดใช้งานชุดที่ 2: VBA กับ MS Access</span>
+          <button type="button" onclick="openSuite('vba', 'workshop')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-99 text-white font-bold text-sm sm:text-base shadow-xs transition flex items-center justify-center gap-2">
+            <span>เปิดใช้งานชุดที่ 2: เวิร์กชอป VBA & Access</span>
             <span>→</span>
           </button>
         </div>
@@ -312,11 +347,11 @@
       <div id="tab-ch1" class="sql-tab-content space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-            ชุดที่ 1 • บทที่ 1 • ANSI/ISO SQL Standard
+            ชุดที่ 1 • บทที่ 1 • ANSI/ISO SQL Standard & Sub-languages
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">SQL เป็นมาตรฐานกลาง — แต่ทำไมจึงมีความแตกต่าง?</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">SQL เป็นมาตรฐานกลาง — โครงสร้าง 4 หมวดหมู่คำสั่งหลัก</h2>
           <p class="text-slate-600 text-sm sm:text-base mb-5">
-            ทำความเข้าใจประโยคเกี่ยวกับมาตรฐานของภาษา SQL พร้อมฝึกอ่านออกเสียงทีละประโยคและเรียนรู้คำศัพท์สำคัญ
+            ทำความเข้าใจประโยคมาตรฐานของภาษา SQL พร้อมแยกแยะหมวดหมู่คำสั่งทั้ง 4 กลุ่ม (DDL, DML, DQL, DCL) เพื่อรู้ว่าคำสั่งไหนใช้ทำหน้าที่อะไรในระบบฐานข้อมูลจริง
           </p>
 
           <div class="space-y-4">
@@ -377,20 +412,30 @@
           </div>
         </div>
 
+        <!-- Deep Dive: 4 Pillars of SQL -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-          <h3 class="text-lg font-bold text-slate-900 mb-3">ทำไมถึงมี "BUT..." ทั้งที่เป็นมาตรฐาน ANSI/ISO? (SQL Dialects)</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
-              <div class="font-bold text-amber-900 mb-1">1. มาตรฐานกำหนดแค่ "แกนกลาง"</div>
-              <p class="text-sm text-amber-800">ANSI/ISO วางโครงสร้างหลักไว้ แต่ไม่ได้ห้ามผู้สร้างฐานข้อมูลอย่าง MySQL, PostgreSQL, SQL Server หรือ Oracle เพิ่มคำสั่งเฉพาะตัวเพื่อประสิทธิภาพ</p>
+          <h3 class="text-lg font-bold text-slate-900 mb-1">โครงสร้าง 4 กลุ่มคำสั่งหลักของภาษา SQL (จำให้แม่นก่อนลงมือทำ)</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4">เวลาเขียนโปรแกรมจริง เราจะสลับใช้คำสั่งทั้ง 4 กลุ่มนี้ตามหน้าที่ของงาน</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+              <div class="text-xs font-bold text-indigo-700">1. DDL (Data Definition Language)</div>
+              <div class="font-bold text-slate-900">จัดการโครงสร้างตาราง</div>
+              <p class="text-xs text-slate-700">สร้าง แก้ไข หรือลบตัว "ตาราง" และคอลัมน์ เช่น <code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>DROP TABLE</code></p>
             </div>
-            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
-              <div class="font-bold text-sky-900 mb-1">2. ประวัติศาสตร์และการพัฒนาแยกกัน</div>
-              <p class="text-sm text-sky-800">แต่ละระบบพัฒนาฟีเจอร์ใหม่ ๆ (เช่น JSON, Window Functions, Auto-increment, Date/Time) ในช่วงเวลาและรูปแบบที่ต่างกัน</p>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <div class="text-xs font-bold text-emerald-700">2. DML (Data Manipulation Language)</div>
+              <div class="font-bold text-slate-900">จัดการข้อมูลในแถว</div>
+              <p class="text-xs text-slate-700">เพิ่ม แก้ไข หรือลบข้อมูลภายในตาราง เช่น <code>INSERT INTO</code>, <code>UPDATE</code>, <code>DELETE</code></p>
             </div>
-            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-              <div class="font-bold text-emerald-900 mb-1">3. ฟีเจอร์เสริมนอกเหนือจาก CRUD</div>
-              <p class="text-sm text-emerald-800">คำสั่งหลักอย่าง SELECT, INSERT, UPDATE, DELETE, WHERE คล้ายกันจนย้ายระบบได้ไม่ยาก แต่พอลึกขึ้นจะเริ่มเจอคำสั่งเฉพาะค่าย</p>
+            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+              <div class="text-xs font-bold text-sky-700">3. DQL (Data Query Language)</div>
+              <div class="font-bold text-slate-900">สืบค้นและสรุปข้อมูล</div>
+              <p class="text-xs text-slate-700">ดึงข้อมูลมาดูหรือทำรายงาน เช่น <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>, <code>HAVING</code></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+              <div class="text-xs font-bold text-amber-800">4. TCL (Transaction Control)</div>
+              <div class="font-bold text-slate-900">ควบคุมความปลอดภัยของชุดคำสั่ง</div>
+              <p class="text-xs text-slate-700">ยืนยันหรือย้อนกลับข้อมูลเมื่อเกิด Error เช่น <code>BEGIN TRANS</code>, <code>COMMIT</code>, <code>ROLLBACK</code></p>
             </div>
           </div>
         </div>
@@ -420,16 +465,17 @@
       <div id="tab-ch2" class="sql-tab-content hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-            ชุดที่ 1 • บทที่ 2 • SQL Dialects Comparison
+            ชุดที่ 1 • บทที่ 2 • SQL Dialects Comparison (รวม MS Access SQL)
           </div>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ความแตกต่างระหว่างค่ายฐานข้อมูล (SQL Dialects)</h2>
           <p class="text-slate-600 text-sm sm:text-base mb-5">
-            เลือกค่ายฐานข้อมูลด้านล่างเพื่อดูรูปแบบการเขียนคำสั่งทั้ง 4 หมวดหมู่ยอดนิยม พร้อมคำอ่านออกเสียง คำอธิบาย <strong>คืออะไร • ทำอะไร • ที่ไหน • กับอะไร</strong> และความหมาย
+            เลือกค่ายฐานข้อมูลด้านล่างเพื่อดูรูปแบบการเขียนคำสั่งทั้ง 4 หมวดหมู่ยอดนิยม (รวมถึงรูปแบบเฉพาะของ <strong>MS Access SQL</strong>) พร้อมคำอ่านออกเสียงและคำอธิบาย <strong>คืออะไร • ทำอะไร • ที่ไหน • กับอะไร</strong>
           </p>
 
           <div class="flex flex-wrap gap-2 mb-6" id="dialectSelector">
             <button type="button" onclick="selectDialect('all')" data-dialect="all" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition">🔍 เปรียบเทียบทุกค่าย</button>
             <button type="button" onclick="selectDialect('ansi')" data-dialect="ansi" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🏛️ ANSI Standard</button>
+            <button type="button" onclick="selectDialect('access')" data-dialect="access" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🗄️ MS Access SQL</button>
             <button type="button" onclick="selectDialect('mysql')" data-dialect="mysql" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🐬 MySQL</button>
             <button type="button" onclick="selectDialect('postgres')" data-dialect="postgres" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🐘 PostgreSQL</button>
             <button type="button" onclick="selectDialect('mssql')" data-dialect="mssql" class="dialect-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🪟 SQL Server (T-SQL)</button>
@@ -460,15 +506,78 @@
         </div>
       </div>
 
-      <!-- CHAPTER 3 -->
+      <!-- CHAPTER 3 (DEEP DDL + CRUD) -->
       <div id="tab-ch3" class="sql-tab-content hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-            ชุดที่ 1 • บทที่ 3 • Practical SQL Examples
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+            ชุดที่ 1 • บทที่ 3 • โครงสร้างตารางจริง (DDL) & คำสั่ง CRUD ฉบับปฏิบัติ
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างคำสั่งพื้นฐานและการใช้งานจริง</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1) การออกแบบและสร้างตารางจริง (CREATE TABLE, PK, FK & Constraints)</h2>
           <p class="text-slate-600 text-sm sm:text-base">
-            สมมติว่าเรามีตารางพนักงาน <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg text-indigo-700 font-semibold">employees</code> ที่มีคอลัมน์ <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">id</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">name</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">department</code> และ <code class="bg-slate-100 px-1.5 py-0.5 rounded-lg">salary</code>
+            ก่อนจะ <code>SELECT</code> หรือ <code>INSERT</code> ได้ เราต้องสร้างโครงสร้างตารางและกำหนดกฎความถูกต้องของข้อมูล (Constraints) ให้ชัดเจนก่อน ด้านล่างคือโครงสร้าง 2 ตารางหลักที่เชื่อมกันด้วย <strong>Primary Key (PK)</strong> และ <strong>Foreign Key (FK)</strong> ซึ่งใช้ต่อเนื่องไปจนถึงบทที่ 5 และชุด VBA:
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Table 1: departments -->
+            <div class="bg-slate-900 rounded-2xl p-4 text-slate-100 space-y-2">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                <span class="text-xs font-code text-emerald-300 font-bold">ตารางแม่ (Parent Table): departments</span>
+                <button type="button" onclick="copyCode(`CREATE TABLE departments (\n  dept_code VARCHAR(20) PRIMARY KEY,\n  dept_name VARCHAR(100) NOT NULL,\n  manager_name VARCHAR(100)\n);`)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-600">📋 คัดลอก</button>
+              </div>
+              <pre class="text-xs sm:text-sm leading-relaxed overflow-x-auto"><span class="code-kw">CREATE TABLE</span> departments (
+  dept_code <span class="code-fn">VARCHAR</span>(<span class="code-num">20</span>) <span class="code-kw">PRIMARY KEY</span>,
+  dept_name <span class="code-fn">VARCHAR</span>(<span class="code-num">100</span>) <span class="code-kw">NOT NULL</span>,
+  manager_name <span class="code-fn">VARCHAR</span>(<span class="code-num">100</span>)
+);</pre>
+              <p class="text-xs text-slate-300 pt-1">
+                💡 <code>PRIMARY KEY</code> บังคับให้รหัสแผนกห้ามซ้ำและห้ามว่าง เพื่อใช้อ้างอิงจากตารางพนักงาน
+              </p>
+            </div>
+
+            <!-- Table 2: employees -->
+            <div class="bg-slate-900 rounded-2xl p-4 text-slate-100 space-y-2">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                <span class="text-xs font-code text-sky-300 font-bold">ตารางลูก (Child Table): employees</span>
+                <button type="button" onclick="copyCode(`CREATE TABLE employees (\n  id INT PRIMARY KEY,\n  name VARCHAR(100) NOT NULL,\n  department VARCHAR(20),\n  salary DECIMAL(10, 2) CHECK (salary >= 0),\n  FOREIGN KEY (department) REFERENCES departments(dept_code)\n);`)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-600">📋 คัดลอก</button>
+              </div>
+              <pre class="text-xs sm:text-sm leading-relaxed overflow-x-auto"><span class="code-kw">CREATE TABLE</span> employees (
+  id <span class="code-fn">INT</span> <span class="code-kw">PRIMARY KEY</span>,
+  name <span class="code-fn">VARCHAR</span>(<span class="code-num">100</span>) <span class="code-kw">NOT NULL</span>,
+  department <span class="code-fn">VARCHAR</span>(<span class="code-num">20</span>),
+  salary <span class="code-fn">DECIMAL</span>(<span class="code-num">10</span>, <span class="code-num">2</span>) <span class="code-kw">CHECK</span> (salary &gt;= <span class="code-num">0</span>),
+  <span class="code-kw">FOREIGN KEY</span> (department) <span class="code-kw">REFERENCES</span> departments(dept_code)
+);</pre>
+              <p class="text-xs text-slate-300 pt-1">
+                💡 <code>FOREIGN KEY</code> ป้องกันไม่ให้กรอกรหัสแผนกที่ไม่มีอยู่จริงในตาราง <code>departments</code>
+              </p>
+            </div>
+          </div>
+
+          <!-- Constraints Cheat Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="font-bold text-indigo-900 mb-1">🔑 PRIMARY KEY (PK)</div>
+              <p class="text-slate-600">คีย์หลักประจำแถว ต้องไม่ซ้ำกัน (Unique) และห้ามเป็นค่าว่าง (Not Null) เช่น <code>id</code></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="font-bold text-indigo-900 mb-1">🔗 FOREIGN KEY (FK)</div>
+              <p class="text-slate-600">คีย์นอกที่ใช้เชื่อมความสัมพันธ์ไปยัง PK ของอีกตาราง เพื่อรักษาความถูกต้องของข้อมูล</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="font-bold text-indigo-900 mb-1">🚫 NOT NULL & UNIQUE</div>
+              <p class="text-slate-600"><code>NOT NULL</code> ห้ามปล่อยว่าง (เช่น ชื่อพนักงาน) ส่วน <code>UNIQUE</code> ห้ามกรอกค่าซ้ำ (เช่น อีเมล)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="font-bold text-indigo-900 mb-1">✅ CHECK & DEFAULT</div>
+              <p class="text-slate-600"><code>CHECK</code> ตรวจเงื่อนไขก่อนบันทึก (เช่น เงินเดือน &gt;= 0) ส่วน <code>DEFAULT</code> กำหนดค่าเริ่มต้น</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">2) ตัวอย่างคำสั่ง CRUD และการกรองข้อมูลขั้นสูง</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            ครอบคลุมทั้ง <code>SELECT</code>, <code>LIKE</code> (ค้นหาบางส่วนของคำ), <code>IN</code>, <code>BETWEEN</code>, <code>INSERT</code>, <code>UPDATE</code> และ <code>DELETE</code> พร้อมตัวอย่างผลลัพธ์จริง
           </p>
         </div>
 
@@ -477,7 +586,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div class="p-5 border-b border-slate-200">
             <h3 class="text-lg font-bold text-slate-900">ตารางคำอ่านภาษาไทยและความหมายของคำสั่งในบทที่ 3</h3>
-            <p class="text-xs sm:text-sm text-slate-500">ฝึกฟังคำอ่านภาษาไทยคำสั่ง CRUD, ORDER BY, DESC, INSERT, UPDATE, DELETE ด้วยเสียงชายไทย</p>
+            <p class="text-xs sm:text-sm text-slate-500">ฝึกฟังคำอ่านภาษาไทยคำสั่ง DDL, CRUD, LIKE, BETWEEN, ORDER BY ด้วยเสียงชายไทย</p>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -495,15 +604,60 @@
         </div>
       </div>
 
-      <!-- CHAPTER 4 -->
+      <!-- CHAPTER 4 (EXECUTION ORDER + GROUP BY SANDBOX) -->
       <div id="tab-ch4" class="sql-tab-content hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-            ชุดที่ 1 • บทที่ 4 • Aggregation & Filtering Groups
+        <!-- SQL Logical Execution Order (Deep Concept) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+            ชุดที่ 1 • บทที่ 4 • กลไกเบื้องหลังที่มืออาชีพต้องรู้ (SQL Execution Order)
           </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ลำดับการทำงานจริงของ SQL (ทำไมเขียน SELECT ก่อน แต่ฐานข้อมูลรันทีหลัง?)</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            ความเข้าใจผิดอันดับ 1 ของผู้เริ่มต้นคือคิดว่าฐานข้อมูลรันจากบนลงล่างตามที่เราพิมพ์ แต่ความจริงฐานข้อมูลประมวลผลตามลำดับ <strong>6 ขั้นตอนทางตรรกะ</strong> ดังนี้:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <div class="p-3 rounded-2xl bg-slate-900 text-white border border-slate-700">
+              <div class="text-[11px] font-bold text-emerald-400">ลำดับที่ 1</div>
+              <div class="font-code font-bold text-sm mt-0.5">FROM / JOIN</div>
+              <p class="text-[11px] text-slate-300 mt-1">ดึงตารางตั้งต้นและเชื่อมตารางเข้าด้วยกันก่อน</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900 text-white border border-slate-700">
+              <div class="text-[11px] font-bold text-emerald-400">ลำดับที่ 2</div>
+              <div class="font-code font-bold text-sm mt-0.5">WHERE</div>
+              <p class="text-[11px] text-slate-300 mt-1">คัดกรอง "แถวข้อมูลดิบ" ทิ้งก่อนจัดกลุ่ม</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900 text-white border border-slate-700">
+              <div class="text-[11px] font-bold text-emerald-400">ลำดับที่ 3</div>
+              <div class="font-code font-bold text-sm mt-0.5">GROUP BY</div>
+              <p class="text-[11px] text-slate-300 mt-1">ยุบรวมแถวที่มีค่าเหมือนกันเข้าเป็นกลุ่ม</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900 text-white border border-slate-700">
+              <div class="text-[11px] font-bold text-emerald-400">ลำดับที่ 4</div>
+              <div class="font-code font-bold text-sm mt-0.5">HAVING</div>
+              <p class="text-[11px] text-slate-300 mt-1">คัดกรอง "กลุ่ม" ที่คำนวณ COUNT/SUM แล้ว</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-indigo-900 text-white border border-indigo-600">
+              <div class="text-[11px] font-bold text-amber-300">ลำดับที่ 5</div>
+              <div class="font-code font-bold text-sm mt-0.5">SELECT</div>
+              <p class="text-[11px] text-indigo-100 mt-1">เลือกคอลัมน์และตั้งชื่อเล่น (Alias AS)</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900 text-white border border-slate-700">
+              <div class="text-[11px] font-bold text-emerald-400">ลำดับที่ 6</div>
+              <div class="font-code font-bold text-sm mt-0.5">ORDER BY</div>
+              <p class="text-[11px] text-slate-300 mt-1">เรียงลำดับผลลัพธ์สุดท้ายก่อนส่งออก</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950">
+            💡 <strong>ผลลัพธ์จากลำดับนี้:</strong> เพราะ <code>WHERE</code> และ <code>HAVING</code> ทำงาน <em>ก่อน</em> <code>SELECT</code> เราจึงไม่สามารถนำชื่อเล่น (Alias) ที่ตั้งใน <code>SELECT</code> (เช่น <code>total_staff</code>) ไปใช้ใน <code>WHERE</code> หรือ <code>HAVING</code> ได้ (ในมาตรฐาน ANSI) ต้องเขียน <code>HAVING COUNT(*) &gt;= 3</code> แต่สามารถนำ <code>total_staff</code> ไปใช้ใน <code>ORDER BY total_staff DESC</code> ได้เพราะ <code>ORDER BY</code> รันทีหลัง <code>SELECT</code>!
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">เจาะลึกคำสั่งสรุปข้อมูล: GROUP BY และ HAVING</h2>
           <p class="text-slate-600 text-sm sm:text-base mb-4">
-            ใช้สำหรับสรุปรายงานแยกตามกลุ่ม เช่น นับจำนวนพนักงานและรวมเงินเดือนแยกตามแผนก โดยคัดกรองเฉพาะแผนกที่มีพนักงานตั้งแต่ 3 คนขึ้นไป
+            ตัวอย่างเต็มรูปแบบที่ใช้ทั้ง <code>WHERE</code> (กรองพนักงานเงินเดือนเกิน 15,000 ก่อน), <code>GROUP BY</code> (จัดกลุ่มตามแผนก), <code>HAVING</code> (คัดเฉพาะแผนกที่มีตั้งแต่ 3 คนขึ้นไป) และ <code>ORDER BY</code> (เรียงยอดเงินเดือนรวมจากมากไปน้อย)
           </p>
 
           <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 text-slate-100 shadow-inner">
@@ -513,7 +667,7 @@
                 <button type="button" onclick="speakThai('ซี-เล็คท์ ดิ-พาร์ท-เม้นท์, เคานท์ สตาร์ แอส โท-เทิล สตาฟ, ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ กรุ๊ป บาย ดิ-พาร์ท-เม้นท์ แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
                   🔊 อ่านไทย • เสียงชายไทยทั้งชุด
                 </button>
-                <button type="button" onclick="copyCode(`SELECT\n  department,\n  COUNT(*) AS total_staff,\n  SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 3;`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600 transition">
+                <button type="button" onclick="copyCode(`SELECT\n  department,\n  COUNT(*) AS total_staff,\n  SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 3\nORDER BY total_salary DESC;`)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600 transition">
                   📋 คัดลอกโค้ด
                 </button>
               </div>
@@ -524,7 +678,8 @@
   <span class="code-fn">SUM</span>(salary) <span class="code-kw">AS</span> total_salary
 <span class="code-kw">FROM</span> employees
 <span class="code-kw">GROUP BY</span> department
-<span class="code-kw">HAVING</span> <span class="code-fn">COUNT</span>(*) &gt;= <span class="code-num">3</span>;</pre>
+<span class="code-kw">HAVING</span> <span class="code-fn">COUNT</span>(*) &gt;= <span class="code-num">3</span>
+<span class="code-kw">ORDER BY</span> total_salary <span class="code-kw">DESC</span>;</pre>
           </div>
         </div>
 
@@ -548,13 +703,14 @@
           </div>
         </div>
 
+        <!-- Interactive Sandbox -->
         <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-xs p-5 sm:p-6 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div>
               <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">
                 🧪 ห้องทดลองจำลองผลลัพธ์ (Interactive Sandbox)
               </span>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900">ทดลองปรับเงื่อนไข HAVING และข้อมูลพนักงานแบบเรียลไทม์</h3>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">ทดลองปรับเงื่อนไข WHERE + HAVING และข้อมูลพนักงานแบบเรียลไทม์</h3>
             </div>
             <button type="button" onclick="resetSimulator()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
               ↺ รีเซ็ตข้อมูลเริ่มต้น
@@ -562,18 +718,26 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100">
-            <div class="lg:col-span-6 flex flex-col justify-center">
-              <label for="havingThreshold" class="text-sm font-bold text-indigo-950 mb-1.5 flex items-center justify-between">
-                <span>ปรับเงื่อนไขกรองกลุ่ม: <code class="bg-white px-2 py-0.5 rounded-lg border border-indigo-200 text-indigo-700">HAVING COUNT(*) &gt;= <span id="thresholdVal">3</span></code></span>
-              </label>
-              <div class="flex items-center gap-3">
-                <input type="range" id="havingThreshold" min="1" max="5" value="3" oninput="updateSimulator()" class="w-full accent-indigo-600 cursor-pointer" />
-                <span class="w-10 text-center font-code font-bold text-indigo-700 bg-white border border-indigo-200 rounded-xl py-1" id="thresholdBadge">3</span>
+            <div class="lg:col-span-6 space-y-3">
+              <div>
+                <label for="whereMinSalary" class="text-xs sm:text-sm font-bold text-indigo-950 mb-1 flex items-center justify-between">
+                  <span>1) กรองแถวดิบก่อนจัดกลุ่ม: <code class="bg-white px-2 py-0.5 rounded-lg border border-indigo-200 text-indigo-700">WHERE salary &gt;= <span id="whereSalVal">0</span></code></span>
+                </label>
+                <input type="range" id="whereMinSalary" min="0" max="26000" step="1000" value="0" oninput="updateSimulator()" class="w-full accent-sky-600 cursor-pointer" />
               </div>
-              <p class="text-xs text-slate-600 mt-1.5">เลื่อนแถบเพื่อเปลี่ยนจำนวนพนักงานขั้นต่ำต่อแผนก แล้วสังเกตผลลัพธ์ทางด้านขวา</p>
+
+              <div>
+                <label for="havingThreshold" class="text-xs sm:text-sm font-bold text-indigo-950 mb-1 flex items-center justify-between">
+                  <span>2) กรองกลุ่มหลังนับแล้ว: <code class="bg-white px-2 py-0.5 rounded-lg border border-indigo-200 text-indigo-700">HAVING COUNT(*) &gt;= <span id="thresholdVal">3</span></code></span>
+                </label>
+                <div class="flex items-center gap-3">
+                  <input type="range" id="havingThreshold" min="1" max="5" value="3" oninput="updateSimulator()" class="w-full accent-indigo-600 cursor-pointer" />
+                  <span class="w-10 text-center font-code font-bold text-indigo-700 bg-white border border-indigo-200 rounded-xl py-1" id="thresholdBadge">3</span>
+                </div>
+              </div>
             </div>
 
-            <div class="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-indigo-200/80 pt-3 lg:pt-0 lg:pl-4">
+            <div class="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-indigo-200/80 pt-3 lg:pt-0 lg:pl-4 flex flex-col justify-center">
               <div class="text-sm font-bold text-indigo-950 mb-2">เพิ่มพนักงานจำลองเข้าตาราง <code class="text-xs">employees</code></div>
               <div class="flex flex-wrap sm:flex-nowrap gap-2">
                 <input type="text" id="simName" placeholder="ชื่อ (เช่น Niran)" class="flex-1 min-w-[100px] px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500" />
@@ -587,6 +751,7 @@
                   + เพิ่ม
                 </button>
               </div>
+              <p class="text-xs text-slate-600 mt-2">สังเกตความต่าง: <code>WHERE</code> ตัดพนักงานรายคนออกก่อน ส่วน <code>HAVING</code> ตัดทั้งแผนกออกทีหลัง</p>
             </div>
           </div>
 
@@ -594,7 +759,7 @@
             <div class="lg:col-span-6 border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
               <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-700 uppercase">ตารางข้อมูลดิบ: employees (<span id="rawEmpCount">9</span> แถว)</span>
-                <span class="text-xs text-slate-500">กด ✕ เพื่อลบแถว</span>
+                <span class="text-xs text-slate-500">แถวจาง = ถูก WHERE ตัดออก</span>
               </div>
               <div class="overflow-y-auto max-h-64">
                 <table class="w-full text-left text-sm">
@@ -635,46 +800,44 @@
             </div>
           </div>
         </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-          <h3 class="text-lg font-bold text-slate-900 mb-3">⚠️ ข้อควรระวังและจุดที่มักสับสนเวลาใช้งานจริง</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
-              <div class="font-bold text-rose-900 mb-1">1. กฎเหล็กของ GROUP BY</div>
-              <p class="text-sm text-rose-800">
-                คอลัมน์ที่อยู่ใน <code>SELECT</code> (ที่ไม่ใช่ฟังก์ชันรวมอย่าง <code>COUNT</code> หรือ <code>SUM</code>) <strong>จะต้องระบุใน <code>GROUP BY</code> ด้วยเสมอ</strong> มิฉะนั้นฐานข้อมูลจะแจ้ง Error เพราะไม่รู้ว่าจะนำค่าของแถวไหนมาแสดงต่อ 1 กลุ่ม
-              </p>
-            </div>
-            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-              <div class="font-bold text-indigo-900 mb-1">2. ความต่างระหว่าง WHERE กับ HAVING</div>
-              <ul class="text-sm text-indigo-800 list-disc pl-4 space-y-1">
-                <li><strong>WHERE:</strong> กรอง "ข้อมูลดิบแต่ละแถว" <em>ก่อน</em> จัดกลุ่ม (วางไว้หน้า <code>GROUP BY</code> เช่น <code>WHERE salary &gt; 15000</code>)</li>
-                <li><strong>HAVING:</strong> กรอง "ผลลัพธ์ของกลุ่ม" <em>หลัง</em> จัดกลุ่มและคำนวณเสร็จแล้ว (วางไว้หลัง <code>GROUP BY</code>)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <!-- CHAPTER 5 -->
+      <!-- CHAPTER 5 (DEEP JOIN + ACCESS WIZARDS) -->
       <div id="tab-ch5" class="sql-tab-content hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold mb-3">
-            ชุดที่ 1 • บทที่ 5 • Microsoft Access Query Wizards
+        <!-- Deep Dive: SQL JOIN Interactive Visualizer -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+            ชุดที่ 1 • บทที่ 5.1 • เจาะลึกการเชื่อมหลายตาราง (SQL JOINs)
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวช่วยสร้างคำสั่งใน Microsoft Access (New Query Wizards)</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">การเชื่อมตาราง <code>employees</code> เข้ากับ <code>departments</code> ด้วย JOIN</h2>
           <p class="text-slate-600 text-sm sm:text-base">
-            เมื่อกดสร้าง Query ใหม่ในโปรแกรม <strong>Microsoft Access</strong> จะปรากฏหน้าต่าง <strong>New Query</strong> ที่มีตัวช่วยสำเร็จรูป 4 รูปแบบ คลิกเลือกแต่ละรายการในหน้าต่างจำลองด้านล่างเพื่อดูคำอธิบาย คำอ่านไทย คำแปล และโครงสร้าง SQL ที่เทียบเท่ากันครับ
+            ในฐานข้อมูลจริง เราไม่เก็บชื่อหัวหน้าแผนกซ้ำ ๆ ในตารางพนักงาน แต่จะเก็บแค่รหัสแผนก (<code>department</code>) แล้วใช้คำสั่ง <strong>JOIN</strong> ดึงชื่อแผนกและชื่อผู้จัดการจากตาราง <code>departments</code> มาแสดงคู่กัน คลิกเลือกประเภท JOIN ด้านล่างเพื่อดูผลลัพธ์จริงที่ต่างกัน:
           </p>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectJoinMode('inner')" data-join="inner" class="join-mode-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition">
+              1. INNER JOIN (เอาเฉพาะแถวที่มีคู่ตรงกันทั้ง 2 ตาราง)
+            </button>
+            <button type="button" onclick="selectJoinMode('left')" data-join="left" class="join-mode-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              2. LEFT JOIN (เอาพนักงานฝั่งซ้ายทั้งหมด แม้ยังไม่มีแผนก)
+            </button>
+            <button type="button" onclick="selectJoinMode('unmatched')" data-join="unmatched" class="join-mode-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              3. LEFT JOIN + WHERE IS NULL (หาพนักงานที่ยังไม่มีคู่แผนก)
+            </button>
+          </div>
+
+          <div id="joinInteractivePanel" class="space-y-4"></div>
         </div>
 
+        <!-- MS Access Wizards -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-              <span>🖥️</span> จำลองหน้าต่าง New Query ใน Microsoft Access (คลิกเลือกแต่ละรายการได้)
-            </h3>
-            <span class="text-xs text-slate-500">เลือกหัวข้อทางขวาเพื่อเปลี่ยนคำอธิบายและโค้ด SQL</span>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+            ชุดที่ 1 • บทที่ 5.2 • Microsoft Access Query Wizards
           </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ตัวช่วยสร้างคำสั่งใน Microsoft Access (New Query Wizards)</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            เมื่อกดสร้าง Query ใหม่ในโปรแกรม <strong>Microsoft Access</strong> จะปรากฏหน้าต่าง <strong>New Query</strong> ที่มีตัวช่วยสำเร็จรูป 4 รูปแบบ คลิกเลือกแต่ละรายการในหน้าต่างจำลองด้านล่างเพื่อดูคำอธิบายและโครงสร้าง SQL ที่เทียบเท่ากันครับ
+          </p>
 
           <div class="max-w-3xl mx-auto rounded-2xl border-2 border-slate-400 bg-[#f0f0f0] shadow-md overflow-hidden select-none">
             <div class="bg-white border-b border-slate-300 px-3.5 py-2 flex items-center justify-between text-slate-800">
@@ -757,9 +920,9 @@
                 <option value="all">ทั้งหมด (ทุกบท)</option>
                 <option value="บทที่ 1">บทที่ 1: มาตรฐาน SQL</option>
                 <option value="บทที่ 2">บทที่ 2: เปรียบเทียบค่าย</option>
-                <option value="บทที่ 3">บทที่ 3: คำสั่งพื้นฐาน</option>
+                <option value="บทที่ 3">บทที่ 3: DDL & CRUD</option>
                 <option value="บทที่ 4">บทที่ 4: GROUP BY & HAVING</option>
-                <option value="บทที่ 5">บทที่ 5: Access Query Wizards</option>
+                <option value="บทที่ 5">บทที่ 5: JOIN & Access Wizards</option>
               </select>
             </div>
           </div>
@@ -831,7 +994,87 @@
     <!-- ==================== ชุดที่ 2: VBA & MS ACCESS ==================== -->
     <section id="suite-vba" class="suite-view hidden space-y-6">
 
-      <div id="vba-sec-connect" class="vba-sec-panel space-y-6">
+      <!-- 0. STEP-BY-STEP HANDS-ON LAB (NEW DEEP PRACTICAL SECTION) -->
+      <div id="vba-sec-workshop" class="vba-sec-panel space-y-6">
+        <div class="bg-white rounded-2xl border-2 border-emerald-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+            ชุดที่ 2 • เวิร์กชอปลงมือทำจริง • Zero-to-Hero Hands-On Lab
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือปฏิบัติจริง 6 ขั้นตอน: สร้างฐานข้อมูล Access + เขียนและรัน VBA ตั้งแต่ศูนย์</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            ทำตามลำดับทั้ง 6 ขั้นตอนนี้บนเครื่องคอมพิวเตอร์ของคุณ คุณจะสามารถเชื่อมต่อ Excel VBA เข้ากับฐานข้อมูล Microsoft Access สร้างตาราง เพิ่มข้อมูล และดึงรายงานได้จริงภายใน 10 นาที:
+          </p>
+
+          <!-- Architecture Flow Diagram -->
+          <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-700">
+            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">สถาปัตยกรรมการทำงานจริง (Excel VBA ⇄ ACE OLEDB Driver ⇄ MS Access)</div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2 items-center text-center text-xs">
+              <div class="p-3 rounded-xl bg-indigo-900/90 border border-indigo-500">
+                <div class="font-bold text-sm text-white">1. Excel VBA</div>
+                <div class="text-indigo-200 mt-1">เขียนโค้ดใน Module (กด Alt + F11)</div>
+              </div>
+              <div class="text-emerald-400 font-code font-bold">── ADODB ──▶</div>
+              <div class="p-3 rounded-xl bg-slate-800 border border-slate-600">
+                <div class="font-bold text-sm text-amber-300">2. ACE OLEDB 12.0</div>
+                <div class="text-slate-300 mt-1">ตัวกลางแปลคำสั่ง SQL ระหว่าง Excel กับ Access</div>
+              </div>
+              <div class="text-emerald-400 font-code font-bold">── SQL ──▶</div>
+              <div class="p-3 rounded-xl bg-emerald-900/90 border border-emerald-500">
+                <div class="font-bold text-sm text-white">3. Database1.accdb</div>
+                <div class="text-emerald-200 mt-1">เก็บตาราง Employees & Events อย่างถาวร</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Practical Steps -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">ขั้นที่ 1 • เตรียมโฟลเดอร์และไฟล์ Access</span>
+              <h3 class="font-bold text-slate-900 text-base">สร้างโฟลเดอร์งานและไฟล์ Database1.accdb</h3>
+              <ol class="text-xs sm:text-sm text-slate-700 list-decimal pl-5 space-y-1">
+                <li>สร้างโฟลเดอร์ใหม่ เช่น <code>D:\AccessLab\</code></li>
+                <li>เปิดโปรแกรม <strong>Microsoft Access</strong> → เลือก <strong>Blank database</strong></li>
+                <li>ตั้งชื่อไฟล์ว่า <code>Database1.accdb</code> และบันทึกไว้ใน <code>D:\AccessLab\</code></li>
+              </ol>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">ขั้นที่ 2 • สร้างตารางใน Access (หรือรัน SQL สร้างตาราง)</span>
+              <h3 class="font-bold text-slate-900 text-base">สร้างตาราง Employees และ Events</h3>
+              <ol class="text-xs sm:text-sm text-slate-700 list-decimal pl-5 space-y-1">
+                <li>ใน Access ไปที่แท็บ <strong>Create</strong> → กด <strong>Query Design</strong> → ปิดหน้าต่าง Show Table</li>
+                <li>กดปุ่ม <strong>SQL View</strong> มุมซ้ายบน แล้ววางคำสั่ง <code>CREATE TABLE</code> ด้านล่างแล้วกด <strong>Run (!)</strong></li>
+                <li>หรือจะรันโค้ด VBA หัวข้อ <code>0.1</code> ด้านล่างให้สร้างตารางให้อัตโนมัติก็ได้!</li>
+              </ol>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">ขั้นที่ 3 • เตรียมไฟล์ Excel สำหรับเขียน VBA</span>
+              <h3 class="font-bold text-slate-900 text-base">บันทึกเป็น .xlsm และเปิดหน้าต่าง VBE</h3>
+              <ol class="text-xs sm:text-sm text-slate-700 list-decimal pl-5 space-y-1">
+                <li>เปิด <strong>Excel</strong> → กด <code>F12</code> (Save As) → เลือกนามสกุล <strong>Excel Macro-Enabled Workbook (*.xlsm)</strong></li>
+                <li>บันทึกไว้ในโฟลเดอร์เดียวกันคือ <code>D:\AccessLab\</code> (เพื่อให้ <code>ThisWorkbook.Path</code> หาไฟล์ Access เจอทันที)</li>
+                <li>กดคีย์ลัด <code>Alt + F11</code> เพื่อเปิดหน้าต่าง <strong>Visual Basic Editor (VBE)</strong></li>
+              </ol>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold">ขั้นที่ 4 • วางโค้ด ทดสอบทีละบรรทัด และดูผลลัพธ์</span>
+              <h3 class="font-bold text-slate-900 text-base">ใช้ปุ่ม F5, F8 และ Immediate Window (Ctrl + G)</h3>
+              <ol class="text-xs sm:text-sm text-slate-700 list-decimal pl-5 space-y-1">
+                <li>ใน VBE คลิกเมนู <strong>Insert → Module</strong> แล้วพิมพ์ <code>Option Explicit</code> ไว้บรรทัดบนสุด</li>
+                <li>วางโค้ดตัวอย่าง กด <code>Ctrl + G</code> เพื่อเปิดหน้าต่าง <strong>Immediate Window</strong> (สำหรับดูผล <code>Debug.Print</code>)</li>
+                <li>กด <code>F8</code> เพื่อรันทีละบรรทัดดูการทำงานจริง หรือกด <code>F5</code> เพื่อรันรวดเดียว</li>
+              </ol>
+            </div>
+          </div>
+
+          <div id="workshop-cards" class="space-y-5 pt-2"></div>
+        </div>
+      </div>
+
+      <!-- 1. CONNECT -->
+      <div id="vba-sec-connect" class="vba-sec-panel hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
             ชุดที่ 2 • หัวข้อที่ 1 • Connection to MS Access
@@ -844,32 +1087,35 @@
         </div>
       </div>
 
+      <!-- 2. QUERY -->
       <div id="vba-sec-query" class="vba-sec-panel hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-            ชุดที่ 2 • หัวข้อที่ 2 • Query Data with Recordset
+            ชุดที่ 2 • หัวข้อที่ 2 • Query Data & Export to Excel Worksheet
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างการ Query ดึงข้อมูลจาก Access</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างการ Query ดึงข้อมูลจาก Access และวางลงชีต Excel</h2>
           <p class="text-slate-600 text-sm sm:text-base mb-5">
-            ดึงข้อมูลด้วย <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">SELECT</code> ผ่าน <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">ADODB.Recordset</code> เพื่อวนลูปอ่านค่า วางลงเซลล์ Excel หรือแสดงผลอย่างปลอดภัย
+            ครอบคลุมทั้งการวนลูปอ่านค่าด้วย <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">Do Until rs.EOF</code> และการเทข้อมูลทั้งตารางลงแผ่นงาน Excel ภายในเสี้ยววินาทีด้วย <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700">Range.CopyFromRecordset</code>
           </p>
           <div id="query-cards" class="space-y-5"></div>
         </div>
       </div>
 
+      <!-- 3. CRUD & TRANSACTION -->
       <div id="vba-sec-crud" class="vba-sec-panel hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-            ชุดที่ 2 • หัวข้อที่ 3 • Create, Read, Update, Delete
+            ชุดที่ 2 • หัวข้อที่ 3 • CRUD & Database Transactions
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างคำสั่ง CRUD พื้นฐานจาก VBA</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">ตัวอย่างคำสั่ง CRUD พื้นฐาน และระบบ Transaction (BeginTrans / RollbackTrans)</h2>
           <p class="text-slate-600 text-sm sm:text-base mb-5">
-            ครอบคลุมทั้ง 4 การทำงานหลัก: <strong>Create (INSERT)</strong>, <strong>Read (SELECT)</strong>, <strong>Update (UPDATE)</strong> และ <strong>Delete (DELETE)</strong> พร้อมการปิด Connection และจัดการ Error
+            ครอบคลุมทั้ง 4 การทำงานหลัก: <strong>Create (INSERT)</strong>, <strong>Read (SELECT)</strong>, <strong>Update (UPDATE)</strong> และ <strong>Delete (DELETE)</strong> พร้อมตัวอย่างการใช้ <strong>Transaction</strong> เมื่อต้องอัปเดตหลายตารางพร้อมกัน (ถ้าพังกลางทางให้ยกเลิกทั้งหมดอัตโนมัติ)
           </p>
           <div id="crud-cards" class="space-y-5"></div>
         </div>
       </div>
 
+      <!-- 4. PARAMETERIZED -->
       <div id="vba-sec-params" class="vba-sec-panel hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold mb-3">
@@ -901,6 +1147,7 @@
         </div>
       </div>
 
+      <!-- 5. ADDEVENT -->
       <div id="vba-sec-addevent" class="vba-sec-panel hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
@@ -914,59 +1161,122 @@
         </div>
       </div>
 
+      <!-- 6. BASICS & TROUBLESHOOTING -->
+      <div id="vba-sec-basics" class="vba-sec-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold mb-3">
+            ชุดที่ 2 • หัวข้อที่ 6 • คู่มือพื้นฐาน & ตารางแก้ Error ยอดฮิตในงานจริง
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">คำศัพท์ โครงสร้าง VBA/Access และวิธีแก้ Error ที่พบบ่อยที่สุด</h2>
+          <p class="text-slate-600 text-sm sm:text-base mb-5">
+            รวมคำอธิบายแบบเข้าใจง่ายพร้อมคำอ่านภาษาไทย ตัวอย่างโค้ดจริง ตัวอย่างผลลัพธ์ และสรุป <strong>คืออะไร • ทำอะไร • ที่ไหน • กับอะไร</strong> รวมถึงตารางวิเคราะห์รหัส Error ของ Access/ADODB และวิธีแก้ไขทันที
+          </p>
+
+          <div class="flex flex-wrap gap-2 mb-6" id="vbaBasicsFilter">
+            <button type="button" onclick="filterVbaBasics('all')" data-vba-cat="all" class="vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs transition">📚 ทั้งหมด</button>
+            <button type="button" onclick="filterVbaBasics('datatype')" data-vba-cat="datatype" class="vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">📦 ตัวแปร & ชนิดข้อมูล</button>
+            <button type="button" onclick="filterVbaBasics('array')" data-vba-cat="array" class="vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🗂️ อาร์เรย์ (Array)</button>
+            <button type="button" onclick="filterVbaBasics('condition')" data-vba-cat="condition" class="vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🔀 เงื่อนไข (If / Select Case / IIf)</button>
+            <button type="button" onclick="filterVbaBasics('loop')" data-vba-cat="loop" class="vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🔁 การวนซ้ำ (Loop)</button>
+            <button type="button" onclick="filterVbaBasics('access')" data-vba-cat="access" class="vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🪟 ค่าเฉพาะใน Access (Null, Nz, Me, DoCmd)</button>
+          </div>
+
+          <div id="vba-basics-cards" class="space-y-5"></div>
+        </div>
+
+        <!-- Real-world Troubleshooting Table -->
+        <div class="bg-white rounded-2xl border-2 border-rose-200 shadow-xs overflow-hidden">
+          <div class="p-5 bg-rose-50/70 border-b border-rose-200">
+            <h3 class="text-lg font-bold text-rose-950">🛠️ ตารางวิเคราะห์และแก้ไข Error ยอดฮิตเวลาเชื่อม VBA กับ MS Access</h3>
+            <p class="text-xs sm:text-sm text-rose-800">เก็บไว้เปิดดูเวลาเจอหน้าต่างแจ้งเตือนสีเหลือง/แดงใน VBA Editor จะได้แก้ตรงจุดทันที</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                  <th class="py-3 px-4 font-semibold">รหัส / ข้อความ Error</th>
+                  <th class="py-3 px-4 font-semibold">สาเหตุที่แท้จริง</th>
+                  <th class="py-3 px-4 font-semibold">วิธีแก้ไขให้หายขาด</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-3 px-4 font-code font-bold text-rose-700">Run-time error '3706'<br><span class="text-xs font-normal text-slate-600">Provider cannot be found</span></td>
+                  <td class="py-3 px-4 text-slate-700">Office บนเครื่องเป็นแบบ <strong>32-bit</strong> หรือ <strong>64-bit</strong> ไม่ตรงกับ Microsoft Access Database Engine ที่ติดตั้งไว้</td>
+                  <td class="py-3 px-4 text-slate-700">ดาวน์โหลดและติดตั้ง <strong>Microsoft Access Database Engine 2016 Redistributable</strong> ให้ตรงกับรุ่นบิต (32/64-bit) ของ Excel ที่ใช้งานอยู่</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-code font-bold text-rose-700">Run-time error '-2147217904'<br><span class="text-xs font-normal text-slate-600">No value given for one or more required parameters</span></td>
+                  <td class="py-3 px-4 text-slate-700">สะกดชื่อคอลัมน์ในคำสั่ง SQL ผิด หรือลืมครอบค่าที่เป็นข้อความ (String) ด้วยเครื่องหมาย <code>'...'</code></td>
+                  <td class="py-3 px-4 text-slate-700">ตรวจชื่อคอลัมน์ใน Access ให้ตรงทุกตัวอักษร หรือเปลี่ยนมาใช้ <code>ADODB.Command</code> + <code>CreateParameter</code></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-code font-bold text-rose-700">Run-time error '3021'<br><span class="text-xs font-normal text-slate-600">Either BOF or EOF is True</span></td>
+                  <td class="py-3 px-4 text-slate-700">ผลลัพธ์จากการ <code>SELECT</code> ไม่มีข้อมูลเลย (0 แถว) แต่โค้ดพยายามอ่านค่า <code>rs.Fields(...)</code> หรือสั่ง <code>rs.MoveNext</code> ทันที</td>
+                  <td class="py-3 px-4 text-slate-700">ครอบการอ่านข้อมูลด้วย <code>If Not (rs.BOF And rs.EOF) Then ... End If</code> หรือใช้ลูป <code>Do Until rs.EOF</code> เสมอ</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-code font-bold text-rose-700">Run-time error '94'<br><span class="text-xs font-normal text-slate-600">Invalid use of Null</span></td>
+                  <td class="py-3 px-4 text-slate-700">ดึงช่องที่ว่าง (<code>Null</code>) ใน Access มาใส่ตัวแปรชนิด <code>String</code> หรือ <code>Long</code> โดยตรง</td>
+                  <td class="py-3 px-4 text-slate-700">ใน Access ใช้ <code>Nz(rs.Fields("Col").Value, "")</code> หรือใน Excel VBA ใช้ <code>rs.Fields("Col").Value & ""</code></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-code font-bold text-rose-700">Syntax error in string in query expression<br><span class="text-xs font-normal text-slate-600">(มีเครื่องหมาย ' ในข้อความ)</span></td>
+                  <td class="py-3 px-4 text-slate-700">ข้อมูลที่กรอกมีเครื่องหมาย Single Quote เช่น <code>Line 'A'</code> ทำให้สตริง SQL ขาดกลางคัน</td>
+                  <td class="py-3 px-4 text-slate-700">ใช้ <strong>Parameterized Query (<code>?</code>)</strong> ผ่าน <code>ADODB.Command</code> (ดูหัวข้อที่ 4)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
     </section>
 
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-5 px-3 sm:px-6 mt-8">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>ศูนย์รวมคู่มือ SQL และ VBA กับ MS Access แบบโต้ตอบได้</p>
+      <p>ศูนย์รวมคู่มือ SQL และ VBA กับ MS Access ฉบับเจาะลึกและปฏิบัติได้จริง</p>
       <p>อ่านคำอ่านภาษาไทยด้วยเสียงชายไทย (th-TH) • ปรับความเร็ว 1.0x / 0.7x ได้ที่แถบด้านบน</p>
     </div>
   </footer>
 
   <script>
     // ==========================================
-    // 1. SQL SUITE DATA
+    // 1. SQL SUITE DATA (DEEP & PRACTICAL)
     // ==========================================
     const vocabData = [
       { chapter: 'บทที่ 1', term: 'SQL', speakThai: 'เอส-คิว-แอล หรือ ซี-เควล', phonetic: 'เอส-คิว-แอล (หรือ ซี-เควล)', meaning: 'ภาษาที่ใช้จัดการและสืบค้นข้อมูลในฐานข้อมูลเชิงสัมพันธ์' },
-      { chapter: 'บทที่ 1', term: 'Although', speakThai: 'ออล-โด', phonetic: 'ออล-โด', meaning: 'ถึงแม้ว่า' },
+      { chapter: 'บทที่ 1', term: 'DDL / DML / DQL / TCL', speakThai: 'ดี-ดี-แอล, ดี-เอ็ม-แอล, ดี-คิว-แอล, ที-ซี-แอล', phonetic: 'ดี-ดี-แอล / ดี-เอ็ม-แอล / ดี-คิว-แอล / ที-ซี-แอล', meaning: 'กลุ่มคำสั่งสร้างตาราง, จัดการข้อมูล, สืบค้นข้อมูล และควบคุม Transaction' },
       { chapter: 'บทที่ 1', term: 'ANSI / ISO Standard', speakThai: 'แอน-ซี ไอ-เอส-โอ สแตน-ดาร์ด', phonetic: 'แอน-ซี / ไอ-เอส-โอ สแตน-ดาร์ด', meaning: 'มาตรฐานกลางระดับสากลของสถาบัน ANSI และ ISO' },
-      { chapter: 'บทที่ 1', term: 'Different versions', speakThai: 'ดิฟ-เฟอ-เรินท์ เวอร์-ชันส์', phonetic: 'ดิฟ-เฟอ-เรินท์ เวอร์-ชันส์', meaning: 'เวอร์ชันที่แตกต่างกัน (แยกตามค่ายฐานข้อมูล)' },
       { chapter: 'บทที่ 1', term: 'Compliant with', speakThai: 'คอม-ไพล-แอนท์ วิธ', phonetic: 'คอม-ไพล-แอนท์ วิธ', meaning: 'เป็นไปตาม / สอดคล้องกับ (กฎหรือมาตรฐาน)' },
-      { chapter: 'บทที่ 1', term: 'At least', speakThai: 'แอท ลีสท์', phonetic: 'แอท ลีสท์', meaning: 'อย่างน้อยที่สุด' },
       { chapter: 'บทที่ 1', term: 'Major commands', speakThai: 'เม-เจอร์ คอม-มานด์ส', phonetic: 'เม-เจอร์ คอม-มานด์ส', meaning: 'คำสั่งหลัก ๆ (เช่น SELECT, UPDATE, DELETE, INSERT, WHERE)' },
-      { chapter: 'บทที่ 1', term: 'In a similar manner', speakThai: 'อิน อะ ซิ-มิ-ลาร์ แมน-เนอร์', phonetic: 'อิน อะ ซิ-มิ-ลาร์ แมน-เนอร์', meaning: 'ในลักษณะที่คล้ายคลึงกัน' },
 
       { chapter: 'บทที่ 2', term: 'FETCH FIRST n ROWS ONLY', speakThai: 'เฟทช์ เฟิร์สท์ เอ็น โรวส์ โอน-ลี่', phonetic: 'เฟทช์ เฟิร์สท์ [n] โรวส์ โอน-ลี่', meaning: 'ดึงข้อมูลมาเฉพาะ n แถวแรกเท่านั้น (มาตรฐาน ANSI)' },
       { chapter: 'บทที่ 2', term: 'LIMIT n', speakThai: 'ลิ-มิท เอ็น', phonetic: 'ลิ-มิท [n]', meaning: 'จำกัดจำนวนผลลัพธ์ไว้ที่ n แถว (MySQL / PostgreSQL)' },
-      { chapter: 'บทที่ 2', term: 'SELECT TOP n', speakThai: 'ซี-เล็คท์ ท็อป เอ็น', phonetic: 'ซี-เล็คท์ ท็อป [n]', meaning: 'เลือกข้อมูล n แถวบนสุด (SQL Server)' },
-      { chapter: 'บทที่ 2', term: 'AUTO_INCREMENT', speakThai: 'ออ-โต้ อิน-ครี-เม้นท์', phonetic: 'ออ-โต้ อิน-ครี-เม้นท์', meaning: 'เพิ่มค่าตัวเลขอัตโนมัติทีละ 1 (MySQL)' },
-      { chapter: 'บทที่ 2', term: 'IDENTITY(1,1) / SERIAL', speakThai: 'ไอ-เดน-ทิ-ตี้ หรือ ซี-เรียล', phonetic: 'ไอ-เดน-ทิ-ตี้ / ซี-เรียล', meaning: 'คอลัมน์รันหมายเลขประจำตัวอัตโนมัติ (SQL Server / PostgreSQL)' },
-      { chapter: 'บทที่ 2', term: 'CONCAT(...)', speakThai: 'คอน-แคท', phonetic: 'คอน-แคท (ย่อจาก Concatenate)', meaning: 'นำข้อความหลายส่วนมาเชื่อมต่อกัน' },
-      { chapter: 'บทที่ 2', term: 'COALESCE(...)', speakThai: 'โค-อะ-เลส', phonetic: 'โค-อะ-เลส', meaning: 'เลือกค่าแรกที่ไม่ใช่ค่าว่าง (NULL) มาแสดง (ใช้ได้เกือบทุกค่าย)' },
-      { chapter: 'บทที่ 2', term: 'CAST(...)', speakThai: 'แคสท์', phonetic: 'แคสท์', meaning: 'แปลงชนิดของข้อมูล (เช่น แปลงตัวเลขเป็นข้อความ)' },
-      { chapter: 'บทที่ 2', term: 'IFNULL / ISNULL / NVL', speakThai: 'อิฟ-นัล, อิส-นัล, เอ็น-วี-แอล', phonetic: 'อิฟ-นัล / อิส-นัล / เอ็น-วี-แอล', meaning: 'ตรวจสอบหากเป็นค่าว่างให้แทนที่ด้วยค่าที่กำหนด (เฉพาะค่าย)' },
+      { chapter: 'บทที่ 2', term: 'SELECT TOP n', speakThai: 'ซี-เล็คท์ ท็อป เอ็น', phonetic: 'ซี-เล็คท์ ท็อป [n]', meaning: 'เลือกข้อมูล n แถวบนสุด (SQL Server / MS Access)' },
+      { chapter: 'บทที่ 2', term: 'COUNTER / AUTOINCREMENT', speakThai: 'เคาน์-เตอร์ หรือ ออ-โต้-อิน-ครี-เม้นท์', phonetic: 'เคาน์-เตอร์ / ออ-โต้-อิน-ครี-เม้นท์', meaning: 'ชนิดคอลัมน์รันเลขอัตโนมัติใน MS Access SQL' },
+      { chapter: 'บทที่ 2', term: 'COALESCE(...) / Nz(...)', speakThai: 'โค-อะ-เลส หรือ เอ็น-ซี', phonetic: 'โค-อะ-เลส / เอ็น-ซี', meaning: 'แทนที่ค่าว่าง (NULL) ด้วยค่าที่กำหนด (มาตรฐาน SQL / MS Access)' },
 
-      { chapter: 'บทที่ 3', term: 'SELECT ... FROM ...', speakThai: 'ซี-เล็คท์ ฟรอม', phonetic: 'ซี-เล็คท์ ... ฟรอม ...', meaning: 'เลือกคอลัมน์ข้อมูล จากตารางที่ระบุ' },
-      { chapter: 'บทที่ 3', term: 'WHERE', speakThai: 'แวร์', phonetic: 'แวร์', meaning: 'โดยมีเงื่อนไขว่า... (ใช้กรองแถวข้อมูล)' },
-      { chapter: 'บทที่ 3', term: 'ORDER BY ... DESC', speakThai: 'ออร์-เดอร์ บาย ดี-เซน-ดิ้ง', phonetic: 'ออร์-เดอร์ บาย ... ดี-เซน-ดิ้ง', meaning: 'เรียงลำดับข้อมูลจากมากไปน้อย (DESC = Descending)' },
+      { chapter: 'บทที่ 3', term: 'CREATE TABLE ... PRIMARY KEY', speakThai: 'ครี-เอท เท-เบิล ไพ-มา-รี่ คีย์', phonetic: 'ครี-เอท เท-เบิล ... ไพ-มา-รี่ คีย์', meaning: 'สร้างตารางใหม่และกำหนดคีย์หลักประจำแถว' },
+      { chapter: 'บทที่ 3', term: 'FOREIGN KEY ... REFERENCES', speakThai: 'ฟอ-เรน คีย์ เรฟ-เฟอ-เรน-เซส', phonetic: 'ฟอ-เรน คีย์ ... เรฟ-เฟอ-เรน-เซส', meaning: 'กำหนดคีย์นอกเชื่อมความสัมพันธ์ไปยังคีย์หลักของอีกตาราง' },
+      { chapter: 'บทที่ 3', term: 'WHERE name LIKE \'Som%\'', speakThai: 'แวร์ เนม ไลค์ สม', phonetic: 'แวร์ เนม ไลค์ \'Som%\'', meaning: 'ค้นหาข้อความที่ขึ้นต้นด้วยคำว่า Som (% แทนตัวอักษรใด ๆ กี่ตัวก็ได้)' },
       { chapter: 'บทที่ 3', term: 'INSERT INTO ... VALUES', speakThai: 'อิน-เสิร์ท อิน-ทู แวล-ยูส์', phonetic: 'อิน-เสิร์ท อิน-ทู ... แวล-ยูส์', meaning: 'แทรก (เพิ่ม) ข้อมูลแถวใหม่ลงในตารางด้วยค่าที่กำหนด' },
-      { chapter: 'บทที่ 3', term: 'UPDATE ... SET ...', speakThai: 'อัป-เดท เซ็ท', phonetic: 'อัป-เดท ... เซ็ท ...', meaning: 'ปรับปรุงแก้ไขข้อมูลในตาราง โดยกำหนดค่าใหม่ให้คอลัมน์' },
-      { chapter: 'บทที่ 3', term: 'DELETE FROM ...', speakThai: 'ดี-ลีท ฟรอม', phonetic: 'ดี-ลีท ฟรอม ...', meaning: 'ลบแถวข้อมูลออกจากตารางตามเงื่อนไขที่ระบุ' },
+      { chapter: 'บทที่ 3', term: 'UPDATE ... SET ... WHERE', speakThai: 'อัป-เดท เซ็ท แวร์', phonetic: 'อัป-เดท ... เซ็ท ... แวร์', meaning: 'ปรับปรุงแก้ไขข้อมูลในตารางเฉพาะแถวที่ตรงตามเงื่อนไข' },
+      { chapter: 'บทที่ 3', term: 'DELETE FROM ... WHERE', speakThai: 'ดี-ลีท ฟรอม แวร์', phonetic: 'ดี-ลีท ฟรอม ... แวร์', meaning: 'ลบแถวข้อมูลออกจากตารางตามเงื่อนไขที่ระบุ' },
 
-      { chapter: 'บทที่ 4', term: 'COUNT(*)', speakThai: 'เคานท์ สตาร์ หรือ เคานท์ ออล', phonetic: 'เคานท์ สตาร์ (หรือ เคานท์ ออล)', meaning: 'นับจำนวนแถวข้อมูลทั้งหมดในกลุ่ม (เครื่องหมาย * อ่านว่า สตาร์)' },
-      { chapter: 'บทที่ 4', term: 'AS total_staff', speakThai: 'แอส โท-เทิล สตาฟ', phonetic: 'แอส โท-เทิล สตาฟ', meaning: 'ตั้งชื่อคอลัมน์ผลลัพธ์ชั่วคราวว่า total_staff (จำนวนพนักงานทั้งหมด)' },
-      { chapter: 'บทที่ 4', term: 'SUM(salary)', speakThai: 'ซัม แซ-ละ-รี่', phonetic: 'ซัม แซ-ละ-รี่', meaning: 'หาผลรวมของเงินเดือนทั้งหมดในกลุ่ม' },
+      { chapter: 'บทที่ 4', term: 'COUNT(*) AS total_staff', speakThai: 'เคานท์ สตาร์ แอส โท-เทิล สตาฟ', phonetic: 'เคานท์ สตาร์ แอส โท-เทิล สตาฟ', meaning: 'นับจำนวนแถวข้อมูลทั้งหมดในกลุ่มแล้วตั้งชื่อคอลัมน์ว่า total_staff' },
+      { chapter: 'บทที่ 4', term: 'SUM(salary) AS total_salary', speakThai: 'ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่', phonetic: 'ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่', meaning: 'หาผลรวมของเงินเดือนทั้งหมดในกลุ่ม' },
       { chapter: 'บทที่ 4', term: 'GROUP BY department', speakThai: 'กรุ๊ป บาย ดิ-พาร์ท-เม้นท์', phonetic: 'กรุ๊ป บาย ดิ-พาร์ท-เม้นท์', meaning: 'จัดกลุ่มข้อมูลตามชื่อแผนก เพื่อคำนวณสรุปแยกเป็นรายแผนก' },
       { chapter: 'บทที่ 4', term: 'HAVING COUNT(*) >= 3', speakThai: 'แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี', phonetic: 'แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี', meaning: 'กรองกลุ่มผลลัพธ์หลังจัดกลุ่มแล้ว เฉพาะที่มีจำนวนตั้งแต่ 3 ขึ้นไป' },
 
-      { chapter: 'บทที่ 5', term: 'Simple Query Wizard', speakThai: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด', phonetic: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยสร้าง Select Query พื้นฐานจากฟิลด์ที่เลือก (ตรงกับคำสั่ง SELECT ... FROM ... พื้นฐาน)' },
-      { chapter: 'บทที่ 5', term: 'This wizard creates a select query from the fields you pick.', speakThai: 'ดิส วิ-ซาร์ด ครี-เอทส์ อะ ซี-เล็คท์ เควีย-รี่ ฟรอม เดอะ ฟีลด์ส ยู พิค', phonetic: 'ดิส วิ-ซาร์ด ครี-เอทส์ อะ ซี-เล็คท์ เควีย-รี่ ฟรอม เดอะ ฟีลด์ส ยู พิค', meaning: 'ตัวช่วยนี้จะสร้างคำสั่งดึงข้อมูลจากฟิลด์ที่คุณเลือก (คำอธิบายหน้าจอของ Simple Query Wizard)' },
-      { chapter: 'บทที่ 5', term: 'Crosstab Query Wizard', speakThai: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด', phonetic: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยสร้างตารางสรุปข้อมูลแบบไขว้ (คล้าย Pivot Table ใน Excel / GROUP BY ร่วมกับ TRANSFORM/PIVOT ใน Access SQL)' },
-      { chapter: 'บทที่ 5', term: 'Find Duplicates Query Wizard', speakThai: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด', phonetic: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยค้นหาข้อมูลที่ซ้ำกันในตาราง (เทียบเท่าการใช้ GROUP BY ... HAVING COUNT(*) > 1 ใน SQL)' },
-      { chapter: 'บทที่ 5', term: 'Find Unmatched Query Wizard', speakThai: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด', phonetic: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยค้นหาข้อมูลในตารางหนึ่งที่ไม่มีคู่ตรงกันในอีกตารางหนึ่ง (เทียบเท่าการใช้ LEFT JOIN ... WHERE key IS NULL ใน SQL)' }
+      { chapter: 'บทที่ 5', term: 'INNER JOIN ... ON', speakThai: 'อิน-เนอร์ จอยน์ ออน', phonetic: 'อิน-เนอร์ จอยน์ ... ออน', meaning: 'เชื่อม 2 ตารางเข้าด้วยกัน โดยแสดงเฉพาะแถวที่มีคู่ตรงกันทั้งสองฝั่ง' },
+      { chapter: 'บทที่ 5', term: 'LEFT JOIN ... ON', speakThai: 'เลฟท์ จอยน์ ออน', phonetic: 'เลฟท์ จอยน์ ... ออน', meaning: 'เชื่อม 2 ตาราง โดยเอาแถวจากตารางฝั่งซ้ายมาทั้งหมด แม้ฝั่งขวาจะไม่มีคู่ (แสดงเป็น NULL)' },
+      { chapter: 'บทที่ 5', term: 'Simple Query Wizard', speakThai: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด', phonetic: 'ซิม-เพิล เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยสร้าง Select Query พื้นฐานจากฟิลด์ที่เลือกใน MS Access' },
+      { chapter: 'บทที่ 5', term: 'Crosstab Query Wizard', speakThai: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด', phonetic: 'ครอส-แท็บ เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยสร้างตารางสรุปข้อมูลแบบไขว้ (คล้าย Pivot Table ใน Excel)' },
+      { chapter: 'บทที่ 5', term: 'Find Duplicates Query Wizard', speakThai: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด', phonetic: 'ไฟน์ด ดิว-พลิ-เคทส์ เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยค้นหาข้อมูลที่ซ้ำกันในตาราง (เทียบเท่า GROUP BY ... HAVING COUNT(*) > 1)' },
+      { chapter: 'บทที่ 5', term: 'Find Unmatched Query Wizard', speakThai: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด', phonetic: 'ไฟน์ด อัน-แมทช์ด เควีย-รี่ วิ-ซาร์ด', meaning: 'ตัวช่วยค้นหาข้อมูลที่ไม่มีคู่ตรงกันในอีกตาราง (เทียบเท่า LEFT JOIN ... WHERE key IS NULL)' }
     ];
 
     const dialectComparisons = [
@@ -982,7 +1292,18 @@
               whatIsIt: 'คำสั่งดึงข้อมูลมาตรฐาน ANSI โดยเรียงลำดับแล้วตัดเอาเฉพาะ 5 แถวบนสุด',
               whatItDoes: 'เลือกคอลัมน์ชื่อและเงินเดือน แล้วเรียงจากมากไปน้อยก่อนจำกัดจำนวนแถว',
               where: 'ที่ตารางพนักงาน (employees)',
-              withWhat: 'กับคอลัมน์ name และ salary เรียงตาม salary (DESC) เอาแค่ 5 แถวแรก (FETCH FIRST 5 ROWS ONLY)'
+              withWhat: 'กับคอลัมน์ name และ salary เรียงตาม salary (DESC) เอาแค่ 5 แถวแรก'
+            }
+          },
+          {
+            dialect: 'access', label: 'MS Access SQL',
+            code: 'SELECT TOP 5 name, salary FROM employees ORDER BY salary DESC;',
+            phonetic: 'ซี-เล็คท์ ท็อป ไฟฟ์ เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง',
+            breakdown: {
+              whatIsIt: 'คำสั่งดึงข้อมูลแบบ Microsoft Access ที่วาง TOP 5 ไว้หลัง SELECT',
+              whatItDoes: 'เลือก 5 แถวแรกของชื่อและเงินเดือนหลังเรียงจากมากไปน้อย',
+              where: 'ที่ตารางพนักงาน (employees) ใน MS Access',
+              withWhat: 'กับคีย์เวิร์ด TOP 5 และ ORDER BY salary DESC'
             }
           },
           {
@@ -1047,6 +1368,17 @@
             }
           },
           {
+            dialect: 'access', label: 'MS Access SQL',
+            code: 'ID COUNTER PRIMARY KEY',
+            phonetic: 'ไอ-ดี เคาน์-เตอร์ ไพ-มา-รี่ คีย์',
+            breakdown: {
+              whatIsIt: 'นิยามคอลัมน์ AutoNumber ใน Microsoft Access ด้วยชนิดข้อมูล COUNTER (หรือ AUTOINCREMENT)',
+              whatItDoes: 'รันหมายเลขประจำตัวอัตโนมัติทีละ 1 เมื่อเพิ่มเรคคอร์ดใหม่',
+              where: 'ที่คอลัมน์ ID ในคำสั่ง CREATE TABLE ของ MS Access',
+              withWhat: 'กับชนิดข้อมูล COUNTER และ PRIMARY KEY'
+            }
+          },
+          {
             dialect: 'mysql', label: 'MySQL',
             code: 'id INT AUTO_INCREMENT PRIMARY KEY',
             phonetic: 'ไอ-ดี อินท์ ออ-โต้ อิน-ครี-เม้นท์ ไพ-มา-รี่ คีย์',
@@ -1108,6 +1440,17 @@
             }
           },
           {
+            dialect: 'access', label: 'MS Access SQL',
+            code: "SELECT name & ' (' & department & ')' AS info FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม แอนด์ ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งต่อข้อความใน MS Access ที่นิยมใช้เครื่องหมาย & (Ampersand) แทน +',
+              whatItDoes: 'เชื่อมข้อความเข้าด้วยกันโดยไม่พังเมื่อมีฝั่งใดฝั่งหนึ่งเป็นค่า Null',
+              where: 'ที่ตารางพนักงาน (employees) ใน MS Access',
+              withWhat: "กับตัวดำเนินการ & และคอลัมน์ name, department"
+            }
+          },
+          {
             dialect: 'mysql', label: 'MySQL',
             code: "SELECT CONCAT(name, ' (', department, ')') AS info FROM employees;",
             phonetic: "ซี-เล็คท์ คอน-แคท เนม, ดิ-พาร์ท-เม้นท์ แอส อิน-โฟ ฟรอม เอ็ม-พลอย-ยีส์",
@@ -1158,7 +1501,7 @@
         desc: 'หากคอลัมน์แผนกเป็นค่าว่าง (NULL) ให้แสดงคำว่า Unassigned แทน',
         items: [
           {
-            dialect: 'ansi', label: 'ANSI (แนะนำใช้ได้เกือบทุกค่าย)',
+            dialect: 'ansi', label: 'ANSI (มาตรฐานกลาง)',
             code: "SELECT name, COALESCE(department, 'Unassigned') AS dept FROM employees;",
             phonetic: "ซี-เล็คท์ เนม, โค-อะ-เลส ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์",
             breakdown: {
@@ -1166,6 +1509,17 @@
               whatItDoes: 'ตรวจสอบค่าในแผนก ถ้าเป็น NULL ให้แสดงคำว่า Unassigned แทนในคอลัมน์ dept',
               where: 'ที่ตารางพนักงาน (employees)',
               withWhat: "กับคอลัมน์ name และ COALESCE(department, 'Unassigned') ตั้งชื่อว่า dept"
+            }
+          },
+          {
+            dialect: 'access', label: 'MS Access SQL',
+            code: "SELECT name, Nz(department, 'Unassigned') AS dept FROM employees;",
+            phonetic: "ซี-เล็คท์ เนม, เอ็น-ซี ดิ-พาร์ท-เม้นท์, อัน-แอส-ไซน์ด แอส เด็พท์ ฟรอม เอ็ม-พลอย-ยีส์",
+            breakdown: {
+              whatIsIt: 'คำสั่งจัดการค่าว่างเฉพาะตัวของ MS Access ด้วยฟังก์ชัน Nz() (Null to Zero/String)',
+              whatItDoes: 'หากคอลัมน์ department เป็น Null จะแปลงเป็นคำว่า Unassigned ทันที',
+              where: 'ที่ Query หรือ VBA ภายใน MS Access',
+              withWhat: "กับฟังก์ชัน Nz(department, 'Unassigned')"
             }
           },
           {
@@ -1317,49 +1671,119 @@
 
     const ch3Examples = [
       {
-        title: '1. SELECT + WHERE + ORDER BY (ดึงข้อมูลและเรียงลำดับ)',
-        desc: 'ดึงรหัส ชื่อ และเงินเดือนของพนักงานแผนก ROUTER ที่มีเงินเดือนมากกว่า 20,000 โดยเรียงจากมากไปน้อย',
-        rawCode: `SELECT id, name, salary\nFROM employees\nWHERE department = 'ROUTER'\n  AND salary > 20000\nORDER BY salary DESC;`,
-        speakThai: "ซี-เล็คท์ ไอ-ดี, เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ดิ-พาร์ท-เม้นท์ อี-ควอลส์ เรา-เตอร์ แอนด์ แซ-ละ-รี่ เกรท-เทอร์ แดน ทเวน-ตี้ เธา-ซันด์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง",
-        phonetic: 'ซี-เล็คท์ ไอ-ดี, เนม, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ดิ-พาร์ท-เม้นท์ อี-ควอลส์ เรา-เตอร์ แอนด์ แซ-ละ-รี่ เกรท-เทอร์ แดน ทเวน-ตี้ เธา-ซันด์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง'
+        title: '1. SELECT + WHERE + LIKE + ORDER BY (ดึงข้อมูล กรองคำค้นหา และเรียงลำดับ)',
+        desc: 'ดึงรหัส ชื่อ และเงินเดือนของพนักงานแผนก ROUTER ที่เงินเดือนอยู่ระหว่าง 20,000 ถึง 30,000 หรือชื่อขึ้นต้นด้วยตัว S',
+        rawCode: `SELECT id, name, department, salary\nFROM employees\nWHERE department = 'ROUTER'\n  AND (salary BETWEEN 20000 AND 30000 OR name LIKE 'S%')\nORDER BY salary DESC, name ASC;`,
+        outputExample: `ผลลัพธ์ตาราง (Result Set):\nid | name    | department | salary\n---+---------+------------+-------\n 3 | Wichai  | ROUTER     | 26000\n 4 | Napa    | ROUTER     | 25000\n 1 | Somchai | ROUTER     | 25000\n 2 | Suda    | ROUTER     | 24000`,
+        speakThai: "ซี-เล็คท์ ไอ-ดี, เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ดิ-พาร์ท-เม้นท์ อี-ควอลส์ เรา-เตอร์ แอนด์ แซ-ละ-รี่ บี-ทวีน ทเวน-ตี้ เธา-ซันด์ แอนด์ เธอร์-ตี้ เธา-ซันด์ ออร์ เนม ไลค์ เอส ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง",
+        phonetic: 'ซี-เล็คท์ ไอ-ดี, เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ดิ-พาร์ท-เม้นท์ อี-ควอลส์ เรา-เตอร์ แอนด์ (แซ-ละ-รี่ บี-ทวีน 20000 แอนด์ 30000 ออร์ เนม ไลค์ \'S%\') ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง, เนม แอส-เซน-ดิ้ง'
       },
       {
         title: '2. INSERT INTO (เพิ่มข้อมูลพนักงานใหม่)',
-        desc: 'เพิ่มข้อมูลพนักงานชื่อ Somchai แผนก ROUTER เงินเดือน 25,000 ลงในตาราง employees',
-        rawCode: `INSERT INTO employees (name, department, salary)\nVALUES ('Somchai', 'ROUTER', 25000);`,
-        speakThai: "อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์ เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่ แวล-ยูส์ สม-ชาย, เรา-เตอร์, ทเวน-ตี้-ไฟว์ เธา-ซันด์",
-        phonetic: 'อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์ (เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่) แวล-ยูส์ (สม-ชาย, เรา-เตอร์, ทเวน-ตี้-ไฟว์ เธา-ซันด์)'
+        desc: 'เพิ่มข้อมูลพนักงานชื่อ Somchai แผนก ROUTER เงินเดือน 25,000 ลงในตาราง employees (รหัสแผนก ROUTER ต้องมีอยู่จริงในตาราง departments ตามกฎ Foreign Key)',
+        rawCode: `INSERT INTO employees (id, name, department, salary)\nVALUES (10, 'Somchai', 'ROUTER', 25000);`,
+        outputExample: `สถานะการทำงาน: Query OK, 1 row affected\nข้อมูลใหม่ในตาราง employees:\n[id: 10 | name: 'Somchai' | department: 'ROUTER' | salary: 25000]`,
+        speakThai: "อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์ ไอ-ดี, เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่ แวล-ยูส์ เท็น, สม-ชาย, เรา-เตอร์, ทเวน-ตี้-ไฟว์ เธา-ซันด์",
+        phonetic: 'อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์ (ไอ-ดี, เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่) แวล-ยูส์ (10, สม-ชาย, เรา-เตอร์, 25000)'
       },
       {
-        title: '3. UPDATE (แก้ไขข้อมูลที่มีอยู่)',
-        desc: 'ปรับปรุงเงินเดือนของพนักงานรหัส (id) เท่ากับ 1 ให้เป็น 27,000 (อย่าลืมใส่ WHERE เสมอ!)',
-        rawCode: `UPDATE employees\nSET salary = 27000\nWHERE id = 1;`,
-        speakThai: "อัป-เดท เอ็ม-พลอย-ยีส์ เซ็ท แซ-ละ-รี่ อี-ควอลส์ ทเวน-ตี้-เซ-เว่น เธา-ซันด์ แวร์ ไอ-ดี อี-ควอลส์ วัน",
-        phonetic: 'อัป-เดท เอ็ม-พลอย-ยีส์ เซ็ท แซ-ละ-รี่ อี-ควอลส์ ทเวน-ตี้-เซ-เว่น เธา-ซันด์ แวร์ ไอ-ดี อี-ควอลส์ วัน'
+        title: '3. UPDATE (แก้ไขข้อมูลที่มีอยู่แบบคำนวณค่าใหม่ได้)',
+        desc: 'ปรับขึ้นเงินเดือน 10% ให้กับพนักงานรหัส (id) เท่ากับ 1 (ควรลอง SELECT ดูแถวเป้าหมายด้วยเงื่อนไข WHERE เดียวกันก่อนสั่ง UPDATE จริง)',
+        rawCode: `-- แนะนำ: รัน SELECT เช็กเป้าหมายก่อนเสมอ\nSELECT id, name, salary FROM employees WHERE id = 1;\n\n-- จากนั้นจึงรัน UPDATE\nUPDATE employees\nSET salary = salary * 1.10\nWHERE id = 1;`,
+        outputExample: `สถานะการทำงาน: Query OK, 1 row affected\nข้อมูลหลังอัปเดต (เฉพาะแถว id = 1):\n[id: 1 | name: 'Somchai' | salary: 25000  -->  27500]`,
+        speakThai: "อัป-เดท เอ็ม-พลอย-ยีส์ เซ็ท แซ-ละ-รี่ อี-ควอลส์ แซ-ละ-รี่ คูณ หนึ่งจุดหนึ่งศูนย์ แวร์ ไอ-ดี อี-ควอลส์ วัน",
+        phonetic: 'อัป-เดท เอ็ม-พลอย-ยีส์ เซ็ท แซ-ละ-รี่ อี-ควอลส์ แซ-ละ-รี่ * 1.10 แวร์ ไอ-ดี อี-ควอลส์ วัน'
       },
       {
-        title: '4. DELETE (ลบข้อมูลออกจากตาราง)',
-        desc: 'ลบข้อมูลพนักงานรหัส (id) เท่ากับ 99 ออกจากตาราง employees',
+        title: '4. DELETE (ลบข้อมูลออกจากตารางอย่างระมัดระวัง)',
+        desc: 'ลบข้อมูลพนักงานรหัส (id) เท่ากับ 99 ออกจากตาราง employees (หากไม่ใส่ WHERE ข้อมูลทั้งตารางจะถูกลบทันที)',
         rawCode: `DELETE FROM employees\nWHERE id = 99;`,
+        outputExample: `สถานะการทำงาน: Query OK, 1 row affected\nผลลัพธ์: แถวข้อมูลที่ id = 99 ถูกลบออกจากตาราง employees เรียบร้อยแล้ว`,
         speakThai: "ดี-ลีท ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ไอ-ดี อี-ควอลส์ ไนน์-ตี้-ไนน์",
         phonetic: 'ดี-ลีท ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ไอ-ดี อี-ควอลส์ ไนน์-ตี้-ไนน์'
       }
     ];
 
     const ch4Lines = [
-      { code: 'SELECT', speakThai: 'ซี-เล็คท์', phonetic: 'ซี-เล็คท์', meaning: 'คำสั่งเริ่มต้นเพื่อเลือกคอลัมน์ที่ต้องการแสดงผล' },
+      { code: 'SELECT', speakThai: 'ซี-เล็คท์', phonetic: 'ซี-เล็คท์', meaning: 'คำสั่งเริ่มต้นเพื่อเลือกคอลัมน์ที่ต้องการแสดงผล (ประมวลผลเป็นลำดับที่ 5)' },
       { code: 'department,', speakThai: 'ดิ-พาร์ท-เม้นท์', phonetic: 'ดิ-พาร์ท-เม้นท์', meaning: 'เลือกแสดงคอลัมน์ชื่อแผนก' },
-      { code: 'COUNT(*) AS total_staff,', speakThai: 'เคานท์ สตาร์ แอส โท-เทิล สตาฟ', phonetic: 'เคานท์ สตาร์ แอส โท-เทิล สตาฟ', meaning: 'นับจำนวนแถว (จำนวนพนักงาน) ในแต่ละแผนก แล้วตั้งชื่อคอลัมน์ใหม่ว่า total_staff (* อ่านว่า สตาร์ หรือ ออล)' },
+      { code: 'COUNT(*) AS total_staff,', speakThai: 'เคานท์ สตาร์ แอส โท-เทิล สตาฟ', phonetic: 'เคานท์ สตาร์ แอส โท-เทิล สตาฟ', meaning: 'นับจำนวนแถว (จำนวนพนักงาน) ในแต่ละแผนก แล้วตั้งชื่อคอลัมน์ใหม่ว่า total_staff' },
       { code: 'SUM(salary) AS total_salary', speakThai: 'ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่', phonetic: 'ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่', meaning: 'หาผลรวมของเงินเดือนในแต่ละแผนก แล้วตั้งชื่อคอลัมน์ใหม่ว่า total_salary' },
-      { code: 'FROM employees', speakThai: 'ฟรอม เอ็ม-พลอย-ยีส์', phonetic: 'ฟรอม เอ็ม-พลอย-ยีส์', meaning: 'ระบุว่าดึงข้อมูลมาจากตาราง employees' },
+      { code: 'FROM employees', speakThai: 'ฟรอม เอ็ม-พลอย-ยีส์', phonetic: 'ฟรอม เอ็ม-พลอย-ยีส์', meaning: 'ระบุว่าดึงข้อมูลมาจากตาราง employees (ประมวลผลเป็นลำดับแรก)' },
       { code: 'GROUP BY department', speakThai: 'กรุ๊ป บาย ดิ-พาร์ท-เม้นท์', phonetic: 'กรุ๊ป บาย ดิ-พาร์ท-เม้นท์', meaning: 'จัดกลุ่มข้อมูลตามชื่อแผนก เพื่อให้ COUNT และ SUM คำนวณแยกเป็นรายแผนก' },
-      { code: 'HAVING COUNT(*) >= 3;', speakThai: 'แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี', phonetic: 'แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี', meaning: 'กรองกลุ่มผลลัพธ์หลังจัดกลุ่มแล้ว เอาเฉพาะแผนกที่มีพนักงานตั้งแต่ 3 คนขึ้นไป (>= แปลว่า มากกว่าหรือเท่ากับ)' }
+      { code: 'HAVING COUNT(*) >= 3', speakThai: 'แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี', phonetic: 'แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี', meaning: 'กรองกลุ่มผลลัพธ์หลังจัดกลุ่มแล้ว เอาเฉพาะแผนกที่มีพนักงานตั้งแต่ 3 คนขึ้นไป' },
+      { code: 'ORDER BY total_salary DESC;', speakThai: 'ออร์-เดอร์ บาย โท-เทิล แซ-ละ-รี่ ดี-เซน-ดิ้ง', phonetic: 'ออร์-เดอร์ บาย โท-เทิล แซ-ละ-รี่ ดี-เซน-ดิ้ง', meaning: 'เรียงลำดับผลลัพธ์สุดท้ายตามยอดเงินเดือนรวมจากมากไปน้อย (ประมวลผลเป็นลำดับสุดท้าย)' }
     ];
 
     // ==========================================
-    // 2. VBA + MS ACCESS SUITE DATA
+    // 2. VBA + MS ACCESS SUITE DATA (DEEP PRACTICAL)
     // ==========================================
     const vbaSectionsData = {
+      workshop: [
+        {
+          title: '0.1 โค้ด VBA สร้างตาราง Employees และ Events ใน Database1.accdb อัตโนมัติ (รันครั้งเดียวเพื่อเตรียม Lab)',
+          desc: 'หลังจากสร้างไฟล์ Database1.accdb เปล่า ๆ ไว้ในโฟลเดอร์เดียวกับไฟล์ Excel (.xlsm) แล้ว ให้วางโค้ดนี้ใน Module แล้วกด F5 โค้ดจะสร้างตารางและข้อมูลตัวอย่างให้ทันที',
+          code: `Option Explicit
+
+Sub SetupPracticeDatabase()
+    Dim conn As Object
+    Dim dbPath As String
+
+    dbPath = ThisWorkbook.Path & "\\Database1.accdb"
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
+
+    On Error Resume Next
+    ' ลบตารางเก่าออกก่อนหากเคยรันทดสอบไปแล้ว (เพื่อเริ่มต้นใหม่สะอาด ๆ)
+    conn.Execute "DROP TABLE Employees;"
+    conn.Execute "DROP TABLE Events;"
+    On Error GoTo ErrHandler
+
+    ' 1. สร้างตาราง Employees พร้อมคอลัมน์รันเลขอัตโนมัติ (COUNTER)
+    conn.Execute "CREATE TABLE Employees (" & _
+                 "ID COUNTER PRIMARY KEY, " & _
+                 "FullName TEXT(100) NOT NULL, " & _
+                 "Department TEXT(50), " & _
+                 "Salary CURRENCY);"
+
+    ' 2. สร้างตาราง Events สำหรับทดสอบฟังก์ชัน addEvent และ Parameterized Query
+    conn.Execute "CREATE TABLE Events (" & _
+                 "EventID COUNTER PRIMARY KEY, " & _
+                 "EventTitle TEXT(255) NOT NULL, " & _
+                 "EventDate DATETIME, " & _
+                 "LocationName TEXT(100), " & _
+                 "Notes MEMO, " & _
+                 "CreatedAt DATETIME);"
+
+    ' 3. เพิ่มข้อมูลพนักงานตั้งต้น 4 รายการเพื่อให้พร้อมทดสอบ SELECT ทันที
+    conn.Execute "INSERT INTO Employees (FullName, Department, Salary) VALUES ('Somchai', 'ROUTER', 25000);"
+    conn.Execute "INSERT INTO Employees (FullName, Department, Salary) VALUES ('Suda', 'ROUTER', 24000);"
+    conn.Execute "INSERT INTO Employees (FullName, Department, Salary) VALUES ('Wichai', 'ROUTER', 26000);"
+    conn.Execute "INSERT INTO Employees (FullName, Department, Salary) VALUES ('Malee', 'QA', 23500);"
+
+    MsgBox "สร้างตาราง Employees, Events และเพิ่มข้อมูลตัวอย่างสำเร็จพร้อมฝึกปฏิบัติแล้วครับ!", vbInformation
+    GoTo CleanExit
+
+ErrHandler:
+    MsgBox "เกิดข้อผิดพลาดระหว่างสร้างตาราง: " & Err.Description, vbExclamation
+
+CleanExit:
+    If Not conn Is Nothing Then
+        If conn.State = 1 Then conn.Close
+        Set conn = Nothing
+    End If
+End Sub`,
+          outputExample: `[ผลลัพธ์เมื่อกด F5 รัน SetupPracticeDatabase]\n1) ในไฟล์ Database1.accdb จะเกิดตารางใหม่ 2 ตารางคือ Employees และ Events\n2) ตาราง Employees มีข้อมูลพร้อมทดสอบ 4 แถว (Somchai, Suda, Wichai, Malee)\n3) หน้าต่าง MsgBox แสดง: "สร้างตาราง Employees, Events และเพิ่มข้อมูลตัวอย่างสำเร็จพร้อมฝึกปฏิบัติแล้วครับ!"`,
+          phonetic: 'อ็อพ-ชั่น เอ็กซ์-พลิ-ซิท, ซับ เซ็ท-อัป แพรค-ทิส ดา-ต้า-เบส, ครี-เอท เท-เบิล เอ็ม-พลอย-ยีส์, ครี-เอท เท-เบิล อี-เว้นท์ส, อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์',
+          detailedNote: 'สคริปต์นี้ช่วยให้ผู้เรียนไม่ต้องเสียเวลาคลิกสร้างทีละคอลัมน์ใน Access เอง เพียงสร้างไฟล์ Database1.accdb เปล่า ๆ ไว้ในโฟลเดอร์เดียวกับ Excel แล้วรัน Sub นี้ครั้งเดียว ก็พร้อมทดสอบโค้ดทุกบทในคู่มือนี้ได้ทันทีครับ',
+          breakdown: {
+            whatIsIt: 'สคริปต์ VBA ที่ส่งคำสั่ง DDL (CREATE TABLE) และ DML (INSERT) ไปเตรียมฐานข้อมูลฝึกปฏิบัติ',
+            whatItDoes: 'สร้างตาราง Employees และ Events พร้อมข้อมูลเริ่มต้น 4 แถวใน Database1.accdb',
+            where: 'ที่ไฟล์ Database1.accdb ในโฟลเดอร์เดียวกับไฟล์ Excel ปัจจุบัน',
+            withWhat: 'กับ ADODB.Connection และคำสั่ง CREATE TABLE / INSERT INTO'
+          }
+        }
+      ],
       connect: [
         {
           title: '1.1 เชื่อมต่อด้วย ADODB.Connection (Late Binding - ไม่ต้องติ๊ก Reference)',
@@ -1391,6 +1815,7 @@
     conn.Close
     Set conn = Nothing
 End Sub`,
+          outputExample: `[หน้าต่าง MsgBox แสดงผลเมื่อรันสำเร็จ]\nหัวข้อ: Microsoft Excel\nไอคอน: (i) Information\nข้อความ: "เชื่อมต่อฐานข้อมูล Access สำเร็จแล้วครับ"\nสถานะไฟล์ชั่วคราว: สร้าง Database1.laccdb ขณะเชื่อมต่อ และลบออกอัตโนมัติหลัง conn.Close`,
           phonetic: 'ซับ คอน-เน็คท์ แอค-เซส เอ-ดี-โอ-ดี-บี, ดิม คอนน์ แอส อ็อบ-เจ็คท์, ดิม ดี-บี พาธ แอส สตริง, ดิม คอนน์ สตริง แอส สตริง, เซ็ท คอนน์ อี-ควอลส์ ครี-เอท อ็อบ-เจ็คท์ แอค-ทีฟ-เอ็กซ์ ดา-ต้า อ็อบ-เจ็คท์ส คอน-เน็ค-ชั่น, คอนน์ โอ-เพ่น คอนน์ สตริง, คอนน์ โคลส, เซ็ท คอนน์ อี-ควอลส์ นัท-ธิง',
           detailedNote: 'วิธีนี้เหมาะอย่างยิ่งเวลาส่งไฟล์ Excel ที่มีโค้ด VBA ให้เพื่อนร่วมงานหรือนำไปรันบนหลายเครื่อง เพราะใช้ CreateObject ไม่ต้องกังวลว่าเครื่องปลายทางจะติ๊ก Reference ของ ADODB ไว้หรือไม่ และต้องปิด conn.Close พร้อม Set conn = Nothing เสมอเพื่อไม่ให้เกิดไฟล์ล็อก (.laccdb) ค้าง',
           breakdown: {
@@ -1416,6 +1841,7 @@ End Sub`,
     ' คืนค่าอ็อบเจกต์เมื่อใช้งานเสร็จสิ้น
     Set db = Nothing
 End Sub`,
+          outputExample: `[หน้าต่าง MsgBox ในโปรแกรม Microsoft Access]\nข้อความ: "ชื่อฐานข้อมูลปัจจุบัน: D:\\AccessLab\\Database1.accdb"`,
           phonetic: 'ซับ คอน-เน็คท์ อิน-ไซด์ แอค-เซส ดี-เอ-โอ, ดิม ดี-บี แอส ดี-เอ-โอ ดา-ต้า-เบส, เซ็ท ดี-บี อี-ควอลส์ เคอร์-เร็นท์ ดี-บี, เซ็ท ดี-บี อี-ควอลส์ นัท-ธิง',
           detailedNote: 'CurrentDb เป็นคำสั่งมาตรฐานของ DAO (Data Access Objects) ที่ใช้ได้เฉพาะเมื่อเขียน VBA อยู่ภายในโปรแกรม Microsoft Access เท่านั้น ไม่สามารถเรียกใช้จาก Excel VBA ได้โดยตรง หากเรียกจาก Excel ต้องใช้ ADODB เหมือนข้อ 1.1',
           breakdown: {
@@ -1428,63 +1854,108 @@ End Sub`,
       ],
       query: [
         {
-          title: '2.1 ดึงข้อมูลด้วย SELECT และวนลูปอ่านค่าจาก Recordset',
+          title: '2.1 ดึงข้อมูลด้วย SELECT และวนลูปอ่านค่าจาก Recordset (Debug.Print)',
           desc: 'ใช้ ADODB.Recordset ดึงข้อมูลพนักงานแผนก ROUTER แล้ววนลูปอ่านค่าทีละแถวด้วย Do Until rs.EOF',
           code: `Sub QueryEmployeesFromAccess()
-    ' ประกาศตัวแปรสำหรับ Connection, Recordset, คำสั่ง SQL และที่อยู่ไฟล์ฐานข้อมูล
     Dim conn As Object
     Dim rs As Object
     Dim sql As String
     Dim dbPath As String
 
-    ' เปิดการเชื่อมต่อกับไฟล์ Database1.accdb
     dbPath = ThisWorkbook.Path & "\\Database1.accdb"
     Set conn = CreateObject("ADODB.Connection")
     conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
 
-    ' เขียนคำสั่ง SQL SELECT เพื่อดึงคอลัมน์ ID, FullName, Department, Salary เฉพาะแผนก ROUTER และเรียงเงินเดือนจากมากไปน้อย
     sql = "SELECT ID, FullName, Department, Salary FROM Employees WHERE Department = 'ROUTER' ORDER BY Salary DESC;"
 
-    ' สร้างอ็อบเจกต์ ADODB.Recordset เพื่อรับชุดข้อมูลผลลัพธ์จากการ Query
     Set rs = CreateObject("ADODB.Recordset")
-
-    ' เปิด Recordset โดยระบุโหมดอ่านอย่างเดียว (adOpenForwardOnly = 0, adLockReadOnly = 1) เพื่อประสิทธิภาพและความปลอดภัย
+    ' adOpenForwardOnly = 0, adLockReadOnly = 1 (อ่านเดินหน้าอย่างเดียว เร็วและประหยัดหน่วยความจำที่สุด)
     rs.Open sql, conn, 0, 1
 
-    ' วนลูปอ่านข้อมูลทีละแถวจนกว่าจะถึงจุดสิ้นสุดของข้อมูล (rs.EOF = End Of File)
     Do Until rs.EOF
-        ' อ่านค่าจากแต่ละคอลัมน์ผ่าน rs.Fields("ชื่อคอลัมน์").Value แล้วพิมพ์ลงหน้าต่าง Immediate (Ctrl+G)
         Debug.Print rs.Fields("ID").Value, _
                     rs.Fields("FullName").Value, _
                     rs.Fields("Salary").Value
-
-        ' เลื่อนตัวชี้ไปยังแถวถัดไป มิฉะนั้นจะเกิด Infinite Loop (วนซ้ำไม่รู้จบ)
         rs.MoveNext
     Loop
 
-    ' ปิด Recordset และ Connection พร้อมล้างค่าอ็อบเจกต์ออกจากหน่วยความจำ
     rs.Close
     conn.Close
     Set rs = Nothing
     Set conn = Nothing
 End Sub`,
+          outputExample: `[ผลลัพธ์ในหน้าต่าง Immediate Window (กด Ctrl+G ใน VBA Editor)]\n 3            Wichai         26000\n 1            Somchai        25000\n 2            Suda           24000`,
           phonetic: 'ซับ คิว-เวอ-รี่ เอ็ม-พลอย-ยีส์ ฟรอม แอค-เซส, ดิม คอนน์ แอส อ็อบ-เจ็คท์, ดิม อาร์-เอส แอส อ็อบ-เจ็คท์, ซี-เล็คท์ ไอ-ดี, ฟูล-เนม, ดิ-พาร์ท-เม้นท์, แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ดิ-พาร์ท-เม้นท์ อี-ควอลส์ เรา-เตอร์ ออร์-เดอร์ บาย แซ-ละ-รี่ ดี-เซน-ดิ้ง, อาร์-เอส โอ-เพ่น เอส-คิว-แอล คอนน์, ดู อัน-ทิล อาร์-เอส อี-โอ-เอฟ, อาร์-เอส มูฟ เน็กซ์, ลูป',
-          detailedNote: 'หัวใจของการอ่านข้อมูลใน VBA คือการเช็ก rs.EOF และเรียก rs.MoveNext ทุกครั้งในลูป หากไม่มี rs.MoveNext โปรแกรมจะค้างอยู่ที่แถวแรกตลอดไป และสามารถนำค่า rs.Fields(...).Value ไปใส่ในเซลล์ Excel ได้ เช่น ws.Cells(r, c).Value = rs.Fields("FullName").Value',
+          detailedNote: 'หัวใจของการอ่านข้อมูลใน VBA คือการเช็ก rs.EOF และเรียก rs.MoveNext ทุกครั้งในลูป หากไม่มี rs.MoveNext โปรแกรมจะค้างอยู่ที่แถวแรกตลอดไป',
           breakdown: {
             whatIsIt: 'โค้ดสืบค้นข้อมูลจากตาราง Employees ใน Access และวนอ่านผลลัพธ์ทีละแถว',
             whatItDoes: 'รันคำสั่ง SELECT กรองเฉพาะแผนก ROUTER เรียงเงินเดือนจากมากไปน้อย และพิมพ์ค่าออกทาง Immediate Window',
             where: 'ที่ตาราง Employees ในฐานข้อมูล Access',
             withWhat: 'กับอ็อบเจกต์ ADODB.Recordset, rs.Fields(...).Value และ rs.MoveNext'
           }
+        },
+        {
+          title: '2.2 ดึงข้อมูลจาก Access มาวางลงตาราง Excel อัตโนมัติ (CopyFromRecordset)',
+          desc: 'ใช้งานจริงในองค์กร: ล้างตารางเก่าในชีต Report สร้างหัวคอลัมน์อัตโนมัติจากชื่อฟิลด์ และวางข้อมูลทั้งชุดลง Excel ในคำสั่งเดียว',
+          code: `Sub ExportAccessQueryToExcelSheet()
+    Dim conn As Object
+    Dim rs As Object
+    Dim ws As Worksheet
+    Dim sql As String
+    Dim colIdx As Long
+
+    ' ระบุแผ่นงานที่ต้องการวางข้อมูล (ใช้ Sheet1 หรือเปลี่ยนชื่อตามต้องการ)
+    Set ws = ThisWorkbook.Sheets(1)
+
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"
+
+    sql = "SELECT ID, FullName, Department, Salary FROM Employees ORDER BY Department, Salary DESC;"
+    Set rs = CreateObject("ADODB.Recordset")
+    rs.Open sql, conn, 0, 1
+
+    ' 1. ล้างข้อมูลเก่าตั้งแต่แถวที่ 1 ลงไป
+    ws.Cells.ClearContents
+
+    ' 2. วนลูปดึงชื่อคอลัมน์จาก rs.Fields มาสร้างเป็นหัวตารางแถวที่ 1
+    For colIdx = 0 To rs.Fields.Count - 1
+        ws.Cells(1, colIdx + 1).Value = rs.Fields(colIdx).Name
+        ws.Cells(1, colIdx + 1).Font.Bold = True
+    Next colIdx
+
+    ' 3. เทข้อมูลทั้งหมดลงเซลล์ A2 ในคำสั่งเดียว (เร็วกว่าวนลูปทีละเซลล์หลายสิบเท่า!)
+    If Not (rs.BOF And rs.EOF) Then
+        ws.Range("A2").CopyFromRecordset rs
+    End If
+
+    ' จัดความกว้างคอลัมน์อัตโนมัติ
+    ws.Columns("A:D").AutoFit
+
+    rs.Close
+    conn.Close
+    Set rs = Nothing
+    Set conn = Nothing
+
+    MsgBox "ดึงข้อมูลลงตาราง Excel เรียบร้อยแล้วครับ!", vbInformation
+End Sub`,
+          outputExample: `[ผลลัพธ์บนหน้าตาราง Excel (Sheet1)]\nเซลล์ A1:D1 (ตัวหนา):  ID  |  FullName  |  Department  |  Salary\nเซลล์ A2:D5 (ข้อมูล):   4   |  Malee     |  QA          |  23500\n                      3   |  Wichai    |  ROUTER      |  26000\n                      1   |  Somchai   |  ROUTER      |  25000\n                      2   |  Suda      |  ROUTER      |  24000`,
+          phonetic: 'ซับ เอ็กซ์-พอร์ต แอค-เซส คิว-เวอ-รี่ ทู เอ็กซ์-เซล ชีท, ฟอร์ คอล อิน-เด็กซ์ อี-ควอลส์ ซี-โร ทู อาร์-เอส ฟีลด์ส เคานท์, ดับเบิล-ยู-เอส เรนจ์ เอ-ทู ค็อป-ปี้ ฟรอม เร็ค-คอร์ด-เซ็ท อาร์-เอส',
+          detailedNote: 'เมธอด CopyFromRecordset เป็นเทคนิคที่เร็วที่สุดในการนำข้อมูลจาก Access เข้าสู่ Excel สามารถวางข้อมูลหลักหมื่นแถวเสร็จภายในไม่กี่วินาทีโดยไม่ต้องวนลูปเขียนทีละเซลล์',
+          breakdown: {
+            whatIsIt: 'โค้ดดึงผลลัพธ์ SQL จาก Access มาสร้างหัวตารางและเทข้อมูลลงแผ่นงาน Excel อัตโนมัติ',
+            whatItDoes: 'ล้างค่าเก่า สร้างหัวคอลัมน์จาก rs.Fields(i).Name และเทข้อมูลทั้งหมดลง A2 ด้วย CopyFromRecordset',
+            where: 'ที่แผ่นงานแรกของสมุดงาน Excel ปัจจุบัน (ThisWorkbook.Sheets(1))',
+            withWhat: 'กับเมธอด ws.Range("A2").CopyFromRecordset rs และ AutoFit'
+          }
         }
       ],
       crud: [
         {
           title: '3.1 Create (INSERT), Read (SELECT), Update (UPDATE) และ Delete (DELETE)',
-          desc: 'ตัวอย่างคำสั่งพื้นฐานครบทั้ง 4 แบบ โดยใช้ conn.Execute สำหรับคำสั่งที่เปลี่ยนแปลงข้อมูล (INSERT, UPDATE, DELETE)',
+          desc: 'ตัวอย่างคำสั่งพื้นฐานครบทั้ง 4 แบบ โดยใช้ conn.Execute สำหรับคำสั่งที่เปลี่ยนแปลงข้อมูล (INSERT, UPDATE, DELETE) และ ADODB.Recordset สำหรับอ่านข้อมูล (SELECT)',
           code: `Sub BasicCRUD_Access()
-    ' ประกาศตัวแปรสำหรับ Connection, เส้นทางไฟล์ และจำนวนแถวที่ได้รับผลกระทบ (recordsAffected)
     Dim conn As Object
+    Dim rs As Object
     Dim dbPath As String
     Dim recordsAffected As Long
 
@@ -1492,44 +1963,111 @@ End Sub`,
     Set conn = CreateObject("ADODB.Connection")
     conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
 
-    ' เปิดระบบดักจับข้อผิดพลาด หากคำสั่ง SQL หรือการเชื่อมต่อผิดพลาด ให้กระโดดไปที่ ErrHandler
     On Error GoTo ErrHandler
 
     ' 1. CREATE (INSERT) - เพิ่มข้อมูลพนักงานแถวใหม่ลงในตาราง Employees
     conn.Execute "INSERT INTO Employees (FullName, Department, Salary) " & _
-                 "VALUES ('Somchai', 'ROUTER', 25000);", recordsAffected
+                 "VALUES ('Niran', 'ROUTER', 25000);", recordsAffected
 
-    ' 2. READ (SELECT) - อ่านข้อมูลจากตาราง (ดูรายละเอียดการเปิด Recordset ในหัวข้อที่ 2 Query)
+    ' 2. READ (SELECT) - อ่านข้อมูลจากตาราง Employees ด้วย ADODB.Recordset
+    Set rs = CreateObject("ADODB.Recordset")
+    rs.Open "SELECT ID, FullName, Department, Salary FROM Employees WHERE FullName = 'Niran';", conn, 0, 1
+    Do Until rs.EOF
+        Debug.Print "อ่านข้อมูล -> ID:", rs.Fields("ID").Value, _
+                    "ชื่อ:", rs.Fields("FullName").Value, _
+                    "แผนก:", rs.Fields("Department").Value, _
+                    "เงินเดือน:", rs.Fields("Salary").Value
+        rs.MoveNext
+    Loop
+    rs.Close
+    Set rs = Nothing
 
-    ' 3. UPDATE - แก้ไขเงินเดือนของพนักงานชื่อ Somchai เป็น 27500 (ควรระบุ WHERE เพื่อไม่ให้แก้ทุกแถว)
+    ' 3. UPDATE - แก้ไขเงินเดือนของพนักงานชื่อ Niran เป็น 27500 (ควรระบุ WHERE เพื่อไม่ให้แก้ทุกแถว)
     conn.Execute "UPDATE Employees SET Salary = 27500 " & _
-                 "WHERE FullName = 'Somchai';", recordsAffected
+                 "WHERE FullName = 'Niran';", recordsAffected
 
-    ' 4. DELETE - ลบข้อมูลแถวที่ตรงกับเงื่อนไขออกจากตาราง (ควรตรวจสอบเงื่อนไข WHERE ให้รัดกุมก่อนลบจริง)
+    ' 4. DELETE - ลบข้อมูลแถวที่ตรงกับเงื่อนไขออกจากตาราง
     conn.Execute "DELETE FROM Employees " & _
-                 "WHERE FullName = 'Somchai' AND Salary = 27500;", recordsAffected
+                 "WHERE FullName = 'Niran' AND Salary = 27500;", recordsAffected
 
     MsgBox "ดำเนินการ CRUD เสร็จสมบูรณ์", vbInformation
     GoTo CleanExit
 
 ErrHandler:
-    ' แจ้งรายละเอียดข้อผิดพลาดที่เกิดขึ้นให้ผู้ใช้ทราบ
     MsgBox "เกิดข้อผิดพลาด: " & Err.Description, vbExclamation
 
 CleanExit:
-    ' ปิดการเชื่อมต่อและล้างตัวแปรอ็อบเจกต์เสมอ ไม่ว่าจะทำงานสำเร็จหรือเกิด Error
+    If Not rs Is Nothing Then
+        If rs.State = 1 Then rs.Close
+        Set rs = Nothing
+    End If
     If Not conn Is Nothing Then
         If conn.State = 1 Then conn.Close
         Set conn = Nothing
     End If
 End Sub`,
-          phonetic: 'ซับ เบ-สิค ซี-อาร์-ยู-ดี แอค-เซส, คอนน์ เอ็ก-ซี-คิวท์ อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์ แวล-ยูส์ สม-ชาย เรา-เตอร์ ทเวน-ตี้-ไฟว์ เธา-ซันด์, อัป-เดท เอ็ม-พลอย-ยีส์ เซ็ท แซ-ละ-รี่ อี-ควอลส์ ทเวน-ตี้-เซ-เว่น ไฟฟ์ ฮัน-เดร็ด แวร์ ฟูล-เนม อี-ควอลส์ สม-ชาย, ดี-ลีท ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ฟูล-เนม อี-ควอลส์ สม-ชาย',
+          outputExample: `[ลำดับการทำงานจริงในฐานข้อมูล Access]\n1) หลัง INSERT -> เพิ่มแถว ('Niran', 'ROUTER', 25000) | recordsAffected = 1\n2) หลัง READ   -> อ่านข้อมูล -> ID: 5  ชื่อ: Niran  แผนก: ROUTER  เงินเดือน: 25000\n3) หลัง UPDATE -> แก้ไข Salary ของ 'Niran' เป็น 27500   | recordsAffected = 1\n4) หลัง DELETE -> ลบแถว ('Niran', 27500) ออกจากตาราง | recordsAffected = 1\n5) แสดงกล่องข้อความ MsgBox: "ดำเนินการ CRUD เสร็จสมบูรณ์"`,
+          phonetic: 'ซับ เบ-สิค ซี-อาร์-ยู-ดี แอค-เซส, คอนน์ เอ็ก-ซี-คิวท์ อิน-เสิร์ท อิน-ทู เอ็ม-พลอย-ยีส์ แวล-ยูส์ นิ-รัน เรา-เตอร์ ทเวน-ตี้-ไฟว์ เธา-ซันด์, อาร์-เอส โอ-เพ่น ซี-เล็คท์ ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ฟูล-เนม อี-ควอลส์ นิ-รัน, อัป-เดท เอ็ม-พลอย-ยีส์ เซ็ท แซ-ละ-รี่ อี-ควอลส์ ทเวน-ตี้-เซ-เว่น ไฟฟ์ ฮัน-เดร็ด แวร์ ฟูล-เนม อี-ควอลส์ นิ-รัน, ดี-ลีท ฟรอม เอ็ม-พลอย-ยีส์ แวร์ ฟูล-เนม อี-ควอลส์ นิ-รัน',
           detailedNote: 'ข้อควรระวังสำคัญที่สุดของ UPDATE และ DELETE คือ "อย่าลืมเงื่อนไข WHERE" เพราะหากลืม WHERE คำสั่ง UPDATE จะแก้ค่าทุกแถวในทั้งตาราง และคำสั่ง DELETE จะลบข้อมูลทุกแถวในตารางทิ้งทั้งหมดทันที',
           breakdown: {
-            whatIsIt: 'รวมคำสั่งเพิ่ม แก้ไข และลบข้อมูลในฐานข้อมูล Access จาก VBA พร้อมโครงสร้างดักจับข้อผิดพลาด',
-            whatItDoes: 'แทรกข้อมูลพนักงานใหม่ อัปเดตเงินเดือน และลบข้อมูลที่ทดสอบออกตามลำดับ',
+            whatIsIt: 'รวมคำสั่งเพิ่ม อ่าน แก้ไข และลบข้อมูลในฐานข้อมูล Access จาก VBA พร้อมโครงสร้างดักจับข้อผิดพลาด',
+            whatItDoes: 'แทรกข้อมูลพนักงานใหม่ อ่านข้อมูลด้วย Recordset อัปเดตเงินเดือน และลบข้อมูลที่ทดสอบออกตามลำดับ',
             where: 'ที่ตาราง Employees ในฐานข้อมูล Access',
-            withWhat: 'กับเมธอด conn.Execute และคำสั่ง SQL INSERT, UPDATE, DELETE'
+            withWhat: 'กับ ADODB.Recordset (SELECT), conn.Execute (INSERT, UPDATE, DELETE) และ On Error GoTo'
+          }
+        },
+        {
+          title: '3.2 การใช้ Transaction (BeginTrans / CommitTrans / RollbackTrans) ป้องกันข้อมูลพังกลางทาง',
+          desc: 'เมื่อต้องรันคำสั่ง SQL หลายชุดต่อเนื่องกัน (เช่น ปรับเงินเดือนแผนก ROUTER และบันทึกประวัติลงตาราง Events) หากชุดที่ 2 เกิด Error ระบบจะย้อนกลับ (Rollback) ชุดที่ 1 ให้เหมือนไม่เคยเกิดขึ้น',
+          code: `Sub UpdateWithTransactionSafe()
+    Dim conn As Object
+    Dim inTrans As Boolean
+
+    Set conn = CreateObject("ADODB.Connection")
+    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"
+
+    On Error GoTo ErrHandler
+
+    ' เริ่มต้น Transaction (การเปลี่ยนแปลงต่อจากนี้จะยังไม่ถูกบันทึกลงไฟล์จริงจนกว่าจะ CommitTrans)
+    conn.BeginTrans
+    inTrans = True
+
+    ' งานที่ 1: ปรับขึ้นเงินเดือนแผนก ROUTER 500 บาท
+    conn.Execute "UPDATE Employees SET Salary = Salary + 500 WHERE Department = 'ROUTER';"
+
+    ' งานที่ 2: บันทึกประวัติการปรับเงินเดือนลงตาราง Events
+    conn.Execute "INSERT INTO Events (EventTitle, EventDate, LocationName, Notes, CreatedAt) " & _
+                 "VALUES ('ปรับขึ้นเงินเดือนแผนก ROUTER', Date(), 'HQ', 'รอบประจำปี', Now());"
+
+    ' หากทำงานผ่านครบทุกคำสั่งโดยไม่มี Error ให้ยืนยันการบันทึกทั้งหมดพร้อมกัน
+    conn.CommitTrans
+    inTrans = False
+
+    MsgBox "บันทึกทั้ง 2 ตารางสำเร็จสมบูรณ์ (Committed)!", vbInformation
+    GoTo CleanExit
+
+ErrHandler:
+    ' หากเกิดข้อผิดพลาดระหว่างทาง ให้ยกเลิกคำสั่งทั้งหมดใน Transaction ทันที
+    If inTrans Then
+        conn.RollbackTrans
+        inTrans = False
+    End If
+    MsgBox "ยกเลิกรายการทั้งหมด (Rolled Back) เนื่องจาก: " & Err.Description, vbExclamation
+
+CleanExit:
+    If Not conn Is Nothing Then
+        If conn.State = 1 Then conn.Close
+        Set conn = Nothing
+    End If
+End Sub`,
+          outputExample: `[กรณีสำเร็จทั้ง 2 คำสั่ง]\n- ตาราง Employees (แผนก ROUTER) เงินเดือนเพิ่มขึ้น +500 ทุกคน\n- ตาราง Events มีแถวประวัติการปรับเงินเดือนเพิ่ม 1 แถว\n- MsgBox: "บันทึกทั้ง 2 ตารางสำเร็จสมบูรณ์ (Committed)!"\n\n[กรณีคำสั่งที่ 2 เกิด Error เช่น ชื่อคอลัมน์ผิด]\n- ระบบสั่ง conn.RollbackTrans ยกเลิกการบวกเงินเดือนในคำสั่งที่ 1 กลับสู่ค่าเดิม 100%`,
+          phonetic: 'ซับ อัป-เดท วิธ แทรน-แซค-ชั่น เซฟ, คอนน์ บี-กิน แทรนส์, คอนน์ คอม-มิท แทรนส์, คอนน์ โรล-แบ็ค แทรนส์',
+          detailedNote: 'Transaction เป็นหัวใจของระบบงานบัญชี สต็อกสินค้า และการอัปเดตหลายตารางที่ต้องไปด้วยกันเสมอ (All-or-Nothing) ช่วยป้องกันปัญหาข้อมูลอัปเดตไปแค่ครึ่งเดียวแล้วโปรแกรมค้างหรือเกิด Error',
+          breakdown: {
+            whatIsIt: 'ระบบควบคุมชุดคำสั่งฐานข้อมูลแบบ All-or-Nothing ด้วย BeginTrans, CommitTrans และ RollbackTrans',
+            whatItDoes: 'รวบคำสั่ง SQL หลายชุดให้สำเร็จพร้อมกันทั้งหมด หรือยกเลิกกลับคืนค่าเดิมทั้งหมดหากมีจุดใดผิดพลาด',
+            where: 'ที่อ็อบเจกต์ ADODB.Connection ใน VBA',
+            withWhat: 'กับเมธอด conn.BeginTrans, conn.CommitTrans และ conn.RollbackTrans'
           }
         }
       ],
@@ -1537,12 +2075,11 @@ End Sub`,
         {
           title: '4.1 Parameterized Query ป้องกัน SQL Injection และ Error จากวันที่ (ADODB.Command)',
           desc: 'ใช้เครื่องหมาย ? แทนค่าพารามิเตอร์ และระบุชนิดข้อมูลชัดเจน เช่น adVarWChar (202) สำหรับข้อความไทย/อังกฤษ และ adDate (7) สำหรับวันที่โดยตรง (ไม่ต้องแปลงวันที่เป็นสตริงที่เสี่ยงต่อ Locale ของเครื่อง)',
-          code: `Sub InsertEventSafe(ByVal eventTitle As String, ByVal eventDate As Date, ByVal amount As Currency)
+          code: `Sub InsertEventSafe(ByVal eventTitle As String, ByVal eventDate As Date, ByVal locationName As String)
     ' กำหนดค่าคงที่ของ ADODB ไว้ในโค้ด เพื่อให้รันได้ทุกเครื่องโดยไม่ต้องพึ่ง Type Library
     Const adCmdText As Long = 1
     Const adVarWChar As Long = 202 ' ชนิดข้อความ Unicode (รองรับภาษาไทยและอักขระพิเศษ)
     Const adDate As Long = 7      ' ชนิดวันที่/เวลาโดยตรง (แก้ปัญหาวัน/เดือนสลับกันตาม Locale)
-    Const adCurrency As Long = 6  ' ชนิดสกุลเงิน/ทศนิยมทางการเงิน
     Const adParamInput As Long = 1
 
     Dim conn As Object
@@ -1557,14 +2094,13 @@ End Sub`,
     Set conn = CreateObject("ADODB.Connection")
     conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"
 
-    ' สร้างอ็อบเจกต์ ADODB.Command เพื่อส่งคำสั่ง SQL แบบแยกพารามิเตอร์
     Set cmd = CreateObject("ADODB.Command")
     Set cmd.ActiveConnection = conn
     cmd.CommandType = adCmdText
     cmd.Prepared = True
 
     ' ใช้เครื่องหมาย ? แทนค่าข้อมูลทั้งหมด ระบบจะผูกค่าแยกต่างหาก ไม่นำข้อมูลไปต่อเป็นโค้ด SQL โดยตรง
-    cmd.CommandText = "INSERT INTO EventLogs (EventTitle, EventDate, Amount) VALUES (?, ?, ?);"
+    cmd.CommandText = "INSERT INTO Events (EventTitle, EventDate, LocationName, CreatedAt) VALUES (?, ?, ?, ?);"
 
     ' ผูกพารามิเตอร์ลำดับที่ 1: ชื่อเหตุการณ์ (ต่อให้มีเครื่องหมาย ' หรือคำสั่ง SQL ปะปนมาก็ไม่เกิด SQL Injection)
     cmd.Parameters.Append cmd.CreateParameter("@EventTitle", adVarWChar, adParamInput, 255, eventTitle)
@@ -1572,22 +2108,25 @@ End Sub`,
     ' ผูกพารามิเตอร์ลำดับที่ 2: วันที่ชนิด adDate โดยตรง (ไม่ต้องจัดรูปแบบสตริง #dd/mm/yyyy# หรือ #mm/dd/yyyy# เอง)
     cmd.Parameters.Append cmd.CreateParameter("@EventDate", adDate, adParamInput, , cleanDate)
 
-    ' ผูกพารามิเตอร์ลำดับที่ 3: จำนวนเงิน
-    cmd.Parameters.Append cmd.CreateParameter("@Amount", adCurrency, adParamInput, , amount)
+    ' ผูกพารามิเตอร์ลำดับที่ 3: สถานที่
+    cmd.Parameters.Append cmd.CreateParameter("@LocationName", adVarWChar, adParamInput, 100, locationName)
 
-    ' สั่งประมวลผลคำสั่งพร้อมพารามิเตอร์
+    ' ผูกพารามิเตอร์ลำดับที่ 4: เวลาที่บันทึก
+    cmd.Parameters.Append cmd.CreateParameter("@CreatedAt", adDate, adParamInput, , Now)
+
     cmd.Execute
 
     Set cmd = Nothing
     conn.Close
     Set conn = Nothing
 End Sub`,
+          outputExample: `[ตัวอย่างการเรียกใช้งาน]\nCall InsertEventSafe("ตรวจเช็กเครื่องจักร 'Line A'", #12/05/2026#, "Building 2")\n\n[ผลลัพธ์ที่บันทึกลงตาราง Events ใน Access]\nEventTitle  : ตรวจเช็กเครื่องจักร 'Line A'  (เครื่องหมาย ' ถูกบันทึกตรง ๆ ไม่ Error)\nEventDate   : 05/12/2026 (วันที่ 5 ธ.ค. 2026 ถูกต้องตามปฏิทิน)\nLocationName: Building 2`,
           phonetic: 'ซับ อิน-เสิร์ท อี-เว้นท์ เซฟ, คอนส์ แอด-วาร์-ดับเบิล-ยู-ชาร์ อี-ควอลส์ ทู ซี-โร ทู, คอนส์ แอด-เดท อี-ควอลส์ เซ-เว่น, เซ็ท ซี-เอ็ม-ดี อี-ควอลส์ ครี-เอท อ็อบ-เจ็คท์ แอค-ทีฟ-เอ็กซ์ ดา-ต้า อ็อบ-เจ็คท์ส คอม-มานด์, ซี-เอ็ม-ดี พา-รา-มิ-เตอร์ส แอป-เพนด์, ซี-เอ็ม-ดี เอ็ก-ซี-คิวท์',
           detailedNote: 'การส่งค่าผ่าน Parameters ช่วยให้ฐานข้อมูลมองข้อมูลที่ผู้ใช้กรอกเป็น "ข้อมูลล้วน ๆ" ไม่ใช่ส่วนหนึ่งของคำสั่ง SQL จึงป้องกัน SQL Injection ได้อย่างมีประสิทธิภาพ และเมื่อส่งวันที่เป็น adDate จากตัวแปร Date จะช่วยลด Error จากการที่เครื่องผู้ใช้ตั้งค่าภูมิภาค (Locale) ต่างกัน เช่น วัน/เดือน/ปี หรือปี พ.ศ.',
           breakdown: {
             whatIsIt: 'การส่งค่าเข้าคำสั่ง SQL ผ่าน ADODB.Command และ CreateParameter แทนการต่อสตริงโดยตรง',
             whatItDoes: 'ป้องกัน SQL Injection จากอักขระพิเศษ และส่งค่าวันที่เป็นชนิด Date ตรง ๆ เพื่อเลี่ยง Error จากรูปแบบวันที่',
-            where: 'ที่ตาราง EventLogs ในฐานข้อมูล Access',
+            where: 'ที่ตาราง Events ในฐานข้อมูล Access',
             withWhat: 'กับเครื่องหมาย ?, adVarWChar (202), adDate (7) และ DateValue(eventDate)'
           }
         },
@@ -1616,15 +2155,11 @@ Sub QueryByDateRangeSafe(ByVal startDate As Date, ByVal endDate As Date)
     Set cmd = CreateObject("ADODB.Command")
     Set cmd.ActiveConnection = conn
     cmd.CommandType = adCmdText
+    cmd.CommandText = "SELECT EventTitle, EventDate FROM Events WHERE EventDate BETWEEN ? AND ? ORDER BY EventDate;"
 
-    ' ใช้ BETWEEN ? AND ? ร่วมกับพารามิเตอร์ชนิด adDate เพื่อกรองช่วงวันที่อย่างปลอดภัย
-    cmd.CommandText = "SELECT EventTitle, EventDate FROM EventLogs WHERE EventDate BETWEEN ? AND ? ORDER BY EventDate;"
-
-    ' ส่งวันเริ่มต้นและวันสิ้นสุดเป็นชนิด adDate โดยใช้ DateValue เพื่อความแม่นยำของวันที่
     cmd.Parameters.Append cmd.CreateParameter("@StartDate", adDate, adParamInput, , DateValue(startDate))
     cmd.Parameters.Append cmd.CreateParameter("@EndDate", adDate, adParamInput, , DateValue(endDate))
 
-    ' รัน Command แล้วรับผลลัพธ์กลับมาเป็น Recordset เพื่อวนลูปอ่านค่า
     Set rs = cmd.Execute
 
     Do Until rs.EOF
@@ -1638,12 +2173,13 @@ Sub QueryByDateRangeSafe(ByVal startDate As Date, ByVal endDate As Date)
     conn.Close
     Set conn = Nothing
 End Sub`,
+          outputExample: `[ผลลัพธ์จาก FormatAccessDate(DateSerial(2026, 12, 5))]\nคืนค่าสตริง: "#12/05/2026#"\n\n[ผลลัพธ์ใน Immediate Window เมื่อรัน QueryByDateRangeSafe]\nปรับขึ้นเงินเดือนแผนก ROUTER    05/12/2026\nตรวจเช็กเครื่องจักร 'Line A'     05/12/2026`,
           phonetic: 'พับ-ลิค ฟัง-ก์-ชั่น ฟอร์-แมท แอค-เซส เดท, ฟอร์-แมท เดท-แวล-ยู ดี-ที, เอ็ม-เอ็ม แสลช ดี-ดี แสลช วาย-วาย-วาย-วาย, ซับ คิว-เวอ-รี่ บาย เดท เรนจ์ เซฟ, แวร์ อี-เว้นท์ เดท บี-ทวีน แอนด์',
           detailedNote: 'ใน Microsoft Access หากเขียนวันที่แบบสตริงตรง ๆ ใน SQL เช่น #12/03/2026# Access จะตีความเป็นเดือนธันวาคม วันที่ 3 (mm/dd/yyyy) เสมอ แม้ว่าวินโดวส์เครื่องนั้นจะตั้งเป็น dd/mm/yyyy ก็ตาม การใช้ Parameterized Query ชนิด adDate จึงช่วยให้จัดการวันที่ได้แม่นยำและลดความผิดพลาด',
           breakdown: {
             whatIsIt: 'ตัวช่วยจัดการช่วงวันที่ (BETWEEN ? AND ?) และฟังก์ชันแปลงวันที่สำหรับ Access',
             whatItDoes: 'ค้นหาข้อมูลระหว่างวันเริ่มต้นและวันสิ้นสุดโดยไม่ติดปัญหาเครื่องหมายคำพูดหรือลำดับวัน/เดือนสลับกัน',
-            where: 'ที่คอลัมน์ EventDate ในตาราง EventLogs',
+            where: 'ที่คอลัมน์ EventDate ในตาราง Events',
             withWhat: 'กับพารามิเตอร์ชนิด adDate, DateValue() และ Format$(..., "mm/dd/yyyy")'
           }
         }
@@ -1658,7 +2194,6 @@ End Sub`,
     Optional ByVal locationName As String = "", _
     Optional ByVal notes As String = "" _
 ) As Boolean
-    ' ค่าคงที่ของ ADODB สำหรับกำหนดชนิดข้อมูลและประเภทคำสั่ง
     Const adCmdText As Long = 1
     Const adVarWChar As Long = 202
     Const adDate As Long = 7
@@ -1669,7 +2204,6 @@ End Sub`,
     Dim dbPath As String
     Dim validDate As Date
 
-    ' เริ่มต้นการดักจับข้อผิดพลาด หากมีจุดใดผิดพลาดจะไปที่ ErrHandler และคืนค่า False
     On Error GoTo ErrHandler
 
     ' ขั้นตอนที่ 1: ตรวจสอบว่ามีการระบุชื่อเหตุการณ์หรือไม่ (ห้ามเป็นค่าว่างหรือมีแต่ช่องว่าง)
@@ -1678,9 +2212,6 @@ End Sub`,
     End If
 
     ' ขั้นตอนที่ 2: ตรวจสอบและแปลงค่าวันที่ให้ปลอดภัย
-    ' - ถ้าไม่ส่งมา, เป็น Null หรือเป็นสตริงว่าง -> ใช้วันที่ปัจจุบัน (Date)
-    ' - ถ้าเป็นวันที่ที่ถูกต้อง (IsDate) -> แปลงเป็น DateValue(CDate(...))
-    ' - ถ้าส่งค่าที่ไม่ใช่วันที่ -> แจ้ง Error ชัดเจน
     If IsMissing(eventDate) Or IsNull(eventDate) Or Trim$(CStr(eventDate)) = "" Then
         validDate = Date
     ElseIf IsDate(eventDate) Then
@@ -1702,25 +2233,21 @@ End Sub`,
     cmd.CommandText = "INSERT INTO Events (EventTitle, EventDate, LocationName, Notes, CreatedAt) " & _
                       "VALUES (?, ?, ?, ?, ?);"
 
-    ' ผูกค่าพารามิเตอร์ทีละคอลัมน์ตามลำดับเครื่องหมาย ?
     cmd.Parameters.Append cmd.CreateParameter("@EventTitle", adVarWChar, adParamInput, 255, Trim$(eventTitle))
     cmd.Parameters.Append cmd.CreateParameter("@EventDate", adDate, adParamInput, , validDate)
-    cmd.Parameters.Append cmd.CreateParameter("@LocationName", adVarWChar, adParamInput, 255, Trim$(locationName))
+    cmd.Parameters.Append cmd.CreateParameter("@LocationName", adVarWChar, adParamInput, 100, Trim$(locationName))
     cmd.Parameters.Append cmd.CreateParameter("@Notes", adVarWChar, adParamInput, 255, Trim$(notes))
     cmd.Parameters.Append cmd.CreateParameter("@CreatedAt", adDate, adParamInput, , Now)
 
-    ' สั่งบันทึกข้อมูลลงตารางและตั้งค่าผลลัพธ์ของฟังก์ชันเป็น True
     cmd.Execute
     addEvent = True
     GoTo CleanExit
 
 ErrHandler:
-    ' หากเกิดข้อผิดพลาด ให้คืนค่า False และแสดงข้อความแจ้งเตือน
     addEvent = False
     MsgBox "addEvent ล้มเหลว: " & Err.Description, vbExclamation, "ข้อผิดพลาด"
 
 CleanExit:
-    ' ปิดการเชื่อมต่อและล้างอ็อบเจกต์ทุกครั้งก่อนออกจากฟังก์ชัน
     If Not cmd Is Nothing Then Set cmd = Nothing
     If Not conn Is Nothing Then
         If conn.State = 1 Then conn.Close
@@ -1732,7 +2259,6 @@ End Function
 Sub Test_addEvent()
     Dim ok As Boolean
 
-    ' ทดลองส่งชื่อเหตุการณ์ที่มีเครื่องหมาย ' ปะปนอยู่ เพื่อยืนยันว่า Parameterized Query จัดการได้ปลอดภัย
     ok = addEvent( _
         eventTitle:="Audit Router Line 'A'", _
         eventDate:=#12/03/2026#, _
@@ -1744,6 +2270,7 @@ Sub Test_addEvent()
         MsgBox "บันทึกเหตุการณ์ลง Access เรียบร้อยแล้วครับ", vbInformation
     End If
 End Sub`,
+          outputExample: `[ผลลัพธ์เมื่อรัน Test_addEvent()]\n1) ค่าที่ฟังก์ชัน addEvent คืนกลับมา: ok = True\n2) แถวใหม่ในตาราง Events ของ MS Access:\n   EventTitle   : Audit Router Line 'A'\n   EventDate    : 03/12/2026\n   LocationName : Plant 2\n   Notes        : ตรวจสอบระบบเรียบร้อย\n   CreatedAt    : 05/12/2026 12:08:00\n3) หน้าต่าง MsgBox แสดง: "บันทึกเหตุการณ์ลง Access เรียบร้อยแล้วครับ"`,
           phonetic: 'พับ-ลิค ฟัง-ก์-ชั่น แอด อี-เว้นท์, บาย แวล อี-เว้นท์ ไท-เทิล แอส สตริง, บาย แวล อี-เว้นท์ เดท แอส แว-รี-แอ้นท์, ออพ-ชั่น-แนล บาย แวล โล-เค-ชั่น เนม แอส สตริง, ออพ-ชั่น-แนล บาย แวล โนทส์ แอส สตริง, แอส บูล-เลี่ยน, ซับ เทสท์ แอด อี-เว้นท์',
           detailedNote: 'ฟังก์ชัน addEvent ถูกออกแบบให้เรียกใช้ง่ายจากปุ่มกดหรือฟอร์มต่าง ๆ โดยกำหนดพารามิเตอร์ locationName และ notes เป็น Optional (จะใส่หรือไม่ใส่ก็ได้) และหากไม่ระบุ eventDate ระบบจะใช้วันที่ปัจจุบันให้อัตโนมัติ พร้อมคืนค่า True/False เพื่อนำไปตรวจสอบต่อได้ทันที',
           breakdown: {
@@ -1755,6 +2282,206 @@ End Sub`,
         }
       ]
     };
+
+    const vbaBasicsConcepts = [
+      {
+        category: 'datatype',
+        categoryLabel: 'ตัวแปร & ชนิดข้อมูล',
+        title: '1. การประกาศตัวแปรและชนิดข้อมูล (Dim, String, Long, Double, Currency, Date, Boolean, Variant)',
+        phonetic: 'ดิม, แอส สตริง, แอส ลอง, แอส ดับเบิล, แอส เคอร์-เร็น-ซี่, แอส เดท, แอส บูล-เลี่ยน, แอส แว-รี-แอ้นท์',
+        desc: 'ตัวแปรเปรียบเหมือน "กล่องเก็บข้อมูล" ที่เราตั้งชื่อและกำหนดประเภทของสิ่งที่จะใส่ลงไป เพื่อให้โปรแกรมทำงานเร็วและไม่เกิดข้อผิดพลาดเรื่องชนิดข้อมูล',
+        code: `Sub DemoVariablesAndTypes()
+    ' 1. String (สตริง) : เก็บข้อความตัวอักษรทั้งไทยและอังกฤษ (ครอบด้วยเครื่องหมาย "")
+    Dim empName As String
+    empName = "สมชาย ใจดี"
+
+    ' 2. Long (ลอง) : เก็บเลขจำนวนเต็ม (แนะนำให้ใช้ Long แทน Integer เพราะรองรับตัวเลขได้เยอะกว่า)
+    Dim staffCount As Long
+    staffCount = 150
+
+    ' 3. Double / Currency : เก็บเลขทศนิยม (Currency เหมาะกับจำนวนเงินโดยเฉพาะ)
+    Dim salary As Currency
+    salary = 28500.50
+
+    ' 4. Date (เดท) : เก็บวันที่และเวลา (ครอบด้วยเครื่องหมาย # ในรูปแบบ #MM/DD/YYYY#)
+    Dim joinDate As Date
+    joinDate = #12/05/2026#
+
+    ' 5. Boolean (บูลเลี่ยน) : เก็บค่าตรรกะ จริง (True) หรือ เท็จ (False)
+    Dim isActive As Boolean
+    isActive = True
+
+    ' 6. Variant (แวรีแอ้นท์) : กล่องสารพัดประโยชน์ เก็บได้ทุกชนิด รวมถึงค่าว่าง Null จาก Access
+    Dim anyValue As Variant
+    anyValue = Null
+End Sub`,
+        outputExample: `[ค่าที่เก็บอยู่ในหน่วยความจำเมื่อรันจบ]\nempName    = "สมชาย ใจดี"   (TypeName: String)\nstaffCount = 150            (TypeName: Long)\nsalary     = 28500.5        (TypeName: Currency)\njoinDate   = 05/12/2026     (TypeName: Date)\nisActive   = True           (TypeName: Boolean)\nanyValue   = Null           (IsNull(anyValue) = True)`,
+        detailedNote: 'ใน VBA ควรใส่คำสั่ง Option Explicit ไว้บรรทัดบนสุดของทุกโมดูล เพื่อบังคับให้ต้องประกาศตัวแปรด้วย Dim ก่อนใช้งานเสมอ จะช่วยป้องกันการพิมพ์ชื่อตัวแปรผิด (Typo) ได้อย่างดีเยี่ยม',
+        breakdown: {
+          whatIsIt: 'คำสั่ง Dim และชนิดข้อมูลพื้นฐาน (Data Types) สำหรับจองพื้นที่เก็บค่าในหน่วยความจำ',
+          whatItDoes: 'กำหนดประเภทข้อมูลให้ชัดเจนว่าเป็นข้อความ ตัวเลข วันที่ หรือค่าจริง/เท็จ',
+          where: 'ที่ส่วนหัวของ Sub หรือ Function ในโมดูล VBA',
+          withWhat: 'กับคำสั่ง Dim ชื่อตัวแปร As ชนิดข้อมูล'
+        }
+      },
+      {
+        category: 'array',
+        categoryLabel: 'อาร์เรย์ (Array)',
+        title: '2. อาร์เรย์ (Array) คืออะไร? การสร้าง อ่านค่า และการตัดข้อความเป็นอาร์เรย์ด้วย Split()',
+        phonetic: 'อาร์-เรย์, ดิม แอร์-เรย์, ยู-บาวน์ด, แอล-บาวน์ด, สปลิท, รี-ดิม พรี-เซิร์ฟ',
+        desc: 'อาร์เรย์ (Array) คือ "ตัวแปรชุด" ที่เก็บข้อมูลหลาย ๆ ค่าไว้ในชื่อตัวแปรเดียวโดยเรียงตามลำดับเลขดัชนี (Index) คล้ายตู้ลิ้นชักที่มีหลายช่อง',
+        code: `Sub DemoArrays()
+    ' แบบที่ 1: อาร์เรย์ขนาดคงที่ (Fixed Array) เก็บชื่อแผนก 3 แผนก (เริ่มนับช่องที่ 0 ถึง 2)
+    Dim depts(0 To 2) As String
+    depts(0) = "ROUTER"
+    depts(1) = "QA"
+    depts(2) = "MAINTENANCE"
+
+    Debug.Print "แผนกช่องที่ 1 คือ: " & depts(1)
+
+    ' แบบที่ 2: ใช้ฟังก์ชัน Split() ตัดข้อความที่มีเครื่องหมายคั่นให้กลายเป็นอาร์เรย์อัตโนมัติ
+    Dim rawText As String
+    Dim items() As String
+    Dim i As Long
+
+    rawText = "Somchai,Suda,Wichai,Napa"
+    items = Split(rawText, ",")
+
+    For i = LBound(items) To UBound(items)
+        Debug.Print "ลำดับที่ " & i & " = " & items(i)
+    Next i
+
+    ' แบบที่ 3: ReDim Preserve ขยายขนาดอาร์เรย์โดยยังคงข้อมูลเดิมไว้
+    ReDim Preserve items(0 To 4)
+    items(4) = "Anan"
+End Sub`,
+        outputExample: `[ผลลัพธ์ในหน้าต่าง Immediate Window (Ctrl+G)]\nแผนกช่องที่ 1 คือ: QA\nลำดับที่ 0 = Somchai\nลำดับที่ 1 = Suda\nลำดับที่ 2 = Wichai\nลำดับที่ 3 = Napa\n(หลัง ReDim Preserve: items(4) มีค่าเป็น "Anan" โดยข้อมูลช่อง 0-3 ยังอยู่ครบ)`,
+        detailedNote: 'โดยปกติอาร์เรย์ใน VBA จะเริ่มนับช่องแรกที่เลข 0 (Zero-based) การใช้ LBound(arr) และ UBound(arr) ในการวนลูปจะช่วยให้โค้ดรู้จุดเริ่มต้นและจุดสิ้นสุดของอาร์เรย์อย่างแม่นยำโดยไม่ต้องนับเอง',
+        breakdown: {
+          whatIsIt: 'ตัวแปรชุด (Array) ที่เก็บข้อมูลหลายรายการภายใต้ชื่อเดียวและเข้าถึงผ่านเลขลำดับ (Index)',
+          whatItDoes: 'จัดเก็บและวนอ่านชุดข้อมูลจำนวนมากในหน่วยความจำอย่างรวดเร็ว เช่น รายชื่อพนักงานหรือแถวข้อมูล',
+          where: 'ที่ตัวแปรอาร์เรย์ใน VBA เช่น depts(0 To 2) หรือ items()',
+          withWhat: 'กับเลข Index, ฟังก์ชัน Split(), LBound(), UBound() และ ReDim Preserve'
+        }
+      },
+      {
+        category: 'condition',
+        categoryLabel: 'เงื่อนไข (If / Select Case / IIf)',
+        title: '3. การตรวจสอบเงื่อนไข: If...Then...Else, Select Case และฟังก์ชัน IIf()',
+        phonetic: 'อิฟ เด็น เอ็ลส์ อิฟ เอ็ลส์ เอ็นด์ อิฟ, ซี-เล็คท์ เคส, ไอ-ไอ-เอฟ',
+        desc: 'ใช้ตัดสินใจเลือกเส้นทางการทำงานของโปรแกรมตามเงื่อนไขที่กำหนด เช่น ตรวจสอบระดับเงินเดือน หรือสถานะข้อมูลในฟอร์ม Access',
+        code: `Sub DemoConditions()
+    Dim salary As Currency
+    Dim grade As String
+    Dim statusText As String
+
+    salary = 26000
+
+    ' 1. If ... Then ... ElseIf ... Else
+    If salary >= 30000 Then
+        grade = "ระดับอาวุโส (Senior)"
+    ElseIf salary >= 20000 And salary < 30000 Then
+        grade = "ระดับปฏิบัติการ (Officer)"
+    Else
+        grade = "ระดับเริ่มต้น (Junior)"
+    End If
+
+    ' 2. Select Case
+    Select Case grade
+        Case "ระดับอาวุโส (Senior)"
+            Debug.Print "สิทธิ์อนุมัติระดับ A"
+        Case "ระดับปฏิบัติการ (Officer)"
+            Debug.Print "สิทธิ์อนุมัติระดับ B"
+        Case Else
+            Debug.Print "สิทธิ์ทั่วไป"
+    End Select
+
+    ' 3. IIf(เงื่อนไข, ค่าเมื่อเป็นจริง, ค่าเมื่อเป็นเท็จ)
+    statusText = IIf(salary >= 25000, "ผ่านเกณฑ์โบนัส", "ยังไม่ผ่านเกณฑ์")
+    Debug.Print statusText
+End Sub`,
+        outputExample: `[ผลลัพธ์ใน Immediate Window เมื่อ salary = 26000]\nสิทธิ์อนุมัติระดับ B\nผ่านเกณฑ์โบนัส`,
+        detailedNote: 'ข้อควรรู้เกี่ยวกับ IIf() ใน VBA: ฟังก์ชัน IIf จะประเมินค่าทั้งฝั่ง "จริง" และฝั่ง "เท็จ" พร้อมกันเสมอ ดังนั้นไม่ควรใช้ IIf กับการหารเลขที่ตัวหารอาจเป็น 0 (จะเกิด Error Division by zero) ให้ใช้โครงสร้าง If...Then...Else ปกติแทนในกรณีนั้น',
+        breakdown: {
+          whatIsIt: 'โครงสร้างควบคุมการตัดสินใจ (If...Then...Else, Select Case และ IIf)',
+          whatItDoes: 'ตรวจสอบเงื่อนไขว่าเป็นจริงหรือเท็จ เพื่อเลือกทำงานชุดคำสั่งที่สอดคล้องกัน',
+          where: 'ที่จุดตรวจสอบตรรกะในโค้ด VBA หรือในช่องคำนวณของ Access Query / Form',
+          withWhat: 'กับตัวดำเนินการเปรียบเทียบ (=, >, <, >=, <=, <>) และตรรกะ (And, Or, Not)'
+        }
+      },
+      {
+        category: 'loop',
+        categoryLabel: 'การวนซ้ำ (Loop)',
+        title: '4. การทำงานซ้ำ (Loop): For...Next และ Do Until...Loop',
+        phonetic: 'ฟอร์ เน็กซ์, ดู อัน-ทิล ลูป, เอ็ก-ซิท ฟอร์, เอ็ก-ซิท ดู',
+        desc: 'ใช้สั่งให้โค้ดทำงานเดิมซ้ำ ๆ โดยอัตโนมัติ เช่น วนอ่านข้อมูลทุกแถวใน Recordset ของ Access หรือวนตรวจทุก Control ในฟอร์ม',
+        code: `Sub DemoLoops()
+    Dim i As Long
+    Dim total As Long
+
+    ' 1. For...Next : ใช้เมื่อรู้จำนวนรอบที่แน่นอน
+    total = 0
+    For i = 1 To 5
+        total = total + i
+        If total > 10 Then Exit For
+    Next i
+
+    ' 2. Do Until ... Loop : ใช้เมื่อไม่รู้จำนวนรอบล่วงหน้า (นิยมใช้กับ rs.EOF ใน Access)
+    Dim counter As Long
+    counter = 1
+    Do Until counter > 3
+        Debug.Print "ทำงานรอบที่: " & counter
+        counter = counter + 1
+    Loop
+End Sub`,
+        outputExample: `[ผลลัพธ์ใน Immediate Window]\n(จาก For...Next: total สะสมเป็น 1+2+3+4+5 = 15 ซึ่ง > 10 จึง Exit For ที่ i = 5)\nทำงานรอบที่: 1\nทำงานรอบที่: 2\nทำงานรอบที่: 3`,
+        detailedNote: 'เวลาใช้ Do Until rs.EOF กับ Recordset ใน Access ห้ามลืมเขียนคำสั่ง rs.MoveNext ก่อนถึงบรรทัด Loop เสมอ มิฉะนั้นตัวชี้จะอยู่ที่แถวเดิมตลอดไปและทำให้โปรแกรมค้าง (Infinite Loop)',
+        breakdown: {
+          whatIsIt: 'โครงสร้างคำสั่งวนซ้ำ (For...Next และ Do Until...Loop)',
+          whatItDoes: 'รันคำสั่งภายในบล็อกซ้ำต่อเนื่องจนครบจำนวนรอบหรือจนกว่าเงื่อนไขจะเป็นจริง',
+          where: 'ที่งานประมวลผลชุดข้อมูล อาร์เรย์ หรือแถวใน Recordset ของ Access',
+          withWhat: 'กับตัวแปรนับรอบ i, rs.EOF, rs.MoveNext และคำสั่งหยุดลูป Exit For / Exit Do'
+        }
+      },
+      {
+        category: 'access',
+        categoryLabel: 'ค่าเฉพาะใน MS Access',
+        title: '5. ค่าและคำสั่งเฉพาะที่พบบ่อยใน MS Access: Null, Nz(), IsNull(), Me และ DoCmd',
+        phonetic: 'นัล, เอ็น-ซี, อิส-นัล, มี, ดู-คอม-มานด์ โอ-เพ่น ฟอร์ม, ดู-คอม-มานด์ รัน เอส-คิว-แอล',
+        desc: 'ในฐานข้อมูล MS Access มีค่าว่าง (Null) และอ็อบเจกต์ควบคุมหน้าจอ (Me, DoCmd) ที่แตกต่างจาก Excel ทั่วไป ซึ่งผู้พัฒนา Access ต้องใช้เป็นประจำ',
+        code: `' ตัวอย่างโค้ดที่ทำงานภายใน Form ของ Microsoft Access
+Private Sub btnSave_Click()
+    Dim bonus As Currency
+    Dim noteText As String
+
+    ' 1. Null และ IsNull() : ใน Access ช่องที่ยังไม่กรอกข้อมูลจะเป็นค่า Null
+    If IsNull(Me.txtEmployeeName) Or Trim$(Nz(Me.txtEmployeeName, "")) = "" Then
+        MsgBox "กรุณากรอกชื่อพนักงานก่อนบันทึก", vbExclamation
+        Me.txtEmployeeName.SetFocus
+        Exit Sub
+    End If
+
+    ' 2. Nz(ค่าที่ต้องการตรวจ, ค่าแทนที่เมื่อเป็น Null) : ป้องกัน Error Invalid use of Null
+    bonus = Nz(Me.txtBonus, 0)
+    noteText = Nz(Me.txtNote, "-")
+
+    ' 3. Me : อ้างอิงถึง Form หรือ Report ปัจจุบันที่โค้ดกำลังทำงานอยู่
+    Me.lblStatus.Caption = "กำลังบันทึกข้อมูลของ: " & Me.txtEmployeeName
+
+    ' 4. DoCmd : สั่งการทำงานระดับโปรแกรม Access
+    ' DoCmd.OpenForm "frmSummary"
+    ' DoCmd.Close acForm, Me.Name
+End Sub`,
+        outputExample: `[ผลลัพธ์บนหน้าจอ Form ใน MS Access]\n- กรณีไม่ได้กรอก txtEmployeeName -> เด้งเตือน "กรุณากรอกชื่อพนักงานก่อนบันทึก" และเคอร์เซอร์กระโดดไปที่ช่องชื่อ\n- กรณีกรอกชื่อ "สมชาย" แต่เว้นว่างช่องโบนัสและหมายเหตุ -> bonus ได้ค่า 0, noteText ได้ค่า "-", และป้าย lblStatus เปลี่ยนข้อความเป็น "กำลังบันทึกข้อมูลของ: สมชาย"`,
+        detailedNote: 'สาเหตุอันดับ 1 ของ Error "Invalid use of Null" ใน Access VBA คือการนำฟิลด์ที่เป็นค่า Null ไปใส่ในตัวแปรชนิด String หรือ Currency โดยตรง วิธีแก้คือครอบด้วย Nz(ฟิลด์, ค่าเริ่มต้น) ทุกครั้งก่อนนำไปคำนวณหรือแสดงผล',
+        breakdown: {
+          whatIsIt: 'ค่า Null ฟังก์ชันจัดการค่าว่าง Nz() อ็อบเจกต์ฟอร์มปัจจุบัน Me และคำสั่งควบคุม DoCmd',
+          whatItDoes: 'ป้องกัน Error จากช่องข้อมูลว่างในตาราง Access และควบคุมการเปิด/ปิดฟอร์มหรือรายงาน',
+          where: 'ที่โค้ดเบื้องหลัง Form, Report และ Query ภายใน Microsoft Access',
+          withWhat: 'กับ IsNull(), Nz(value, valueIfNull), Me.ControlName และ DoCmd.OpenForm'
+        }
+      }
+    ];
 
     // ==========================================
     // 3. THAI MALE VOICE ENGINE & SUITE SWITCHING
@@ -1778,18 +2505,18 @@ End Sub`,
       vbaNav.classList.add('hidden');
 
       if (suiteName === 'cover') {
-        titleEl.textContent = 'ศูนย์รวมคู่มือ SQL & VBA กับ MS Access';
-        subEl.textContent = 'หน้าปกหลัก • เลือกชุดคู่มือที่ต้องการใช้งาน • อ่านไทย เสียงชายไทย (th-TH)';
+        titleEl.textContent = 'ศูนย์รวมคู่มือ SQL & VBA กับ MS Access (ฉบับเจาะลึก)';
+        subEl.textContent = 'เรียนรู้ตั้งแต่รากฐานจนลงมือเขียนโค้ดปฏิบัติจริง • อ่านไทย เสียงชายไทย (th-TH)';
       } else if (suiteName === 'sql') {
         sqlNav.classList.remove('hidden');
-        titleEl.textContent = 'คู่มือ SQL ภาษาไทยแบบโต้ตอบ';
-        subEl.textContent = 'ชุดที่ 1 • มาตรฐาน • เปรียบเทียบค่าย • คำอ่านไทย • อ่านไทย เสียงชายไทย';
+        titleEl.textContent = 'คู่มือ SQL เจาะลึก: DDL, DML, JOIN และ Execution Order';
+        subEl.textContent = 'ชุดที่ 1 • โครงสร้างตาราง • เปรียบเทียบค่าย • ลำดับทำงาน SQL • JOIN & Wizards';
         switchSqlTab(subTarget || 'ch1', false);
       } else if (suiteName === 'vba') {
         vbaNav.classList.remove('hidden');
-        titleEl.textContent = 'คู่มือเชื่อมต่อ VBA กับ MS Access แบบโต้ตอบ';
-        subEl.textContent = 'ชุดที่ 2 • Connect • Query • CRUD • Parameterized • addEvent';
-        switchVbaSection(subTarget || 'connect', false);
+        titleEl.textContent = 'คู่มือเชื่อมต่อ VBA กับ MS Access (ฉบับลงมือปฏิบัติจริง)';
+        subEl.textContent = 'ชุดที่ 2 • เวิร์กชอป 6 ขั้น • Connect • Query ลง Excel • Transaction • Parameterized';
+        switchVbaSection(subTarget || 'workshop', false);
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1820,10 +2547,21 @@ End Sub`,
       document.getElementById(`vba-sec-${secId}`).classList.remove('hidden');
 
       document.querySelectorAll('.vba-sec-btn').forEach(btn => {
-        const active = btn.getAttribute('data-vba-sec') === secId;
-        btn.className = active
-          ? 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs'
-          : 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+        const key = btn.getAttribute('data-vba-sec');
+        const active = key === secId;
+        if (key === 'workshop' && active) {
+          btn.className = 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs';
+        } else if (key === 'workshop') {
+          btn.className = 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100';
+        } else if (key === 'basics' && active) {
+          btn.className = 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-amber-600 text-white shadow-xs';
+        } else if (key === 'basics') {
+          btn.className = 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+        } else {
+          btn.className = active
+            ? 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs'
+            : 'vba-sec-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-heading font-medium transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+        }
       });
 
       if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1969,7 +2707,7 @@ End Sub`,
     }
 
     function testMaleVoice() {
-      speakThai('สวัสดีครับ นี่คือเสียงอ่านภาษาไทย สำหรับคู่มือ เอส คิว แอล และ วี บี เอ กับ เอ็ม เอส แอค เซส');
+      speakThai('สวัสดีครับ นี่คือเสียงอ่านภาษาไทย สำหรับคู่มือ เอส คิว แอล และ วี บี เอ กับ เอ็ม เอส แอค เซส ฉบับลงมือปฏิบัติจริง');
     }
 
     function copyCode(text) {
@@ -1995,16 +2733,16 @@ End Sub`,
         .replace(/>/g, '&gt;');
       escaped = escaped.replace(/(--[^\n]*|'[^\n]*)/g, '<span class="code-cmt">$1</span>');
       escaped = escaped.replace(/("[^"]*")/g, '<span class="code-str">$1</span>');
-      const keywords = /\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|DESC|ASC|INSERT INTO|VALUES|UPDATE|SET|DELETE|GROUP BY|HAVING|AS|FETCH FIRST|ROWS ONLY|LIMIT|TOP|INT|SERIAL|PRIMARY KEY|GENERATED ALWAYS|BY DEFAULT|IDENTITY|AUTO_INCREMENT|NUMBER|TRANSFORM|PIVOT|LEFT JOIN|ON|IS NULL|Sub|End Sub|Function|End Function|Public|Private|ByVal|ByRef|Optional|Dim|As|Set|Const|If|Then|Else|ElseIf|End If|Do|Until|Loop|Between|On Error GoTo|GoTo|Err\.Raise|Nothing|True|False|Null|Missing)\b/g;
+      const keywords = /\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|DESC|ASC|INSERT INTO|VALUES|UPDATE|SET|DELETE|GROUP BY|HAVING|AS|FETCH FIRST|ROWS ONLY|LIMIT|TOP|INT|SERIAL|PRIMARY KEY|FOREIGN KEY|REFERENCES|NOT NULL|UNIQUE|CHECK|DEFAULT|CREATE TABLE|DROP TABLE|ALTER TABLE|VARCHAR|DECIMAL|COUNTER|TEXT|DATETIME|MEMO|CURRENCY|LIKE|IN|BETWEEN|GENERATED ALWAYS|BY DEFAULT|IDENTITY|AUTO_INCREMENT|NUMBER|TRANSFORM|PIVOT|INNER JOIN|LEFT JOIN|RIGHT JOIN|ON|IS NULL|Option Explicit|Sub|End Sub|Function|End Function|Public|Private|ByVal|ByRef|Optional|Dim|As|Set|Const|If|Then|Else|ElseIf|End If|Do|Until|While|Loop|For|To|Each|In|Next|Exit For|Exit Do|Exit Sub|Select Case|Case|Case Else|End Select|ReDim|Preserve|Not|On Error GoTo|On Error Resume Next|GoTo|Err\.Raise|Nothing|True|False|Null|Missing|String|Long|Integer|Double|Currency|Date|Boolean|Variant|Object|Worksheet)\b/g;
       escaped = escaped.replace(keywords, '<span class="code-kw">$1</span>');
-      const funcs = /\b(COUNT|SUM|CONCAT|COALESCE|IFNULL|ISNULL|NVL|CAST|CreateObject|CurrentDb|MsgBox|DateValue|Date|Now|Trim\$|Len|CStr|IsMissing|IsNull|IsDate|CDate|Format\$)\b/g;
+      const funcs = /\b(COUNT|SUM|AVG|MIN|MAX|CONCAT|COALESCE|IFNULL|ISNULL|NVL|CAST|CreateObject|CurrentDb|MsgBox|DateValue|Date|Now|Trim\$|Len|CStr|IsMissing|IsNull|IsDate|CDate|Format\$|Split|UBound|LBound|IIf|Nz|DoCmd|Debug\.Print|CopyFromRecordset)\b/g;
       escaped = escaped.replace(funcs, '<span class="code-fn">$1</span>');
       escaped = escaped.replace(/\b(\d+)\b/g, '<span class="code-num">$1</span>');
       return escaped;
     }
 
     // ==========================================
-    // 4. RENDERERS (SQL + VBA + SEARCH + SIM + FLASHCARDS)
+    // 4. RENDERERS (SQL + JOIN + VBA + SEARCH + SIM + FLASHCARDS)
     // ==========================================
     function renderVocabTable(chapterName, tbodyId) {
       const rows = vocabData.filter(v => v.chapter === chapterName);
@@ -2051,7 +2789,7 @@ End Sub`,
                 ${filteredItems.map(item => `
                   <div class="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <span class="text-xs font-bold px-2 py-0.5 rounded-md ${item.dialect === 'ansi' ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'}">${item.label}</span>
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-md ${item.dialect === 'ansi' ? 'bg-indigo-100 text-indigo-800' : item.dialect === 'access' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${item.label}</span>
                       <div class="flex items-center gap-1">
                         <button type="button" onclick="speakThai('${item.phonetic.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition" title="อ่านไทย • เสียงชายไทย">🔊 ชายไทย</button>
                         <button type="button" onclick="copyCode(\`${item.code}\`)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition" title="คัดลอก">📋</button>
@@ -2093,6 +2831,14 @@ End Sub`,
           </div>
           <p class="text-sm text-slate-600 mb-3">${ex.desc}</p>
           <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed mb-3">${highlightCode(ex.rawCode)}</pre>
+          ${ex.outputExample ? `
+            <div class="bg-emerald-950 text-emerald-100 border border-emerald-800 rounded-xl p-3.5 mb-3">
+              <div class="text-xs font-bold text-emerald-300 mb-1.5 flex items-center gap-1.5">
+                <span>🖥️</span> ตัวอย่างผลลัพธ์การใช้งานจริง (Output / Result):
+              </div>
+              <pre class="text-xs sm:text-sm font-code whitespace-pre-wrap leading-relaxed text-emerald-100">${ex.outputExample}</pre>
+            </div>
+          ` : ''}
           <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs sm:text-sm text-indigo-900">
             <strong>🗣️ คำอ่านภาษาไทย:</strong> ${ex.phonetic}
           </div>
@@ -2114,6 +2860,83 @@ End Sub`,
           </td>
         </tr>
       `).join('');
+    }
+
+    // Interactive SQL JOIN Visualizer (Chapter 5.1)
+    const joinModesData = {
+      inner: {
+        title: 'INNER JOIN — แสดงเฉพาะพนักงานที่มีรหัสแผนกตรงกันในตาราง departments',
+        explain: 'พนักงานชื่อ Anan ที่ยังไม่ได้ระบุแผนก (department เป็น NULL) จะไม่ถูกแสดงในผลลัพธ์ เพราะจับคู่กับตาราง departments ไม่ได้',
+        sql: `SELECT e.id, e.name, d.dept_name, d.manager_name\nFROM employees e\nINNER JOIN departments d\n  ON e.department = d.dept_code;`,
+        rows: [
+          { id: 1, name: 'Somchai', dept: 'Router Engineering', mgr: 'Khun Prasit' },
+          { id: 2, name: 'Suda', dept: 'Router Engineering', mgr: 'Khun Prasit' },
+          { id: 5, name: 'Malee', dept: 'Quality Assurance', mgr: 'Khun Rattana' }
+        ]
+      },
+      left: {
+        title: 'LEFT JOIN — ดึงพนักงานฝั่งซ้าย (employees) มาทั้งหมด แม้ยังไม่มีคู่ในตารางแผนก',
+        explain: 'พนักงานชื่อ Anan จะยังคงแสดงอยู่ แต่คอลัมน์ dept_name และ manager_name ที่ดึงมาจากฝั่งขวาจะเป็นค่า NULL',
+        sql: `SELECT e.id, e.name, d.dept_name, d.manager_name\nFROM employees e\nLEFT JOIN departments d\n  ON e.department = d.dept_code;`,
+        rows: [
+          { id: 1, name: 'Somchai', dept: 'Router Engineering', mgr: 'Khun Prasit' },
+          { id: 2, name: 'Suda', dept: 'Router Engineering', mgr: 'Khun Prasit' },
+          { id: 5, name: 'Malee', dept: 'Quality Assurance', mgr: 'Khun Rattana' },
+          { id: 11, name: 'Anan (ยังไม่ระบุแผนก)', dept: 'NULL', mgr: 'NULL', highlight: true }
+        ]
+      },
+      unmatched: {
+        title: 'LEFT JOIN + WHERE IS NULL — หาพนักงานที่ตกหล่นยังไม่มีแผนก (ตรงกับ Find Unmatched Wizard)',
+        explain: 'ใช้เทคนิคนี้เวลาตรวจสอบข้อมูลตกหล่นระหว่าง 2 ตาราง เช่น พนักงานที่ยังไม่มีสังกัด หรือสินค้าที่ยังไม่เคยมียอดขายเลย',
+        sql: `SELECT e.id, e.name, e.department\nFROM employees e\nLEFT JOIN departments d\n  ON e.department = d.dept_code\nWHERE d.dept_code IS NULL;`,
+        rows: [
+          { id: 11, name: 'Anan (ยังไม่ระบุแผนก)', dept: 'NULL', mgr: 'NULL', highlight: true }
+        ]
+      }
+    };
+
+    function selectJoinMode(modeKey) {
+      document.querySelectorAll('.join-mode-btn').forEach(btn => {
+        const active = btn.getAttribute('data-join') === modeKey;
+        btn.className = active
+          ? 'join-mode-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition'
+          : 'join-mode-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      const data = joinModesData[modeKey];
+      const panel = document.getElementById('joinInteractivePanel');
+      panel.innerHTML = `
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 text-base">${data.title}</h3>
+            <button type="button" onclick="copyCode(\`${data.sql}\`)" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-300">📋 คัดลอก SQL</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">${data.explain}</p>
+          <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed">${highlightCode(data.sql)}</pre>
+          <div class="overflow-x-auto bg-white rounded-xl border border-emerald-200">
+            <table class="w-full text-left text-xs sm:text-sm font-code">
+              <thead class="bg-emerald-600 text-white text-xs">
+                <tr>
+                  <th class="py-2 px-3">e.id</th>
+                  <th class="py-2 px-3">e.name</th>
+                  <th class="py-2 px-3">d.dept_name</th>
+                  <th class="py-2 px-3">d.manager_name</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${data.rows.map(r => `
+                  <tr class="${r.highlight ? 'bg-amber-50 font-bold text-amber-900' : ''}">
+                    <td class="py-2 px-3">${r.id}</td>
+                    <td class="py-2 px-3">${r.name}</td>
+                    <td class="py-2 px-3">${r.dept === 'NULL' ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">NULL</span>' : r.dept}</td>
+                    <td class="py-2 px-3">${r.mgr === 'NULL' ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">NULL</span>' : r.mgr}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
     let currentWizardIndex = 0;
@@ -2195,10 +3018,15 @@ End Sub`,
     function renderVbaSectionCards(sectionKey, containerId) {
       const container = document.getElementById(containerId);
       const items = vbaSectionsData[sectionKey] || [];
-      container.innerHTML = items.map(item => `
+      container.innerHTML = items.map(item => buildVbaCardHtml(item)).join('');
+    }
+
+    function buildVbaCardHtml(item) {
+      return `
         <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
+              ${item.categoryLabel ? `<span class="inline-block mb-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">${item.categoryLabel}</span>` : ''}
               <h3 class="text-base sm:text-lg font-bold text-slate-900">${item.title}</h3>
               <p class="text-sm text-slate-600">${item.desc}</p>
             </div>
@@ -2214,13 +3042,25 @@ End Sub`,
 
           <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto leading-relaxed">${highlightCode(item.code)}</pre>
 
+          ${item.outputExample ? `
+            <div class="bg-emerald-950 text-emerald-100 border border-emerald-800 rounded-xl p-3.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                  <span>🖥️</span> ตัวอย่างผลลัพธ์การใช้งานจริง (Output / Result):
+                </span>
+                <span class="text-[11px] text-emerald-400/90 font-code">Runtime Output</span>
+              </div>
+              <pre class="text-xs sm:text-sm font-code whitespace-pre-wrap leading-relaxed text-emerald-100">${item.outputExample}</pre>
+            </div>
+          ` : ''}
+
           <p class="text-xs sm:text-sm text-indigo-800 font-semibold bg-indigo-50/80 border border-indigo-100 px-3.5 py-2.5 rounded-xl">
             🗣️ คำอ่าน: ${item.phonetic}
           </p>
 
           ${item.detailedNote ? `
             <div class="text-xs sm:text-sm text-slate-700 bg-amber-50/80 border border-amber-200 px-3.5 py-3 rounded-xl leading-relaxed">
-              <span class="font-bold text-amber-950">📖 คำอธิบายโค้ด VBA โดยละเอียด:</span> ${item.detailedNote}
+              <span class="font-bold text-amber-950">📖 คำอธิบายและข้อควรรู้:</span> ${item.detailedNote}
             </div>
           ` : ''}
 
@@ -2239,7 +3079,28 @@ End Sub`,
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+    }
+
+    let activeVbaBasicsCat = 'all';
+    function filterVbaBasics(cat) {
+      activeVbaBasicsCat = cat;
+      document.querySelectorAll('.vba-cat-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-vba-cat') === cat;
+        btn.className = isCurrent
+          ? 'vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs transition'
+          : 'vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      renderVbaBasicsCards();
+    }
+
+    function renderVbaBasicsCards() {
+      const container = document.getElementById('vba-basics-cards');
+      if (!container) return;
+      const list = activeVbaBasicsCat === 'all'
+        ? vbaBasicsConcepts
+        : vbaBasicsConcepts.filter(c => c.category === activeVbaBasicsCat);
+      container.innerHTML = list.map(item => buildVbaCardHtml(item)).join('');
     }
 
     function handleGlobalSearch(query) {
@@ -2294,6 +3155,28 @@ End Sub`,
         });
       });
 
+      vbaBasicsConcepts.forEach(item => {
+        if (
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.phonetic.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q) ||
+          (item.detailedNote && item.detailedNote.toLowerCase().includes(q))
+        ) {
+          vbaMatches.push({
+            badge: `VBA พื้นฐาน • ${item.categoryLabel}`,
+            title: item.title,
+            phonetic: item.phonetic,
+            desc: item.desc,
+            speak: item.phonetic,
+            action: () => {
+              openSuite('vba', 'basics');
+              filterVbaBasics(item.category);
+            }
+          });
+        }
+      });
+
       const allMatches = [...sqlMatches, ...vbaMatches];
       document.getElementById('searchCount').textContent = allMatches.length;
 
@@ -2328,7 +3211,7 @@ End Sub`,
     }
 
     // ==========================================
-    // 5. CHAPTER 4 SANDBOX & FLASHCARDS
+    // 5. CHAPTER 4 SANDBOX (WHERE + HAVING) & FLASHCARDS
     // ==========================================
     const initialEmployees = [
       { id: 1, name: 'Somchai', department: 'ROUTER', salary: 25000 },
@@ -2336,7 +3219,7 @@ End Sub`,
       { id: 3, name: 'Wichai', department: 'ROUTER', salary: 26000 },
       { id: 4, name: 'Napa', department: 'ROUTER', salary: 25000 },
       { id: 5, name: 'Kittipong', department: 'QA', salary: 25000 },
-      { id: 6, name: 'Malee', department: 'QA', salary: 25000 },
+      { id: 6, name: 'Malee', department: 'QA', salary: 22000 },
       { id: 7, name: 'Anan', department: 'MAINTENANCE', salary: 26000 },
       { id: 8, name: 'Prasert', department: 'MAINTENANCE', salary: 26000 },
       { id: 9, name: 'Chaiwat', department: 'MAINTENANCE', salary: 26000 },
@@ -2345,6 +3228,7 @@ End Sub`,
 
     function resetSimulator() {
       simEmployees = JSON.parse(JSON.stringify(initialEmployees));
+      document.getElementById('whereMinSalary').value = 0;
       document.getElementById('havingThreshold').value = 3;
       updateSimulator();
       showToast('รีเซ็ตข้อมูลตาราง employees เรียบร้อย');
@@ -2368,35 +3252,47 @@ End Sub`,
     }
 
     function updateSimulator() {
-      const threshold = parseInt(document.getElementById('havingThreshold').value, 10);
+      const minSalary = parseInt(document.getElementById('whereMinSalary').value, 10) || 0;
+      const threshold = parseInt(document.getElementById('havingThreshold').value, 10) || 1;
+      document.getElementById('whereSalVal').textContent = minSalary.toLocaleString();
       document.getElementById('thresholdVal').textContent = threshold;
       document.getElementById('thresholdBadge').textContent = threshold;
       document.getElementById('rawEmpCount').textContent = simEmployees.length;
 
-      document.getElementById('simRawTbody').innerHTML = simEmployees.map(emp => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-1.5 px-3 font-code text-xs text-slate-500">${emp.id}</td>
-          <td class="py-1.5 px-3 font-medium text-slate-800">${emp.name}</td>
-          <td class="py-1.5 px-3"><span class="text-xs font-code px-2 py-0.5 rounded bg-slate-100 text-slate-700">${emp.department}</span></td>
-          <td class="py-1.5 px-3 font-code text-xs text-right">${emp.salary.toLocaleString()}</td>
-          <td class="py-1.5 px-2 text-center"><button type="button" onclick="removeSimEmployee(${emp.id})" class="text-rose-500 hover:text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded hover:bg-rose-50">✕</button></td>
-        </tr>
-      `).join('');
+      document.getElementById('simRawTbody').innerHTML = simEmployees.map(emp => {
+        const excludedByWhere = emp.salary < minSalary;
+        return `
+          <tr class="${excludedByWhere ? 'opacity-40 bg-rose-50/40 line-through' : 'hover:bg-slate-50'}">
+            <td class="py-1.5 px-3 font-code text-xs text-slate-500">${emp.id}</td>
+            <td class="py-1.5 px-3 font-medium text-slate-800">${emp.name}</td>
+            <td class="py-1.5 px-3"><span class="text-xs font-code px-2 py-0.5 rounded bg-slate-100 text-slate-700">${emp.department}</span></td>
+            <td class="py-1.5 px-3 font-code text-xs text-right">${emp.salary.toLocaleString()}</td>
+            <td class="py-1.5 px-2 text-center"><button type="button" onclick="removeSimEmployee(${emp.id})" class="text-rose-500 hover:text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded hover:bg-rose-50">✕</button></td>
+          </tr>
+        `;
+      }).join('');
 
+      // Step 1: WHERE filter
+      const whereFiltered = simEmployees.filter(emp => emp.salary >= minSalary);
+
+      // Step 2: GROUP BY
       const groups = {};
-      simEmployees.forEach(emp => {
+      whereFiltered.forEach(emp => {
         if (!groups[emp.department]) groups[emp.department] = { department: emp.department, total_staff: 0, total_salary: 0 };
         groups[emp.department].total_staff += 1;
         groups[emp.department].total_salary += emp.salary;
       });
 
+      // Step 3: HAVING & ORDER BY
       const allGroups = Object.values(groups);
-      const passedGroups = allGroups.filter(g => g.total_staff >= threshold);
+      const passedGroups = allGroups
+        .filter(g => g.total_staff >= threshold)
+        .sort((a, b) => b.total_salary - a.total_salary);
       const excludedGroups = allGroups.filter(g => g.total_staff < threshold);
 
       document.getElementById('simResultStatus').textContent = `ผ่านเกณฑ์ ${passedGroups.length} จาก ${allGroups.length} แผนก`;
       document.getElementById('simResultTbody').innerHTML = passedGroups.length === 0
-        ? `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500 font-sans text-xs">ไม่มีแผนกใดที่มีพนักงานตั้งแต่ ${threshold} คนขึ้นไป</td></tr>`
+        ? `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500 font-sans text-xs">ไม่มีแผนกใดที่ผ่านเงื่อนไข WHERE และ HAVING ในขณะนี้</td></tr>`
         : passedGroups.map(g => `
           <tr class="bg-white">
             <td class="py-2.5 px-3 font-bold text-slate-900">${g.department}</td>
@@ -2405,9 +3301,11 @@ End Sub`,
           </tr>
         `).join('');
 
-      document.getElementById('simFilteredNote').innerHTML = excludedGroups.length > 0
-        ? `<strong>กลุ่มที่ถูก HAVING ตัดออก:</strong> ${excludedGroups.map(g => `${g.department} (${g.total_staff} คน)`).join(', ')} เนื่องจากมีจำนวนพนักงานน้อยกว่า ${threshold} คน`
-        : `<strong>ทุกแผนกผ่านเงื่อนไข:</strong> ไม่มีแผนกใดถูกตัดออกในเงื่อนไข <code>COUNT(*) &gt;= ${threshold}</code>`;
+      const cutByWhereCount = simEmployees.length - whereFiltered.length;
+      document.getElementById('simFilteredNote').innerHTML = `
+        <div><strong>1) ขั้นตอน WHERE:</strong> เหลือพนักงาน ${whereFiltered.length} คน (ตัดออก ${cutByWhereCount} คนที่เงินเดือนน้อยกว่า ${minSalary.toLocaleString()})</div>
+        <div class="mt-1"><strong>2) ขั้นตอน HAVING:</strong> ${excludedGroups.length > 0 ? `ตัดกลุ่ม ${excludedGroups.map(g => `${g.department} (${g.total_staff} คน)`).join(', ')} ออกเพราะมีน้อยกว่า ${threshold} คน` : `ไม่มีกลุ่มใดถูกตัดออกในเงื่อนไข COUNT(*) >= ${threshold}`}</div>
+      `;
     }
 
     let filteredFlashcards = [...vocabData];
@@ -2469,15 +3367,18 @@ End Sub`,
       renderVocabTable('บทที่ 3', 'ch3-vocab-tbody');
       renderChapter4Lines();
       updateSimulator();
+      selectJoinMode('inner');
       selectAccessWizard(0);
       renderVocabTable('บทที่ 5', 'ch5-vocab-tbody');
       renderFlashcard();
 
+      renderVbaSectionCards('workshop', 'workshop-cards');
       renderVbaSectionCards('connect', 'connect-cards');
       renderVbaSectionCards('query', 'query-cards');
       renderVbaSectionCards('crud', 'crud-cards');
       renderVbaSectionCards('params', 'params-cards');
       renderVbaSectionCards('addevent', 'addevent-cards');
+      renderVbaBasicsCards();
 
       openSuite('cover');
     });
