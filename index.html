@@ -255,6 +255,9 @@
             <button type="button" onclick="openSuite('vba', 'workshop')" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-sm transition flex items-center gap-2">
               <span>🚀</span> ชุดที่ 2: เวิร์กชอป VBA & MS Access (ทำตามทีละขั้น)
             </button>
+            <button type="button" onclick="openSuite('classroom', 'sql-lab')" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span>💻</span> ชุดที่ 3: ห้องเรียน & ทดสอบเขียนโค้ดจริง (Live Lab)
+            </button>
           </div>
         </div>
       </div>
@@ -338,6 +341,34 @@
           </button>
         </div>
       </div>
+
+      <!-- Suite 3 Banner Card: Interactive Coding Classroom -->
+      <div class="bg-gradient-to-r from-amber-50 via-white to-indigo-50 rounded-3xl border-2 border-amber-300 hover:border-amber-400 shadow-xs p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 transition">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 text-xs font-bold">ชุดที่ 3 • INTERACTIVE CODING CLASSROOM & SANDBOX</span>
+            <span class="text-xs font-semibold text-slate-600">พิมพ์โค้ดจริง • รันดูผลลัพธ์ทันที • แกะโค้ดทีละคำทีละบรรทัด</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">ห้องเรียนฝึกเขียนโค้ดและทดสอบรันจริง (SQL & VBA Live Editor + Code Anatomy)</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            ไม่ต้องสลับหน้าต่างไปมา! ฝึกเขียนโค้ดจริงในเบราว์เซอร์ได้ทันที ครบทั้ง <strong>ห้องทดลองเขียน SQL จริง</strong>, <strong>ห้องทดลองเขียน VBA เชื่อม MS Access</strong> และ <strong>ห้องอธิบายโค้ดเจาะลึกทีละคำ ทีละบรรทัด</strong> ว่าแต่ละคำและแต่ละบรรทัดใช้กับอะไรและเพื่ออะไร
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+          <button type="button" onclick="openSuite('classroom', 'sql-lab')" class="py-3 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+            <span>🗄️ เข้าห้องเขียน SQL จริง</span>
+          </button>
+          <button type="button" onclick="openSuite('classroom', 'vba-lab')" class="py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+            <span>⚡ เข้าห้องเขียน VBA + Access จริง</span>
+          </button>
+          <button type="button" onclick="openSuite('classroom', 'anatomy-lab')" class="py-3 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+            <span>🔬 เข้าห้องแกะโค้ดทีละคำ•ทีละบรรทัด</span>
+          </button>
+          <button type="button" onclick="openSuite('classroom', 'custom-lab')" class="py-3 px-5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+            <span>📥 วางโค้ด / อัปโหลดไฟล์วิเคราะห์เอง</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== ชุดที่ 1: คู่มือ SQL ==================== -->
@@ -351,7 +382,7 @@
           </div>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">SQL เป็นมาตรฐานกลาง — โครงสร้าง 4 หมวดหมู่คำสั่งหลัก</h2>
           <p class="text-slate-600 text-sm sm:text-base mb-5">
-            ทำความเข้าใจประโยคมาตรฐานของภาษา SQL พร้อมแยกแยะหมวดหมู่คำสั่งทั้ง 4 กลุ่ม (DDL, DML, DQL, DCL) เพื่อรู้ว่าคำสั่งไหนใช้ทำหน้าที่อะไรในระบบฐานข้อมูลจริง
+            ทำความเข้าใจประโยคมาตรฐานของภาษา SQL พร้อมแยกแยะหมวดหมู่คำสั่งทั้ง 4 กลุ่ม (DDL, DML, DQL, TCL) เพื่อรู้ว่าคำสั่งไหนใช้ทำหน้าที่อะไรในระบบฐานข้อมูลจริง
           </p>
 
           <div class="space-y-4">
@@ -994,7 +1025,7 @@
     <!-- ==================== ชุดที่ 2: VBA & MS ACCESS ==================== -->
     <section id="suite-vba" class="suite-view hidden space-y-6">
 
-      <!-- 0. STEP-BY-STEP HANDS-ON LAB (NEW DEEP PRACTICAL SECTION) -->
+      <!-- 0. STEP-BY-STEP HANDS-ON LAB -->
       <div id="vba-sec-workshop" class="vba-sec-panel space-y-6">
         <div class="bg-white rounded-2xl border-2 border-emerald-200 shadow-xs p-5 sm:p-6 space-y-5">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
@@ -1026,7 +1057,7 @@
             </div>
           </div>
 
-          <!-- 6 Practical Steps -->
+          <!-- 4 Practical Steps -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">ขั้นที่ 1 • เตรียมโฟลเดอร์และไฟล์ Access</span>
@@ -1231,6 +1262,328 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ==================== ชุดที่ 3: ห้องเรียน & ทดสอบเขียนโค้ดจริง ==================== -->
+    <section id="suite-classroom" class="suite-view hidden space-y-6">
+      <!-- Classroom Header & Room Switcher -->
+      <div class="bg-white rounded-3xl border-2 border-amber-300 shadow-xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-1.5">
+              💻 ชุดที่ 3 • ห้องเรียนฝึกเขียนโค้ดและทดสอบรันจริง (Interactive Coding Classroom)
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ลงมือพิมพ์โค้ดจริง กดรัน และดูผลลัพธ์บนฐานข้อมูลจำลองทันที</h2>
+          </div>
+          <button type="button" onclick="openSuite('cover')" class="self-start md:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition">
+            ← กลับหน้าปกหลัก
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="switchClassroomRoom('sql-lab')" data-room="sql-lab" class="room-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition flex items-center gap-2">
+            <span>🗄️</span> ห้องที่ 1: สอนเขียน & ทดสอบรัน SQL จริง
+          </button>
+          <button type="button" onclick="switchClassroomRoom('vba-lab')" data-room="vba-lab" class="room-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
+            <span>⚡</span> ห้องที่ 2: สอนเขียน & ทดสอบรัน VBA + MS Access จริง
+          </button>
+          <button type="button" onclick="switchClassroomRoom('anatomy-lab')" data-room="anatomy-lab" class="room-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
+            <span>🔬</span> ห้องที่ 3: อธิบายโค้ดเจาะลึกทีละคำ & ทีละบรรทัด
+          </button>
+          <button type="button" onclick="switchClassroomRoom('custom-lab')" data-room="custom-lab" class="room-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
+            <span>📥</span> ห้องที่ 4: วางโค้ด / อัปโหลดไฟล์วิเคราะห์เอง
+          </button>
+        </div>
+      </div>
+
+      <!-- ROOM 1: LIVE SQL PLAYGROUND -->
+      <div id="room-sql-lab" class="classroom-room space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Step-by-Step SQL Lessons -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 text-base">📚 บทเรียนฝึกเขียน SQL (7 โจทย์)</h3>
+              <button type="button" onclick="resetSqlLabDb()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">↺ รีเซ็ตตาราง</button>
+            </div>
+            <p class="text-xs text-slate-500">เลือกบทเรียนด้านล่างเพื่อโหลดโจทย์ คำอธิบายโครงสร้างโค้ด และตัวอย่างเริ่มต้นเข้าสู่ Editor</p>
+            <div id="sqlLessonList" class="space-y-2"></div>
+          </div>
+
+          <!-- Right: Live SQL Editor & Execution Output -->
+          <div class="lg:col-span-8 space-y-4">
+            <!-- Current Lesson Instruction Box -->
+            <div id="sqlLessonGuide" class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-2"></div>
+
+            <!-- Code Editor -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-sm">
+              <div class="px-4 py-2.5 bg-slate-800 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="text-xs font-code text-slate-300 ml-1">live_query.sql (พิมพ์แก้ไขโค้ดได้จริง)</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="loadSqlSolution()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-semibold transition">
+                    💡 ดูโค้ดเฉลย
+                  </button>
+                  <button type="button" onclick="copyCode(document.getElementById('sqlCodeInput').value)" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold transition">
+                    📋 คัดลอก
+                  </button>
+                  <button type="button" onclick="executeLiveSql()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs font-bold shadow-xs transition">
+                    ▶ รันคำสั่ง SQL
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="sqlCodeInput"
+                rows="7"
+                spellcheck="false"
+                class="w-full bg-slate-950 text-emerald-300 font-code text-xs sm:text-sm p-4 focus:outline-none leading-relaxed resize-y"
+                placeholder="พิมพ์คำสั่ง SQL ที่นี่ เช่น SELECT * FROM employees;"
+              ></textarea>
+            </div>
+
+            <!-- SQL Execution Output -->
+            <div class="bg-white rounded-2xl border-2 border-emerald-200 shadow-xs overflow-hidden">
+              <div class="px-4 py-2.5 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-950">🖥️ ผลลัพธ์จากการรันคำสั่ง (SQL Execution Result)</span>
+                <span id="sqlExecMeta" class="text-xs font-code text-emerald-700">พร้อมทำงาน</span>
+              </div>
+              <div id="sqlExecOutput" class="p-4 overflow-x-auto text-sm"></div>
+            </div>
+
+            <!-- Live Reference Tables Preview -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-800">🗄️ ข้อมูลปัจจุบันในฐานข้อมูลจำลอง (อัปเดตสดเมื่อคุณรัน INSERT / UPDATE / DELETE)</h4>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                  <div class="bg-slate-100 px-3 py-1.5 font-code font-bold text-slate-700 border-b border-slate-200">ตาราง: employees</div>
+                  <div id="liveEmployeesPreview" class="overflow-x-auto max-h-48"></div>
+                </div>
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                  <div class="bg-slate-100 px-3 py-1.5 font-code font-bold text-slate-700 border-b border-slate-200">ตาราง: departments</div>
+                  <div id="liveDepartmentsPreview" class="overflow-x-auto max-h-48"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 2: LIVE VBA + MS ACCESS PLAYGROUND -->
+      <div id="room-vba-lab" class="classroom-room hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Step-by-Step VBA Lessons -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 text-base">⚡ บทเรียนเขียน VBA + Access (4 บท)</h3>
+              <button type="button" onclick="resetVbaLabDb()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">↺ รีเซ็ต Access</button>
+            </div>
+            <p class="text-xs text-slate-500">ฝึกเขียนโค้ด VBA จริงทีละบท กดรันเพื่อดูการทำงานใน Immediate Window และข้อมูลในไฟล์ Database1.accdb จำลอง</p>
+            <div id="vbaLessonList" class="space-y-2"></div>
+          </div>
+
+          <!-- Right: Live VBA Editor & Simulator Output -->
+          <div class="lg:col-span-8 space-y-4">
+            <div id="vbaLessonGuide" class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-2"></div>
+
+            <!-- VBA Code Editor -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-sm">
+              <div class="px-4 py-2.5 bg-slate-800 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="text-xs font-code text-slate-300 ml-1">Module1.bas — Visual Basic Editor (VBE จำลอง)</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="loadVbaSolution()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-semibold transition">
+                    💡 ดูโค้ดเฉลยสมบูรณ์
+                  </button>
+                  <button type="button" onclick="copyCode(document.getElementById('vbaCodeInput').value)" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold transition">
+                    📋 คัดลอก
+                  </button>
+                  <button type="button" onclick="executeLiveVba()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs font-bold shadow-xs transition">
+                    ▶ F5 รันโค้ด VBA
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="vbaCodeInput"
+                rows="13"
+                spellcheck="false"
+                class="w-full bg-slate-950 text-sky-300 font-code text-xs sm:text-sm p-4 focus:outline-none leading-relaxed resize-y"
+                placeholder="เขียนโค้ด VBA ที่นี่..."
+              ></textarea>
+            </div>
+
+            <!-- Immediate Window + Code Inspector -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-slate-950 text-slate-100 rounded-2xl border border-slate-700 overflow-hidden">
+                <div class="px-3.5 py-2 bg-slate-800 border-b border-slate-700 text-xs font-code font-bold text-amber-300">
+                  🪟 Immediate Window (ผลลัพธ์ Debug.Print & MsgBox)
+                </div>
+                <pre id="vbaImmediateOutput" class="p-3.5 text-xs font-code whitespace-pre-wrap leading-relaxed text-emerald-300 min-h-[130px]">พร้อมรันโค้ด VBA กดปุ่ม "▶ F5 รันโค้ด VBA" ด้านบน...</pre>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                <div class="px-3.5 py-2 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-800">
+                  🔍 ผลการตรวจสอบโครงสร้างโค้ด (Code Checklist)
+                </div>
+                <div id="vbaChecklistOutput" class="p-3.5 text-xs space-y-1.5 text-slate-600 min-h-[130px]">
+                  กดรันโค้ดเพื่อให้ระบบตรวจความครบถ้วนของคำสั่งเชื่อมต่อ Access (ADODB, Open, SQL, Close)
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulated Access Database1.accdb Live State -->
+            <div class="bg-white rounded-2xl border border-emerald-200 shadow-xs p-4 space-y-3">
+              <div class="text-xs sm:text-sm font-bold text-emerald-950">🗄️ สถานะข้อมูลในไฟล์จำลอง <code class="bg-emerald-50 px-1.5 py-0.5 rounded">Database1.accdb</code> (ตาราง Employees & Events)</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                  <div class="bg-slate-100 px-3 py-1.5 font-code font-bold text-slate-700 border-b border-slate-200">ตาราง: Employees</div>
+                  <div id="vbaAccessEmpPreview" class="overflow-x-auto max-h-44"></div>
+                </div>
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                  <div class="bg-slate-100 px-3 py-1.5 font-code font-bold text-slate-700 border-b border-slate-200">ตาราง: Events</div>
+                  <div id="vbaAccessEventsPreview" class="overflow-x-auto max-h-44"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 3: LINE-BY-LINE & WORD-BY-WORD CODE ANATOMY ROOM -->
+      <div id="room-anatomy-lab" class="classroom-room hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Choose Sample Code to Dissect -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">🔬 เลือกโค้ดตัวอย่างมาแกะละเอียด</h3>
+              <p class="text-xs text-slate-500 mt-1">เลือกโค้ด SQL หรือ VBA ด้านล่าง เพื่อดูคำอธิบายแบบ <strong>ทีละบรรทัด</strong> และ <strong>แยกทีละคำ/คีย์เวิร์ด</strong> พร้อมเหตุผลว่าใช้กับอะไรและเพื่ออะไร</p>
+            </div>
+            <div id="anatomyCodeList" class="space-y-2"></div>
+          </div>
+
+          <!-- Right: Full Code + Line-by-Line + Word-by-Word Breakdown -->
+          <div class="lg:col-span-8 space-y-5">
+            <div id="anatomyHeaderCard" class="bg-amber-50/80 border border-amber-300 rounded-2xl p-4 sm:p-5 space-y-2"></div>
+
+            <!-- Full Code Preview -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-xs">
+              <div class="px-4 py-2.5 bg-slate-800 border-b border-slate-700 flex items-center justify-between gap-2">
+                <span id="anatomyFileTitle" class="text-xs font-code text-slate-200 font-bold">code_anatomy.sql</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="anatomySpeakBtn" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+                    🔊 อ่านภาพรวม
+                  </button>
+                  <button type="button" id="anatomyCopyBtn" class="px-3 py-1 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold transition">
+                    📋 คัดลอกโค้ด
+                  </button>
+                </div>
+              </div>
+              <pre id="anatomyFullCodePre" class="p-4 text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed"></pre>
+            </div>
+
+            <!-- Section A: Line-by-Line Deep Explanation -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">ส่วนที่ 1 • อธิบายทีละบรรทัด (Line-by-Line)</span>
+                  <h4 class="text-base sm:text-lg font-bold text-slate-900 mt-1">แต่ละบรรทัดทำหน้าที่อะไร ใช้กับอะไร และเพื่ออะไร</h4>
+                </div>
+              </div>
+              <div id="anatomyLinesContainer" class="space-y-3"></div>
+            </div>
+
+            <!-- Section B: Word-by-Word / Token-by-Token Breakdown -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+              <div class="border-b border-slate-200 pb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">ส่วนที่ 2 • แกะทีละคำ / คีย์เวิร์ด / สัญลักษณ์ (Word-by-Word)</span>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 mt-1">เจาะลึกความหมายของแต่ละคำในโค้ด คำอ่านไทย และจุดที่นำไปใช้</h4>
+              </div>
+              <div id="anatomyWordsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 4: CUSTOM PASTE & FILE UPLOAD CODE ANALYZER -->
+      <div id="room-custom-lab" class="classroom-room hidden space-y-6">
+        <div class="bg-white rounded-2xl border-2 border-rose-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-rose-100 text-rose-900 text-xs font-bold">
+                📥 ห้องที่ 4 • Custom Paste & File Upload Deep Code Analyzer
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">วางโค้ดเองหรืออัปโหลดไฟล์ แล้ววิเคราะห์เจาะลึกทีละคำและทีละบรรทัด</h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                คัดลอกโค้ดมาวางในช่องด้านล่าง หรือเลือกไฟล์จากเครื่อง (รองรับ <code>.sql</code>, <code>.bas</code>, <code>.vba</code>, <code>.cls</code>, <code>.txt</code>, <code>.js</code>, <code>.py</code>, <code>.html</code>, <code>.css</code>, <code>.json</code>, <code>.md</code>) แล้วกด <strong>"🔬 วิเคราะห์โค้ดทีละคำ•ทีละบรรทัด"</strong>
+              </p>
+            </div>
+
+            <!-- File Upload & Quick Presets -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                <span>📂 อัปโหลดไฟล์โค้ด</span>
+                <input type="file" id="customCodeFileInput" accept=".sql,.bas,.vba,.cls,.txt,.js,.ts,.py,.html,.css,.json,.csv,.md,.log" onchange="handleCustomCodeFileUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="loadCustomSample('sql')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition">
+                ตัวอย่าง SQL
+              </button>
+              <button type="button" onclick="loadCustomSample('vba')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition">
+                ตัวอย่าง VBA
+              </button>
+              <button type="button" onclick="clearCustomCodeLab()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition">
+                ✕ ล้างช่องวาง
+              </button>
+            </div>
+          </div>
+
+          <!-- Uploaded File Info Banner -->
+          <div id="customFileMetaBar" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950">
+            <div>
+              📄 ไฟล์ที่อัปโหลด: <strong id="customUploadedFileName">-</strong>
+              <span class="text-indigo-700 ml-2">(ขนาด: <span id="customUploadedFileSize">0</span> ไบต์)</span>
+            </div>
+            <span class="font-semibold text-indigo-700">โหลดเนื้อหาไฟล์เข้าสู่กล่องวางโค้ดเรียบร้อยแล้ว</span>
+          </div>
+
+          <!-- Paste / Edit Box -->
+          <div class="bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-xs">
+            <div class="px-4 py-2.5 bg-slate-800 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span id="customEditorLabel" class="text-xs font-code text-slate-300 ml-1">custom_paste_or_upload.code</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="copyCode(document.getElementById('customCodeInput').value)" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold transition">
+                  📋 คัดลอกโค้ด
+                </button>
+                <button type="button" onclick="analyzeCustomCode()" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs font-bold shadow-xs transition">
+                  🔬 วิเคราะห์โค้ดทีละคำ•ทีละบรรทัด
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="customCodeInput"
+              rows="9"
+              spellcheck="false"
+              class="w-full bg-slate-950 text-amber-200 font-code text-xs sm:text-sm p-4 focus:outline-none leading-relaxed resize-y"
+              placeholder="วางโค้ดที่คัดลอกมาที่นี่ หรือกดปุ่ม '📂 อัปโหลดไฟล์โค้ด' ด้านบน..."
+            ></textarea>
+          </div>
+
+          <!-- Analysis Results Container -->
+          <div id="customAnalysisResults" class="space-y-5"></div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -2517,6 +2870,10 @@ End Sub`,
         titleEl.textContent = 'คู่มือเชื่อมต่อ VBA กับ MS Access (ฉบับลงมือปฏิบัติจริง)';
         subEl.textContent = 'ชุดที่ 2 • เวิร์กชอป 6 ขั้น • Connect • Query ลง Excel • Transaction • Parameterized';
         switchVbaSection(subTarget || 'workshop', false);
+      } else if (suiteName === 'classroom') {
+        titleEl.textContent = 'ห้องเรียนฝึกเขียนโค้ดและทดสอบรันจริง (SQL & VBA Live Lab)';
+        subEl.textContent = 'ชุดที่ 3 • พิมพ์โค้ดจริง กดรันดูผลลัพธ์ทันที พร้อมโจทย์ฝึกและเฉลยทีละขั้น';
+        switchClassroomRoom(subTarget || 'sql-lab', false);
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3072,22 +3429,22 @@ End Sub`,
               </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">คืออะไร:</span> ${item.breakdown.whatIsIt}</div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">ทำอะไร:</span> ${item.breakdown.whatItDoes}</div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">ที่ไหน:</span> ${item.breakdown.where}</div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2"><span class="font-bold text-indigo-950">กับอะไร:</span> ${item.breakdown.withWhat}</div>
+              <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span class="font-bold text-indigo-800">1. คืออะไร:</span> ${item.breakdown.whatIsIt}</div>
+              <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span class="font-bold text-emerald-800">2. ทำอะไร:</span> ${item.breakdown.whatItDoes}</div>
+              <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span class="font-bold text-amber-800">3. ที่ไหน:</span> ${item.breakdown.where}</div>
+              <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><span class="font-bold text-rose-800">4. กับอะไร:</span> ${item.breakdown.withWhat}</div>
             </div>
           </div>
         </div>
       `;
     }
 
-    let activeVbaBasicsCat = 'all';
+    let selectedVbaBasicCategory = 'all';
     function filterVbaBasics(cat) {
-      activeVbaBasicsCat = cat;
+      selectedVbaBasicCategory = cat;
       document.querySelectorAll('.vba-cat-btn').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-vba-cat') === cat;
-        btn.className = isCurrent
+        const isTarget = btn.getAttribute('data-vba-cat') === cat;
+        btn.className = isTarget
           ? 'vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs transition'
           : 'vba-cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       });
@@ -3096,134 +3453,27 @@ End Sub`,
 
     function renderVbaBasicsCards() {
       const container = document.getElementById('vba-basics-cards');
-      if (!container) return;
-      const list = activeVbaBasicsCat === 'all'
+      const filtered = selectedVbaBasicCategory === 'all'
         ? vbaBasicsConcepts
-        : vbaBasicsConcepts.filter(c => c.category === activeVbaBasicsCat);
-      container.innerHTML = list.map(item => buildVbaCardHtml(item)).join('');
-    }
-
-    function handleGlobalSearch(query) {
-      const q = query.trim().toLowerCase();
-      const searchSection = document.getElementById('searchResultsSection');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      const listEl = document.getElementById('searchResultsList');
-
-      if (!q) {
-        searchSection.classList.add('hidden');
-        clearBtn.classList.add('hidden');
-        return;
-      }
-
-      clearBtn.classList.remove('hidden');
-      searchSection.classList.remove('hidden');
-
-      const sqlMatches = vocabData
-        .filter(item =>
-          item.term.toLowerCase().includes(q) ||
-          item.phonetic.toLowerCase().includes(q) ||
-          item.meaning.toLowerCase().includes(q) ||
-          item.chapter.toLowerCase().includes(q)
-        )
-        .map(item => ({
-          badge: `SQL • ${item.chapter}`,
-          title: item.term,
-          phonetic: item.phonetic,
-          desc: item.meaning,
-          speak: item.speakThai || item.phonetic,
-          action: () => openSuite('sql', item.chapter.replace('บทที่ ', 'ch'))
-        }));
-
-      const vbaMatches = [];
-      Object.entries(vbaSectionsData).forEach(([secKey, list]) => {
-        list.forEach(item => {
-          if (
-            item.title.toLowerCase().includes(q) ||
-            item.desc.toLowerCase().includes(q) ||
-            item.phonetic.toLowerCase().includes(q) ||
-            item.code.toLowerCase().includes(q)
-          ) {
-            vbaMatches.push({
-              badge: `VBA • ${secKey.toUpperCase()}`,
-              title: item.title,
-              phonetic: item.phonetic,
-              desc: item.desc,
-              speak: item.phonetic,
-              action: () => openSuite('vba', secKey)
-            });
-          }
-        });
-      });
-
-      vbaBasicsConcepts.forEach(item => {
-        if (
-          item.title.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.phonetic.toLowerCase().includes(q) ||
-          item.code.toLowerCase().includes(q) ||
-          (item.detailedNote && item.detailedNote.toLowerCase().includes(q))
-        ) {
-          vbaMatches.push({
-            badge: `VBA พื้นฐาน • ${item.categoryLabel}`,
-            title: item.title,
-            phonetic: item.phonetic,
-            desc: item.desc,
-            speak: item.phonetic,
-            action: () => {
-              openSuite('vba', 'basics');
-              filterVbaBasics(item.category);
-            }
-          });
-        }
-      });
-
-      const allMatches = [...sqlMatches, ...vbaMatches];
-      document.getElementById('searchCount').textContent = allMatches.length;
-
-      if (allMatches.length === 0) {
-        listEl.innerHTML = `<div class="col-span-full text-center py-6 text-slate-500 text-sm">ไม่พบรายการที่ตรงกับ "${query}"</div>`;
-        return;
-      }
-
-      listEl.innerHTML = allMatches.map((m, idx) => `
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 mb-1 flex-wrap">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700">${m.badge}</span>
-              <code class="font-bold text-slate-900 text-sm break-words">${m.title}</code>
-            </div>
-            <p class="text-xs font-semibold text-indigo-700 truncate">🗣️ ${m.phonetic}</p>
-            <p class="text-xs text-slate-600 mt-0.5 line-clamp-2">${m.desc}</p>
-            <button type="button" onclick="window.__searchJump[${idx}]()" class="mt-2 text-xs font-bold text-indigo-600 hover:underline">ไปยังหัวข้อนี้ →</button>
-          </div>
-          <button type="button" onclick="speakThai('${m.speak.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
-            🔊 ชายไทย
-          </button>
-        </div>
-      `).join('');
-
-      window.__searchJump = allMatches.map(m => m.action);
-    }
-
-    function clearSearch() {
-      document.getElementById('globalSearch').value = '';
-      handleGlobalSearch('');
+        : vbaBasicsConcepts.filter(c => c.category === selectedVbaBasicCategory);
+      container.innerHTML = filtered.map(item => buildVbaCardHtml(item)).join('');
     }
 
     // ==========================================
-    // 5. CHAPTER 4 SANDBOX (WHERE + HAVING) & FLASHCARDS
+    // 5. CHAPTER 4 SANDBOX SIMULATOR (WHERE + HAVING)
     // ==========================================
     const initialEmployees = [
       { id: 1, name: 'Somchai', department: 'ROUTER', salary: 25000 },
       { id: 2, name: 'Suda', department: 'ROUTER', salary: 24000 },
       { id: 3, name: 'Wichai', department: 'ROUTER', salary: 26000 },
       { id: 4, name: 'Napa', department: 'ROUTER', salary: 25000 },
-      { id: 5, name: 'Kittipong', department: 'QA', salary: 25000 },
-      { id: 6, name: 'Malee', department: 'QA', salary: 22000 },
-      { id: 7, name: 'Anan', department: 'MAINTENANCE', salary: 26000 },
-      { id: 8, name: 'Prasert', department: 'MAINTENANCE', salary: 26000 },
-      { id: 9, name: 'Chaiwat', department: 'MAINTENANCE', salary: 26000 },
+      { id: 5, name: 'Malee', department: 'QA', salary: 23500 },
+      { id: 6, name: 'Kittisak', department: 'QA', salary: 24500 },
+      { id: 7, name: 'Pranee', department: 'QA', salary: 22000 },
+      { id: 8, name: 'Anan', department: 'MAINTENANCE', salary: 18000 },
+      { id: 9, name: 'Boonmee', department: 'MAINTENANCE', salary: 17000 }
     ];
+
     let simEmployees = JSON.parse(JSON.stringify(initialEmployees));
 
     function resetSimulator() {
@@ -3231,19 +3481,23 @@ End Sub`,
       document.getElementById('whereMinSalary').value = 0;
       document.getElementById('havingThreshold').value = 3;
       updateSimulator();
-      showToast('รีเซ็ตข้อมูลตาราง employees เรียบร้อย');
+      showToast('รีเซ็ตข้อมูลตาราง employees เรียบร้อยแล้ว');
     }
 
     function addSimEmployee() {
       const nameInput = document.getElementById('simName');
-      const dept = document.getElementById('simDept').value;
-      const salary = parseInt(document.getElementById('simSalary').value, 10) || 20000;
+      const deptSelect = document.getElementById('simDept');
+      const salaryInput = document.getElementById('simSalary');
+
       const name = nameInput.value.trim() || `Staff_${simEmployees.length + 1}`;
+      const department = deptSelect.value;
+      const salary = Math.max(0, Number(salaryInput.value) || 20000);
       const nextId = simEmployees.length > 0 ? Math.max(...simEmployees.map(e => e.id)) + 1 : 1;
-      simEmployees.push({ id: nextId, name, department: dept, salary });
+
+      simEmployees.push({ id: nextId, name, department, salary });
       nameInput.value = '';
       updateSimulator();
-      showToast(`เพิ่มพนักงาน ${name} (${dept}) แล้ว`);
+      showToast(`เพิ่มพนักงาน ${name} (${department}) แล้ว`);
     }
 
     function removeSimEmployee(id) {
@@ -3252,114 +3506,230 @@ End Sub`,
     }
 
     function updateSimulator() {
-      const minSalary = parseInt(document.getElementById('whereMinSalary').value, 10) || 0;
-      const threshold = parseInt(document.getElementById('havingThreshold').value, 10) || 1;
-      document.getElementById('whereSalVal').textContent = minSalary.toLocaleString();
+      const minSal = Number(document.getElementById('whereMinSalary').value);
+      const threshold = Number(document.getElementById('havingThreshold').value);
+
+      document.getElementById('whereSalVal').textContent = minSal.toLocaleString();
       document.getElementById('thresholdVal').textContent = threshold;
       document.getElementById('thresholdBadge').textContent = threshold;
       document.getElementById('rawEmpCount').textContent = simEmployees.length;
 
-      document.getElementById('simRawTbody').innerHTML = simEmployees.map(emp => {
-        const excludedByWhere = emp.salary < minSalary;
+      // Step 1: WHERE filter on raw rows
+      const passedWhereRows = simEmployees.filter(emp => emp.salary >= minSal);
+
+      const rawTbody = document.getElementById('simRawTbody');
+      rawTbody.innerHTML = simEmployees.map(emp => {
+        const isCut = emp.salary < minSal;
         return `
-          <tr class="${excludedByWhere ? 'opacity-40 bg-rose-50/40 line-through' : 'hover:bg-slate-50'}">
+          <tr class="hover:bg-slate-50 ${isCut ? 'opacity-40 line-through bg-rose-50/40' : ''}">
             <td class="py-1.5 px-3 font-code text-xs text-slate-500">${emp.id}</td>
             <td class="py-1.5 px-3 font-medium text-slate-800">${emp.name}</td>
-            <td class="py-1.5 px-3"><span class="text-xs font-code px-2 py-0.5 rounded bg-slate-100 text-slate-700">${emp.department}</span></td>
+            <td class="py-1.5 px-3">
+              <span class="px-2 py-0.5 rounded-md text-xs font-code font-semibold ${
+                emp.department === 'ROUTER' ? 'bg-indigo-100 text-indigo-800' :
+                emp.department === 'QA' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'
+              }">${emp.department}</span>
+            </td>
             <td class="py-1.5 px-3 font-code text-xs text-right">${emp.salary.toLocaleString()}</td>
-            <td class="py-1.5 px-2 text-center"><button type="button" onclick="removeSimEmployee(${emp.id})" class="text-rose-500 hover:text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded hover:bg-rose-50">✕</button></td>
+            <td class="py-1.5 px-2 text-center">
+              <button type="button" onclick="removeSimEmployee(${emp.id})" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-1.5 py-0.5 rounded" title="ลบแถวนี้">✕</button>
+            </td>
           </tr>
         `;
       }).join('');
 
-      // Step 1: WHERE filter
-      const whereFiltered = simEmployees.filter(emp => emp.salary >= minSalary);
-
-      // Step 2: GROUP BY
+      // Step 2: GROUP BY department
       const groups = {};
-      whereFiltered.forEach(emp => {
-        if (!groups[emp.department]) groups[emp.department] = { department: emp.department, total_staff: 0, total_salary: 0 };
+      passedWhereRows.forEach(emp => {
+        if (!groups[emp.department]) {
+          groups[emp.department] = { department: emp.department, total_staff: 0, total_salary: 0 };
+        }
         groups[emp.department].total_staff += 1;
         groups[emp.department].total_salary += emp.salary;
       });
 
-      // Step 3: HAVING & ORDER BY
       const allGroups = Object.values(groups);
+      // Step 3: HAVING + Step 4: ORDER BY
       const passedGroups = allGroups
         .filter(g => g.total_staff >= threshold)
         .sort((a, b) => b.total_salary - a.total_salary);
-      const excludedGroups = allGroups.filter(g => g.total_staff < threshold);
+      const filteredOutGroups = allGroups.filter(g => g.total_staff < threshold);
 
-      document.getElementById('simResultStatus').textContent = `ผ่านเกณฑ์ ${passedGroups.length} จาก ${allGroups.length} แผนก`;
-      document.getElementById('simResultTbody').innerHTML = passedGroups.length === 0
-        ? `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500 font-sans text-xs">ไม่มีแผนกใดที่ผ่านเงื่อนไข WHERE และ HAVING ในขณะนี้</td></tr>`
-        : passedGroups.map(g => `
-          <tr class="bg-white">
+      document.getElementById('simResultStatus').textContent = `ผ่านเกณฑ์ ${passedGroups.length} แผนก`;
+
+      const resTbody = document.getElementById('simResultTbody');
+      if (passedGroups.length === 0) {
+        resTbody.innerHTML = `<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500 font-sans text-sm">ไม่มีแผนกใดผ่านเงื่อนไข WHERE และ HAVING นี้</td></tr>`;
+      } else {
+        resTbody.innerHTML = passedGroups.map(g => `
+          <tr class="hover:bg-emerald-50/60">
             <td class="py-2.5 px-3 font-bold text-slate-900">${g.department}</td>
-            <td class="py-2.5 px-3 text-right font-bold text-emerald-700">${g.total_staff}</td>
-            <td class="py-2.5 px-3 text-right text-slate-800">${g.total_salary.toLocaleString()}</td>
+            <td class="py-2.5 px-3 text-right text-indigo-700 font-bold">${g.total_staff}</td>
+            <td class="py-2.5 px-3 text-right text-emerald-700 font-bold">${g.total_salary.toLocaleString()}</td>
           </tr>
         `).join('');
+      }
 
-      const cutByWhereCount = simEmployees.length - whereFiltered.length;
-      document.getElementById('simFilteredNote').innerHTML = `
-        <div><strong>1) ขั้นตอน WHERE:</strong> เหลือพนักงาน ${whereFiltered.length} คน (ตัดออก ${cutByWhereCount} คนที่เงินเดือนน้อยกว่า ${minSalary.toLocaleString()})</div>
-        <div class="mt-1"><strong>2) ขั้นตอน HAVING:</strong> ${excludedGroups.length > 0 ? `ตัดกลุ่ม ${excludedGroups.map(g => `${g.department} (${g.total_staff} คน)`).join(', ')} ออกเพราะมีน้อยกว่า ${threshold} คน` : `ไม่มีกลุ่มใดถูกตัดออกในเงื่อนไข COUNT(*) >= ${threshold}`}</div>
+      const noteEl = document.getElementById('simFilteredNote');
+      const cutRowsCount = simEmployees.length - passedWhereRows.length;
+      noteEl.innerHTML = `
+        <div>1️⃣ <strong>ขั้นตอน WHERE:</strong> คัดแถวดิบที่ <code>salary &gt;= ${minSal.toLocaleString()}</code> เหลือ ${passedWhereRows.length} แถว (ตัดออก ${cutRowsCount} แถว)</div>
+        <div class="mt-1">2️⃣ <strong>ขั้นตอน HAVING:</strong> ${
+          filteredOutGroups.length === 0
+            ? `ทุกแผนกที่เหลือมีจำนวนตั้งแต่ ${threshold} คนขึ้นไป จึงแสดงผลครบทั้งหมด`
+            : `ตัดกลุ่ม ${filteredOutGroups.map(g => `<strong>${g.department}</strong> (${g.total_staff} คน)`).join(', ')} ออก เพราะน้อยกว่า ${threshold} คน`
+        }</div>
       `;
     }
 
-    let filteredFlashcards = [...vocabData];
-    let currentCardIndex = 0;
-    let isFlipped = false;
+    // ==========================================
+    // 6. FLASHCARDS & GLOBAL SEARCH
+    // ==========================================
+    let filteredCards = [...vocabData];
+    let currentCardIdx = 0;
+    let isCardFlipped = false;
 
     function filterFlashcards() {
       const cat = document.getElementById('fcCategory').value;
-      filteredFlashcards = cat === 'all' ? [...vocabData] : vocabData.filter(v => v.chapter === cat);
-      currentCardIndex = 0;
-      isFlipped = false;
+      filteredCards = cat === 'all' ? [...vocabData] : vocabData.filter(v => v.chapter === cat);
+      currentCardIdx = 0;
+      isCardFlipped = false;
       renderFlashcard();
     }
 
     function shuffleFlashcards() {
-      for (let i = filteredFlashcards.length - 1; i > 0; i--) {
+      for (let i = filteredCards.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [filteredFlashcards[i], filteredFlashcards[j]] = [filteredFlashcards[j], filteredFlashcards[i]];
+        [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
       }
-      currentCardIndex = 0;
-      isFlipped = false;
+      currentCardIdx = 0;
+      isCardFlipped = false;
       renderFlashcard();
-      showToast('สลับลำดับการ์ดคำศัพท์แล้ว', '🔀');
+      showToast('สลับลำดับการ์ดเรียบร้อยแล้ว');
+    }
+
+    function flipCard() {
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById('flashcardInner');
+      if (isCardFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+    }
+
+    function prevCard() {
+      if (filteredCards.length === 0) return;
+      currentCardIdx = (currentCardIdx - 1 + filteredCards.length) % filteredCards.length;
+      isCardFlipped = false;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      if (filteredCards.length === 0) return;
+      currentCardIdx = (currentCardIdx + 1) % filteredCards.length;
+      isCardFlipped = false;
+      renderFlashcard();
+    }
+
+    function speakCurrentCard() {
+      const card = filteredCards[currentCardIdx];
+      if (card) speakThai(card.speakThai);
     }
 
     function renderFlashcard() {
-      if (!filteredFlashcards.length) return;
-      const card = filteredFlashcards[currentCardIndex];
+      if (filteredCards.length === 0) return;
+      const card = filteredCards[currentCardIdx];
       const inner = document.getElementById('flashcardInner');
-      if (isFlipped) inner.classList.add('rotate-y-180');
-      else inner.classList.remove('rotate-y-180');
-
+      inner.classList.remove('rotate-y-180');
       document.getElementById('fcFrontBadge').textContent = card.chapter;
       document.getElementById('fcFrontWord').textContent = card.term;
       document.getElementById('fcBackPhonetic').textContent = card.phonetic;
       document.getElementById('fcBackMeaning').textContent = card.meaning;
-      document.getElementById('fcCurrentIdx').textContent = currentCardIndex + 1;
-      document.getElementById('fcTotalCount').textContent = filteredFlashcards.length;
-      document.getElementById('fcProgressBar').style.width = `${((currentCardIndex + 1) / filteredFlashcards.length) * 100}%`;
+      document.getElementById('fcCurrentIdx').textContent = currentCardIdx + 1;
+      document.getElementById('fcTotalCount').textContent = filteredCards.length;
+      const pct = ((currentCardIdx + 1) / filteredCards.length) * 100;
+      document.getElementById('fcProgressBar').style.width = `${pct}%`;
     }
 
-    function flipCard() { isFlipped = !isFlipped; renderFlashcard(); }
-    function nextCard() { isFlipped = false; currentCardIndex = (currentCardIndex + 1) % filteredFlashcards.length; renderFlashcard(); }
-    function prevCard() { isFlipped = false; currentCardIndex = (currentCardIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length; renderFlashcard(); }
-    function speakCurrentCard() { const card = filteredFlashcards[currentCardIndex]; if (card) speakThai(card.speakThai || card.phonetic); }
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const resultsSection = document.getElementById('searchResultsSection');
+      const resultsList = document.getElementById('searchResultsList');
+
+      if (!q) {
+        clearBtn.classList.add('hidden');
+        resultsSection.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      resultsSection.classList.remove('hidden');
+
+      const allSearchable = [
+        ...vocabData.map(v => ({
+          suite: 'sql',
+          badge: `ชุดที่ 1 • ${v.chapter}`,
+          title: v.term,
+          phonetic: v.phonetic,
+          speakThai: v.speakThai,
+          meaning: v.meaning
+        })),
+        ...Object.entries(vbaSectionsData).flatMap(([sec, items]) => items.map(it => ({
+          suite: 'vba',
+          badge: `ชุดที่ 2 • VBA (${sec.toUpperCase()})`,
+          title: it.title,
+          phonetic: it.phonetic,
+          speakThai: it.phonetic,
+          meaning: it.desc
+        }))),
+        ...vbaBasicsConcepts.map(c => ({
+          suite: 'vba',
+          badge: `ชุดที่ 2 • พื้นฐาน (${c.categoryLabel})`,
+          title: c.title,
+          phonetic: c.phonetic,
+          speakThai: c.phonetic,
+          meaning: c.desc
+        }))
+      ];
+
+      const matches = allSearchable.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        item.phonetic.toLowerCase().includes(q) ||
+        item.meaning.toLowerCase().includes(q) ||
+        item.badge.toLowerCase().includes(q)
+      );
+
+      document.getElementById('searchCount').textContent = matches.length;
+
+      if (matches.length === 0) {
+        resultsList.innerHTML = `<div class="col-span-full text-center py-6 text-slate-500 text-sm">ไม่พบคำที่ตรงกับ "${query}" ลองค้นหาด้วยคำว่า SELECT, JOIN, CREATE TABLE, ADODB, Transaction, addEvent หรือ Null</div>`;
+        return;
+      }
+
+      resultsList.innerHTML = matches.map(m => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${m.suite === 'sql' ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-800'}">${m.badge}</span>
+            <div class="font-code font-bold text-slate-900 text-sm">${m.title}</div>
+            <div class="text-xs font-semibold text-indigo-700">🗣️ ${m.phonetic}</div>
+            <div class="text-xs text-slate-600">${m.meaning}</div>
+          </div>
+          <button type="button" onclick="speakThai('${m.speakThai.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+            🔊 ชายไทย
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function clearSearch() {
+      document.getElementById('globalSearch').value = '';
+      handleGlobalSearch('');
+    }
 
     // ==========================================
-    // 6. INITIALIZATION ON LOAD
+    // 7. INITIALIZE ON PAGE LOAD
     // ==========================================
-    window.addEventListener('DOMContentLoaded', () => {
-      populateThaiVoices();
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.addEventListener('voiceschanged', populateThaiVoices);
-      }
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render Suite 1 (SQL)
       renderVocabTable('บทที่ 1', 'ch1-vocab-tbody');
       renderDialectCards();
       renderVocabTable('บทที่ 2', 'ch2-vocab-tbody');
@@ -3372,6 +3742,7 @@ End Sub`,
       renderVocabTable('บทที่ 5', 'ch5-vocab-tbody');
       renderFlashcard();
 
+      // Render Suite 2 (VBA & MS Access)
       renderVbaSectionCards('workshop', 'workshop-cards');
       renderVbaSectionCards('connect', 'connect-cards');
       renderVbaSectionCards('query', 'query-cards');
@@ -3380,8 +3751,1741 @@ End Sub`,
       renderVbaSectionCards('addevent', 'addevent-cards');
       renderVbaBasicsCards();
 
+      // Initialize Thai Male Speech Synthesis
+      populateThaiVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateThaiVoices;
+      }
+
+      // Open Cover Hub first
       openSuite('cover');
+      initCodingClassroom();
+      initCodeAnatomyRoom();
+      initCustomCodeAnalyzer();
     });
+
+    // ==========================================
+    // 8. SUITE 3: INTERACTIVE LIVE CODING CLASSROOM
+    // ==========================================
+    const sqlLessons = [
+      {
+        id: 0,
+        badge: 'บทที่ 1 • พื้นฐาน SELECT & WHERE',
+        title: 'ดึงรายชื่อพนักงานแผนก ROUTER เงินเดือน >= 25,000',
+        goal: 'เขียนคำสั่ง SELECT เลือกคอลัมน์ id, name, department, salary จากตาราง employees โดยกรองเฉพาะแผนก ROUTER และเงินเดือนตั้งแต่ 25,000 ขึ้นไป เรียงเงินเดือนจากมากไปน้อย',
+        syntaxHint: 'โครงสร้าง: SELECT คอลัมน์ FROM ตาราง WHERE เงื่อนไข ORDER BY คอลัมน์ DESC;',
+        syntaxBreakdown: {
+          whatIsIt: 'คำสั่งดึงและคัดกรองข้อมูลแบบมีเงื่อนไข (DQL) พร้อมจัดเรียงลำดับผลลัพธ์',
+          whatItDoes: 'เลือกคอลัมน์ที่ต้องการจากตาราง employees กรองเฉพาะแถวที่ตรงเงื่อนไข และเรียงลำดับจากมากไปน้อย',
+          where: 'ที่ตาราง employees',
+          withWhat: 'กับคำสั่ง SELECT, FROM, WHERE (AND, >=) และ ORDER BY ... DESC'
+        },
+        starter: `SELECT id, name, department, salary\nFROM employees\nWHERE department = 'ROUTER'\n  AND salary >= 25000\nORDER BY salary DESC;`,
+        solution: `SELECT id, name, department, salary\nFROM employees\nWHERE department = 'ROUTER'\n  AND salary >= 25000\nORDER BY salary DESC;`
+      },
+      {
+        id: 1,
+        badge: 'บทที่ 2 • ค้นหาบางส่วนด้วย LIKE',
+        title: 'ค้นหาพนักงานที่ชื่อขึ้นต้นด้วยตัว S',
+        goal: 'ลองใช้ตัวดำเนินการ LIKE \'S%\' เพื่อค้นหาพนักงานทุกคนที่ชื่อขึ้นต้นด้วยตัวอักษร S (เช่น Somchai, Suda)',
+        syntaxHint: 'โครงสร้าง: SELECT * FROM employees WHERE name LIKE \'S%\';',
+        syntaxBreakdown: {
+          whatIsIt: 'การค้นหาข้อความแบบยืดหยุ่น (Pattern Matching) ด้วยตัวดำเนินการ LIKE ร่วมกับ Wildcard %',
+          whatItDoes: 'ตรวจสอบค่าในคอลัมน์ name ว่าขึ้นต้นด้วยตัวอักษร S แล้วตามด้วยตัวอักษรใด ๆ กี่ตัวก็ได้ (%)',
+          where: 'ที่คอลัมน์ name ในตาราง employees',
+          withWhat: 'กับคำสั่ง WHERE name LIKE \'S%\' (หากใช้ \'%S%\' คือมี S อยู่ตรงไหนก็ได้)'
+        },
+        starter: `SELECT id, name, department, salary\nFROM employees\nWHERE name LIKE 'S%';`,
+        solution: `SELECT id, name, department, salary\nFROM employees\nWHERE name LIKE 'S%';`
+      },
+      {
+        id: 2,
+        badge: 'บทที่ 3 • สรุปยอด GROUP BY & HAVING',
+        title: 'สรุปจำนวนคนและเงินเดือนรวมแยกตามแผนก',
+        goal: 'จัดกลุ่มพนักงานตามแผนกด้วย GROUP BY department นับจำนวนพนักงาน (COUNT(*)) และรวมเงินเดือน (SUM(salary)) โดยแสดงเฉพาะแผนกที่มีพนักงานตั้งแต่ 3 คนขึ้นไป',
+        syntaxHint: 'โครงสร้าง: SELECT department, COUNT(*) AS total_staff, SUM(salary) AS total_salary FROM employees GROUP BY department HAVING COUNT(*) >= 3;',
+        syntaxBreakdown: {
+          whatIsIt: 'คำสั่งสรุปข้อมูลระดับกลุ่ม (Aggregate Query) ที่ใช้ GROUP BY จับกลุ่ม และ HAVING กรองกลุ่มหลังคำนวณ',
+          whatItDoes: 'ยุบแถวตามชื่อแผนก นับจำนวนคนและบวกเงินเดือนรวม แล้วคัดเอาเฉพาะกลุ่มที่มีจำนวน >= 3 คน',
+          where: 'ที่ตาราง employees โดยจัดกลุ่มตามคอลัมน์ department',
+          withWhat: 'กับฟังก์ชัน COUNT(*), SUM(salary), ชื่อเล่น AS, GROUP BY และ HAVING COUNT(*) >= 3'
+        },
+        starter: `SELECT department, COUNT(*) AS total_staff, SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 3\nORDER BY total_salary DESC;`,
+        solution: `SELECT department, COUNT(*) AS total_staff, SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 3\nORDER BY total_salary DESC;`
+      },
+      {
+        id: 3,
+        badge: 'บทที่ 4 • เชื่อม 2 ตารางด้วย INNER JOIN',
+        title: 'เชื่อมตาราง employees กับ departments',
+        goal: 'ใช้ INNER JOIN เชื่อมตาราง employees (e) เข้ากับ departments (d) ผ่าน e.department = d.dept_code เพื่อดึงชื่อเต็มของแผนก (dept_name) และชื่อผู้จัดการ (manager_name) มาแสดงคู่กับชื่อพนักงาน',
+        syntaxHint: 'โครงสร้าง: SELECT e.id, e.name, d.dept_name, d.manager_name FROM employees e INNER JOIN departments d ON e.department = d.dept_code;',
+        syntaxBreakdown: {
+          whatIsIt: 'การเชื่อมความสัมพันธ์ระหว่าง 2 ตารางเข้าด้วยกันด้วย INNER JOIN โดยจับคู่คีย์ที่ตรงกันทั้งสองฝั่ง',
+          whatItDoes: 'ดึงข้อมูลพนักงานจากตาราง e มาจับคู่กับชื่อแผนกและผู้จัดการจากตาราง d ตามรหัสแผนกที่ตรงกัน',
+          where: 'ระหว่างตาราง employees (e) และตาราง departments (d)',
+          withWhat: 'กับคำสั่ง INNER JOIN ... ON e.department = d.dept_code'
+        },
+        starter: `SELECT e.id, e.name, d.dept_name, d.manager_name, e.salary\nFROM employees e\nINNER JOIN departments d ON e.department = d.dept_code;`,
+        solution: `SELECT e.id, e.name, d.dept_name, d.manager_name, e.salary\nFROM employees e\nINNER JOIN departments d ON e.department = d.dept_code;`
+      },
+      {
+        id: 4,
+        badge: 'บทที่ 5 • เพิ่มข้อมูลจริงด้วย INSERT INTO',
+        title: 'เพิ่มพนักงานใหม่ลงตาราง employees',
+        goal: 'ลองเพิ่มพนักงานรหัส 10 ชื่อ Kamol แผนก QA เงินเดือน 28000 แล้วสังเกตตาราง employees ด้านล่างที่อัปเดตจริงทันที!',
+        syntaxHint: 'โครงสร้าง: INSERT INTO employees (id, name, department, salary) VALUES (10, \'Kamol\', \'QA\', 28000);',
+        syntaxBreakdown: {
+          whatIsIt: 'คำสั่งเพิ่มแถวข้อมูลใหม่ (DML - Create) ลงในตารางตามลำดับคอลัมน์ที่ระบุ',
+          whatItDoes: 'แทรกข้อมูลพนักงานแถวใหม่ 1 แถว (ตัวเลขไม่ต้องใส่เครื่องหมายคำพูด ส่วนข้อความต้องครอบด้วย \'...\')',
+          where: 'ที่ตาราง employees',
+          withWhat: 'กับรายชื่อคอลัมน์ (id, name, department, salary) และค่าใน VALUES (...)'
+        },
+        starter: `INSERT INTO employees (id, name, department, salary)\nVALUES (10, 'Kamol', 'QA', 28000);`,
+        solution: `INSERT INTO employees (id, name, department, salary)\nVALUES (10, 'Kamol', 'QA', 28000);`
+      },
+      {
+        id: 5,
+        badge: 'บทที่ 6 • แก้ไขข้อมูลจริงด้วย UPDATE',
+        title: 'ปรับเงินเดือนพนักงาน id = 10 เป็น 31,000',
+        goal: 'ใช้คำสั่ง UPDATE ... SET ... WHERE id = 10 เพื่อแก้ไขเงินเดือนของพนักงานรหัส 10 (ห้ามลืม WHERE เด็ดขาด)',
+        syntaxHint: 'โครงสร้าง: UPDATE employees SET salary = 31000 WHERE id = 10;',
+        syntaxBreakdown: {
+          whatIsIt: 'คำสั่งปรับปรุงแก้ไขค่าข้อมูลเดิม (DML - Update) ในแถวที่ระบุเงื่อนไขไว้',
+          whatItDoes: 'เปลี่ยนค่าในคอลัมน์ salary เป็น 31000 เฉพาะแถวที่ตรงกับเงื่อนไข WHERE id = 10',
+          where: 'ที่คอลัมน์ salary ในตาราง employees เฉพาะแถวที่ id = 10',
+          withWhat: 'กับคำสั่ง UPDATE, SET คอลัมน์ = ค่าใหม่ และเงื่อนไข WHERE'
+        },
+        starter: `UPDATE employees\nSET salary = 31000\nWHERE id = 10;`,
+        solution: `UPDATE employees\nSET salary = 31000\nWHERE id = 10;`
+      },
+      {
+        id: 6,
+        badge: 'บทที่ 7 • ลบข้อมูลจริงด้วย DELETE',
+        title: 'ลบพนักงานทดสอบ id = 10 ออกจากตาราง',
+        goal: 'ใช้คำสั่ง DELETE FROM employees WHERE id = 10 เพื่อลบแถวข้อมูลทดสอบออกจากฐานข้อมูล',
+        syntaxHint: 'โครงสร้าง: DELETE FROM employees WHERE id = 10;',
+        syntaxBreakdown: {
+          whatIsIt: 'คำสั่งลบแถวข้อมูลออกจากตาราง (DML - Delete) ตามเงื่อนไขที่กำหนด',
+          whatItDoes: 'ลบแถวข้อมูลของพนักงานรหัส id = 10 ออกจากตารางอย่างถาวร (หากไม่ใส่ WHERE จะลบทั้งตาราง)',
+          where: 'ที่ตาราง employees เฉพาะแถวที่ตรงกับเงื่อนไข WHERE id = 10',
+          withWhat: 'กับคำสั่ง DELETE FROM ชื่อตาราง และเงื่อนไข WHERE'
+        },
+        starter: `DELETE FROM employees\nWHERE id = 10;`,
+        solution: `DELETE FROM employees\nWHERE id = 10;`
+      }
+    ];
+
+    const defaultLabDepartments = [
+      { dept_code: 'ROUTER', dept_name: 'Router Engineering', manager_name: 'Khun Prasit' },
+      { dept_code: 'QA', dept_name: 'Quality Assurance', manager_name: 'Khun Rattana' },
+      { dept_code: 'MAINTENANCE', dept_name: 'Plant Maintenance', manager_name: 'Khun Chaiwat' }
+    ];
+
+    let labEmployees = [];
+    let labDepartments = [];
+    let activeSqlLessonIdx = 0;
+
+    function switchClassroomRoom(roomKey, shouldScroll = true) {
+      document.querySelectorAll('.classroom-room').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`room-${roomKey}`).classList.remove('hidden');
+      document.querySelectorAll('.room-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-room') === roomKey;
+        btn.className = active
+          ? 'room-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition flex items-center gap-2'
+          : 'room-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2';
+      });
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetSqlLabDb(silent = false) {
+      labEmployees = JSON.parse(JSON.stringify(initialEmployees));
+      labDepartments = JSON.parse(JSON.stringify(defaultLabDepartments));
+      renderLiveLabTables();
+      if (!silent) {
+        document.getElementById('sqlExecOutput').innerHTML = `<div class="text-slate-600 text-xs">รีเซ็ตข้อมูลตาราง employees (9 แถว) และ departments (3 แถว) กลับสู่ค่าเริ่มต้นแล้ว กด <strong>▶ รันคำสั่ง SQL</strong> เพื่อทดสอบ</div>`;
+        showToast('รีเซ็ตฐานข้อมูล SQL Lab แล้ว');
+      }
+    }
+
+    function selectSqlLesson(idx) {
+      activeSqlLessonIdx = idx;
+      const lesson = sqlLessons[idx];
+      document.getElementById('sqlLessonList').innerHTML = sqlLessons.map((item, i) => `
+        <button type="button" onclick="selectSqlLesson(${i})" class="w-full text-left p-3 rounded-2xl border transition ${
+          i === idx ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+        }">
+          <div class="text-[11px] font-bold ${i === idx ? 'text-indigo-200' : 'text-indigo-600'}">${item.badge}</div>
+          <div class="text-xs sm:text-sm font-bold mt-0.5">${item.title}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('sqlLessonGuide').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">${lesson.badge}</span>
+          <span class="text-xs font-semibold text-indigo-800">พิมพ์แก้โค้ดในกล่องด้านล่างแล้วกด ▶ รันคำสั่ง SQL</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">${lesson.title}</h3>
+        <p class="text-xs sm:text-sm text-slate-700">${lesson.goal}</p>
+        <div class="bg-white p-3.5 rounded-xl border border-indigo-200 space-y-2.5">
+          <div class="text-xs font-code text-indigo-950 font-semibold">${lesson.syntaxHint}</div>
+          ${lesson.syntaxBreakdown ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-indigo-100 text-xs text-slate-700">
+              <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-800">คืออะไร:</span> ${lesson.syntaxBreakdown.whatIsIt}</div>
+              <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100"><span class="font-bold text-emerald-800">ทำงานอย่างไร:</span> ${lesson.syntaxBreakdown.whatItDoes}</div>
+              <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100"><span class="font-bold text-amber-800">ใช้กับตาราง/คอลัมน์ไหน:</span> ${lesson.syntaxBreakdown.where}</div>
+              <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100"><span class="font-bold text-rose-800">ใช้คู่กับคำสั่ง/ฟังก์ชันใด:</span> ${lesson.syntaxBreakdown.withWhat}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.getElementById('sqlCodeInput').value = lesson.starter;
+    }
+
+    function loadSqlSolution() {
+      const lesson = sqlLessons[activeSqlLessonIdx];
+      document.getElementById('sqlCodeInput').value = lesson.solution;
+      showToast('โหลดโค้ดเฉลยลงในตัวแก้ไขแล้ว');
+    }
+
+    function renderLiveLabTables() {
+      const empEl = document.getElementById('liveEmployeesPreview');
+      const deptEl = document.getElementById('liveDepartmentsPreview');
+      if (empEl) {
+        empEl.innerHTML = `
+          <table class="w-full text-left font-code text-[11px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr><th class="py-1.5 px-2">id</th><th class="py-1.5 px-2">name</th><th class="py-1.5 px-2">department</th><th class="py-1.5 px-2 text-right">salary</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${labEmployees.map(e => `<tr><td class="py-1 px-2">${e.id}</td><td class="py-1 px-2 font-semibold">${e.name}</td><td class="py-1 px-2">${e.department}</td><td class="py-1 px-2 text-right">${Number(e.salary).toLocaleString()}</td></tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+      if (deptEl) {
+        deptEl.innerHTML = `
+          <table class="w-full text-left font-code text-[11px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr><th class="py-1.5 px-2">dept_code</th><th class="py-1.5 px-2">dept_name</th><th class="py-1.5 px-2">manager_name</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${labDepartments.map(d => `<tr><td class="py-1 px-2 font-semibold">${d.dept_code}</td><td class="py-1 px-2">${d.dept_name}</td><td class="py-1 px-2">${d.manager_name}</td></tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+    }
+
+    function executeLiveSql() {
+      const raw = document.getElementById('sqlCodeInput').value.trim();
+      const outEl = document.getElementById('sqlExecOutput');
+      const metaEl = document.getElementById('sqlExecMeta');
+
+      if (!raw) {
+        outEl.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">⚠️ กรุณาพิมพ์คำสั่ง SQL ก่อนกดรัน</div>`;
+        return;
+      }
+
+      const cleanSql = raw.replace(/--[^\n]*/g, '').replace(/\s+/g, ' ').replace(/;+\s*$/, '').trim();
+      const upper = cleanSql.toUpperCase();
+
+      try {
+        // 1. INSERT INTO employees
+        if (upper.startsWith('INSERT INTO EMPLOYEES')) {
+          const valMatch = cleanSql.match(/VALUES\s*\(([^)]+)\)/i);
+          if (!valMatch) throw new Error('รูปแบบ INSERT INTO ไม่ถูกต้อง กรุณาระบุ VALUES (...)');
+          const parts = valMatch[1].split(',').map(s => s.trim().replace(/^'|'$/g, ''));
+          if (parts.length < 4) throw new Error('กรุณาระบุค่าให้ครบ 4 คอลัมน์: id, name, department, salary');
+          const newId = Number(parts[0]);
+          if (labEmployees.some(e => e.id === newId)) throw new Error(`Primary Key ซ้ำ: รหัส id = ${newId} มีอยู่ในตารางแล้ว`);
+          const newRow = { id: newId, name: parts[1], department: parts[2].toUpperCase(), salary: Number(parts[3]) || 0 };
+          labEmployees.push(newRow);
+          renderLiveLabTables();
+          metaEl.textContent = 'Query OK • 1 row inserted';
+          outEl.innerHTML = `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <div class="font-bold">✅ INSERT สำเร็จ (1 row affected)</div>
+            <div class="font-code">เพิ่มแถวใหม่: id=${newRow.id}, name='${newRow.name}', department='${newRow.department}', salary=${newRow.salary}</div>
+          </div>`;
+          return;
+        }
+
+        // 2. UPDATE employees
+        if (upper.startsWith('UPDATE EMPLOYEES')) {
+          const setMatch = cleanSql.match(/SET\s+salary\s*=\s*(\d+)/i);
+          const whereIdMatch = cleanSql.match(/WHERE\s+id\s*=\s*(\d+)/i);
+          if (!setMatch) throw new Error('รองรับการแก้ไขรูปแบบ SET salary = ตัวเลข เช่น SET salary = 31000');
+          if (!whereIdMatch) throw new Error('เพื่อความปลอดภัย กรุณาระบุเงื่อนไข WHERE id = ตัวเลข ด้วยครับ');
+          const targetId = Number(whereIdMatch[1]);
+          const newSalary = Number(setMatch[1]);
+          const target = labEmployees.find(e => e.id === targetId);
+          if (!target) {
+            metaEl.textContent = 'Query OK • 0 rows affected';
+            outEl.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">ไม่พบพนักงาน id = ${targetId} (0 rows affected)</div>`;
+            return;
+          }
+          const oldSal = target.salary;
+          target.salary = newSalary;
+          renderLiveLabTables();
+          metaEl.textContent = 'Query OK • 1 row updated';
+          outEl.innerHTML = `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <div class="font-bold">✅ UPDATE สำเร็จ (1 row affected)</div>
+            <div class="font-code">อัปเดต id=${target.id} (${target.name}): salary ${oldSal} → ${newSalary}</div>
+          </div>`;
+          return;
+        }
+
+        // 3. DELETE FROM employees
+        if (upper.startsWith('DELETE FROM EMPLOYEES')) {
+          const whereIdMatch = cleanSql.match(/WHERE\s+id\s*=\s*(\d+)/i);
+          if (!whereIdMatch) throw new Error('เพื่อความปลอดภัย กรุณาระบุเงื่อนไข WHERE id = ตัวเลข ก่อนสั่ง DELETE');
+          const targetId = Number(whereIdMatch[1]);
+          const beforeLen = labEmployees.length;
+          labEmployees = labEmployees.filter(e => e.id !== targetId);
+          const deletedCount = beforeLen - labEmployees.length;
+          renderLiveLabTables();
+          metaEl.textContent = `Query OK • ${deletedCount} row(s) deleted`;
+          outEl.innerHTML = `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+            <div class="font-bold">✅ DELETE สำเร็จ (${deletedCount} row affected)</div>
+            <div>ลบพนักงาน id = ${targetId} ออกจากตาราง employees เรียบร้อยแล้ว</div>
+          </div>`;
+          return;
+        }
+
+        // 4. SELECT queries
+        if (!upper.startsWith('SELECT')) {
+          throw new Error('คำสั่งต้องขึ้นต้นด้วย SELECT, INSERT INTO, UPDATE หรือ DELETE FROM');
+        }
+
+        const isDepartmentsOnly = /FROM\s+departments\b/i.test(cleanSql) && !/JOIN/i.test(cleanSql);
+        let rows = isDepartmentsOnly ? [...labDepartments] : [...labEmployees];
+
+        // Handle INNER JOIN / LEFT JOIN with departments
+        const hasJoin = /\b(INNER\s+JOIN|LEFT\s+JOIN|JOIN)\s+departments\b/i.test(cleanSql);
+        if (hasJoin) {
+          const isLeft = /\bLEFT\s+JOIN\b/i.test(cleanSql);
+          rows = rows.map(emp => {
+            const deptObj = labDepartments.find(d => d.dept_code === emp.department);
+            if (!deptObj && !isLeft) return null;
+            return {
+              ...emp,
+              dept_name: deptObj ? deptObj.dept_name : 'NULL',
+              manager_name: deptObj ? deptObj.manager_name : 'NULL'
+            };
+          }).filter(Boolean);
+        }
+
+        // Basic WHERE filters
+        const deptEq = cleanSql.match(/department\s*=\s*'([^']+)'/i);
+        if (deptEq) rows = rows.filter(r => String(r.department).toUpperCase() === deptEq[1].toUpperCase());
+
+        const salGe = cleanSql.match(/salary\s*>=\s*(\d+)/i);
+        if (salGe) rows = rows.filter(r => Number(r.salary) >= Number(salGe[1]));
+
+        const salGt = cleanSql.match(/salary\s*>\s*(\d+)/i);
+        if (salGt) rows = rows.filter(r => Number(r.salary) > Number(salGt[1]));
+
+        const nameLike = cleanSql.match(/name\s+LIKE\s+'([^']+)'/i);
+        if (nameLike) {
+          const pattern = '^' + nameLike[1].replace(/%/g, '.*').replace(/_/g, '.') + '$';
+          const rx = new RegExp(pattern, 'i');
+          rows = rows.filter(r => rx.test(String(r.name)));
+        }
+
+        // Handle GROUP BY department
+        if (/GROUP\s+BY\s+department/i.test(cleanSql)) {
+          const map = {};
+          rows.forEach(r => {
+            if (!map[r.department]) map[r.department] = { department: r.department, total_staff: 0, total_salary: 0 };
+            map[r.department].total_staff += 1;
+            map[r.department].total_salary += Number(r.salary) || 0;
+          });
+          rows = Object.values(map);
+
+          const havGe = cleanSql.match(/HAVING\s+COUNT\(\*\)\s*>=\s*(\d+)/i);
+          if (havGe) rows = rows.filter(g => g.total_staff >= Number(havGe[1]));
+          const havGt = cleanSql.match(/HAVING\s+COUNT\(\*\)\s*>\s*(\d+)/i);
+          if (havGt) rows = rows.filter(g => g.total_staff > Number(havGt[1]));
+        }
+
+        // Handle ORDER BY
+        const orderMatch = cleanSql.match(/ORDER\s+BY\s+([a-zA-Z0-9_.]+)(?:\s+(ASC|DESC))?/i);
+        if (orderMatch) {
+          const col = orderMatch[1].split('.').pop();
+          const dir = (orderMatch[2] || 'ASC').toUpperCase();
+          rows.sort((a, b) => {
+            if (a[col] < b[col]) return dir === 'DESC' ? 1 : -1;
+            if (a[col] > b[col]) return dir === 'DESC' ? -1 : 1;
+            return 0;
+          });
+        }
+
+        // Handle LIMIT / TOP
+        const topMatch = cleanSql.match(/SELECT\s+TOP\s+(\d+)/i) || cleanSql.match(/LIMIT\s+(\d+)/i);
+        if (topMatch) rows = rows.slice(0, Number(topMatch[1]));
+
+        metaEl.textContent = `Query OK • พบข้อมูล ${rows.length} แถว`;
+        if (rows.length === 0) {
+          outEl.innerHTML = `<div class="p-4 text-center text-slate-500 text-xs">รันคำสั่งสำเร็จ แต่ไม่พบข้อมูลที่ตรงตามเงื่อนไข (0 rows returned)</div>`;
+          return;
+        }
+
+        const cols = Object.keys(rows[0]);
+        outEl.innerHTML = `
+          <table class="w-full text-left font-code text-xs border border-slate-200 rounded-xl overflow-hidden">
+            <thead class="bg-slate-800 text-white">
+              <tr>${cols.map(c => `<th class="py-2 px-3">${c}</th>`).join('')}</tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${rows.map(r => `<tr class="hover:bg-emerald-50/50">${cols.map(c => `<td class="py-2 px-3">${typeof r[c] === 'number' && c.includes('salary') ? r[c].toLocaleString() : r[c]}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>`;
+      } catch (err) {
+        metaEl.textContent = 'Syntax / Execution Error';
+        outEl.innerHTML = `<div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
+          <strong>❌ ข้อผิดพลาด SQL:</strong> ${err.message}
+        </div>`;
+      }
+    }
+
+    // --- ROOM 2: VBA + MS ACCESS LIVE SIMULATOR ---
+    const vbaLessons = [
+      {
+        id: 0,
+        badge: 'บทที่ 1 • เชื่อมต่อ Access',
+        title: 'สร้าง ADODB.Connection และเปิดไฟล์ Database1.accdb',
+        goal: 'ฝึกเขียนโค้ดประกาศตัวแปร conn สร้างอ็อบเจกต์ ADODB.Connection เปิดการเชื่อมต่อกับไฟล์ Database1.accdb แสดงสถานะด้วย Debug.Print แล้วปิดการเชื่อมต่อ',
+        starter: `Option Explicit\n\nSub TestConnectAccess()\n    Dim conn As Object\n    Dim dbPath As String\n\n    dbPath = ThisWorkbook.Path & "\\Database1.accdb"\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"\n\n    Debug.Print "เชื่อมต่อสำเร็จ! State = " & conn.State\n\n    conn.Close\n    Set conn = Nothing\nEnd Sub`,
+        solution: `Option Explicit\n\nSub TestConnectAccess()\n    Dim conn As Object\n    Dim dbPath As String\n\n    dbPath = ThisWorkbook.Path & "\\Database1.accdb"\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"\n\n    Debug.Print "เชื่อมต่อสำเร็จ! State = " & conn.State\n\n    conn.Close\n    Set conn = Nothing\nEnd Sub`
+      },
+      {
+        id: 1,
+        badge: 'บทที่ 2 • ดึงข้อมูลด้วย Recordset',
+        title: 'รัน SELECT และวนลูปอ่านค่า Do Until rs.EOF',
+        goal: 'ฝึกเขียนโค้ดเปิด ADODB.Recordset รันคำสั่ง SELECT ดึงข้อมูลพนักงานจากตาราง Employees และแสดงผลออกทาง Immediate Window',
+        starter: `Option Explicit\n\nSub ReadEmployees()\n    Dim conn As Object, rs As Object\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"\n\n    Set rs = CreateObject("ADODB.Recordset")\n    rs.Open "SELECT ID, FullName, Department, Salary FROM Employees WHERE Department = 'ROUTER';", conn, 0, 1\n\n    Do Until rs.EOF\n        Debug.Print rs.Fields("ID").Value, rs.Fields("FullName").Value, rs.Fields("Salary").Value\n        rs.MoveNext\n    Loop\n\n    rs.Close\n    conn.Close\nEnd Sub`,
+        solution: `Option Explicit\n\nSub ReadEmployees()\n    Dim conn As Object, rs As Object\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"\n\n    Set rs = CreateObject("ADODB.Recordset")\n    rs.Open "SELECT ID, FullName, Department, Salary FROM Employees WHERE Department = 'ROUTER';", conn, 0, 1\n\n    Do Until rs.EOF\n        Debug.Print rs.Fields("ID").Value, rs.Fields("FullName").Value, rs.Fields("Salary").Value\n        rs.MoveNext\n    Loop\n\n    rs.Close\n    conn.Close\nEnd Sub`
+      },
+      {
+        id: 2,
+        badge: 'บทที่ 3 • เพิ่มข้อมูลลง Access',
+        title: 'ส่งคำสั่ง INSERT INTO ผ่าน conn.Execute',
+        goal: 'ฝึกเขียนโค้ดส่งคำสั่ง INSERT INTO Employees เพื่อเพิ่มพนักงานใหม่ลงในฐานข้อมูลจำลอง Database1.accdb แล้วดูตารางอัปเดตสดด้านล่าง',
+        starter: `Option Explicit\n\nSub InsertNewStaff()\n    Dim conn As Object\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"\n\n    conn.Execute "INSERT INTO Employees (FullName, Department, Salary) VALUES ('Thanakorn', 'QA', 27500);"\n    Debug.Print "เพิ่มพนักงานใหม่ลงตาราง Employees เรียบร้อย!"\n\n    conn.Close\n    Set conn = Nothing\nEnd Sub`,
+        solution: `Option Explicit\n\nSub InsertNewStaff()\n    Dim conn As Object\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"\n\n    conn.Execute "INSERT INTO Employees (FullName, Department, Salary) VALUES ('Thanakorn', 'QA', 27500);"\n    Debug.Print "เพิ่มพนักงานใหม่ลงตาราง Employees เรียบร้อย!"\n\n    conn.Close\n    Set conn = Nothing\nEnd Sub`
+      },
+      {
+        id: 3,
+        badge: 'บทที่ 4 • Parameterized & addEvent',
+        title: 'บันทึกเหตุการณ์ด้วย ADODB.Command และ Parameters (?)',
+        goal: 'ฝึกเขียนโค้ดใช้ ADODB.Command ร่วมกับ CreateParameter เพื่อบันทึกข้อมูลลงตาราง Events อย่างปลอดภัยจาก SQL Injection',
+        starter: `Option Explicit\n\nSub SaveEventParameterized()\n    Dim conn As Object, cmd As Object\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"\n\n    Set cmd = CreateObject("ADODB.Command")\n    Set cmd.ActiveConnection = conn\n    cmd.CommandText = "INSERT INTO Events (EventTitle, EventDate, LocationName) VALUES (?, ?, ?);"\n    cmd.Parameters.Append cmd.CreateParameter("@Title", 202, 1, 255, "PM Check Line 'A'")\n    cmd.Parameters.Append cmd.CreateParameter("@Date", 7, 1, , Date)\n    cmd.Parameters.Append cmd.CreateParameter("@Loc", 202, 1, 100, "Plant 1")\n    cmd.Execute\n\n    Debug.Print "บันทึกเหตุการณ์ผ่าน Parameterized Query สำเร็จ!"\n    conn.Close\nEnd Sub`,
+        solution: `Option Explicit\n\nSub SaveEventParameterized()\n    Dim conn As Object, cmd As Object\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & ThisWorkbook.Path & "\\Database1.accdb;"\n\n    Set cmd = CreateObject("ADODB.Command")\n    Set cmd.ActiveConnection = conn\n    cmd.CommandText = "INSERT INTO Events (EventTitle, EventDate, LocationName) VALUES (?, ?, ?);"\n    cmd.Parameters.Append cmd.CreateParameter("@Title", 202, 1, 255, "PM Check Line 'A'")\n    cmd.Parameters.Append cmd.CreateParameter("@Date", 7, 1, , Date)\n    cmd.Parameters.Append cmd.CreateParameter("@Loc", 202, 1, 100, "Plant 1")\n    cmd.Execute\n\n    Debug.Print "บันทึกเหตุการณ์ผ่าน Parameterized Query สำเร็จ!"\n    conn.Close\nEnd Sub`
+      }
+    ];
+
+    let vbaAccessEmployees = [];
+    let vbaAccessEvents = [];
+    let activeVbaLessonIdx = 0;
+
+    function resetVbaLabDb(silent = false) {
+      vbaAccessEmployees = [
+        { ID: 1, FullName: 'Somchai', Department: 'ROUTER', Salary: 25000 },
+        { ID: 2, FullName: 'Suda', Department: 'ROUTER', Salary: 24000 },
+        { ID: 3, FullName: 'Wichai', Department: 'ROUTER', Salary: 26000 },
+        { ID: 4, FullName: 'Malee', Department: 'QA', Salary: 23500 }
+      ];
+      vbaAccessEvents = [
+        { EventID: 1, EventTitle: 'System Kickoff', EventDate: '2026-12-01', LocationName: 'HQ' }
+      ];
+      renderVbaAccessPreviews();
+      if (!silent) {
+        document.getElementById('vbaImmediateOutput').textContent = 'รีเซ็ตฐานข้อมูลจำลอง Database1.accdb เรียบร้อยแล้ว กด F5 เพื่อรันโค้ด';
+        showToast('รีเซ็ตไฟล์ Database1.accdb จำลองแล้ว');
+      }
+    }
+
+    function renderVbaAccessPreviews() {
+      const empEl = document.getElementById('vbaAccessEmpPreview');
+      const evtEl = document.getElementById('vbaAccessEventsPreview');
+      if (empEl) {
+        empEl.innerHTML = `
+          <table class="w-full text-left font-code text-[11px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr><th class="py-1.5 px-2">ID</th><th class="py-1.5 px-2">FullName</th><th class="py-1.5 px-2">Department</th><th class="py-1.5 px-2 text-right">Salary</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${vbaAccessEmployees.map(e => `<tr><td class="py-1 px-2">${e.ID}</td><td class="py-1 px-2 font-semibold">${e.FullName}</td><td class="py-1 px-2">${e.Department}</td><td class="py-1 px-2 text-right">${Number(e.Salary).toLocaleString()}</td></tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+      if (evtEl) {
+        evtEl.innerHTML = `
+          <table class="w-full text-left font-code text-[11px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr><th class="py-1.5 px-2">EventID</th><th class="py-1.5 px-2">EventTitle</th><th class="py-1.5 px-2">EventDate</th><th class="py-1.5 px-2">LocationName</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${vbaAccessEvents.map(ev => `<tr><td class="py-1 px-2">${ev.EventID}</td><td class="py-1 px-2 font-semibold">${ev.EventTitle}</td><td class="py-1 px-2">${ev.EventDate}</td><td class="py-1 px-2">${ev.LocationName}</td></tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+    }
+
+    function selectVbaLesson(idx) {
+      activeVbaLessonIdx = idx;
+      const lesson = vbaLessons[idx];
+      document.getElementById('vbaLessonList').innerHTML = vbaLessons.map((item, i) => `
+        <button type="button" onclick="selectVbaLesson(${i})" class="w-full text-left p-3 rounded-2xl border transition ${
+          i === idx ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+        }">
+          <div class="text-[11px] font-bold ${i === idx ? 'text-emerald-100' : 'text-emerald-700'}">${item.badge}</div>
+          <div class="text-xs sm:text-sm font-bold mt-0.5">${item.title}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('vbaLessonGuide').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold">${lesson.badge}</span>
+          <span class="text-xs font-semibold text-emerald-900">เขียน/แก้ไขโค้ด VBA ด้านล่างแล้วกด ▶ F5 รันโค้ด VBA</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">${lesson.title}</h3>
+        <p class="text-xs sm:text-sm text-slate-700">${lesson.goal}</p>
+      `;
+
+      document.getElementById('vbaCodeInput').value = lesson.starter;
+    }
+
+    function loadVbaSolution() {
+      const lesson = vbaLessons[activeVbaLessonIdx];
+      document.getElementById('vbaCodeInput').value = lesson.solution;
+      showToast('โหลดโค้ดเฉลย VBA ลงในตัวแก้ไขแล้ว');
+    }
+
+    function executeLiveVba() {
+      const code = document.getElementById('vbaCodeInput').value;
+      const immEl = document.getElementById('vbaImmediateOutput');
+      const chkEl = document.getElementById('vbaChecklistOutput');
+
+      const checks = [
+        { ok: /Option\s+Explicit/i.test(code), label: 'มี Option Explicit บังคับประกาศตัวแปร' },
+        { ok: /Sub\s+\w+\s*\(/i.test(code) && /End\s+Sub/i.test(code), label: 'โครงสร้าง Sub ... End Sub ครบถ้วน' },
+        { ok: /CreateObject\(\s*"ADODB\.Connection"\s*\)/i.test(code), label: 'สร้างอ็อบเจกต์ ADODB.Connection' },
+        { ok: /\.Open\b/i.test(code) && /Microsoft\.ACE\.OLEDB\.12\.0/i.test(code), label: 'เปิดการเชื่อมต่อผ่าน ACE OLEDB 12.0' },
+        { ok: /\.Close\b/i.test(code), label: 'สั่งปิดการเชื่อมต่อ (.Close) คืนทรัพยากร' }
+      ];
+
+      chkEl.innerHTML = checks.map(c => `
+        <div class="flex items-center gap-2 ${c.ok ? 'text-emerald-700 font-semibold' : 'text-amber-700'}">
+          <span>${c.ok ? '✅' : '⚠️'}</span>
+          <span>${c.label}</span>
+        </div>
+      `).join('');
+
+      if (!/\.Open\b/i.test(code)) {
+        immEl.textContent = "Run-time error '3704': Operation is not allowed when the object is closed.\n(คำแนะนำ: กรุณาสั่ง conn.Open ก่อนใช้งานฐานข้อมูล)";
+        return;
+      }
+
+      const logs = [];
+
+      // Simulate INSERT INTO Employees
+      const insEmp = code.match(/INSERT\s+INTO\s+Employees\s*\([^)]+\)\s*VALUES\s*\(\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*(\d+)\s*\)/i);
+      if (insEmp) {
+        const nextId = vbaAccessEmployees.length ? Math.max(...vbaAccessEmployees.map(e => e.ID)) + 1 : 1;
+        vbaAccessEmployees.push({ ID: nextId, FullName: insEmp[1], Department: insEmp[2].toUpperCase(), Salary: Number(insEmp[3]) });
+        renderVbaAccessPreviews();
+        logs.push(`[Access] เพิ่มแถวใหม่ใน Employees -> ID=${nextId}, FullName='${insEmp[1]}', Department='${insEmp[2]}', Salary=${insEmp[3]}`);
+      }
+
+      // Simulate Parameterized INSERT INTO Events
+      if (/INSERT\s+INTO\s+Events/i.test(code) && /CreateParameter/i.test(code)) {
+        const paramMatches = [...code.matchAll(/CreateParameter\([^,]+,[^,]+,[^,]+,[^,]*,\s*([^)]+)\)/gi)];
+        const titleVal = paramMatches[0] ? paramMatches[0][1].trim().replace(/^"|"$/g, '') : 'New Event';
+        const locVal = paramMatches[2] ? paramMatches[2][1].trim().replace(/^"|"$/g, '') : 'HQ';
+        const nextEvtId = vbaAccessEvents.length ? Math.max(...vbaAccessEvents.map(e => e.EventID)) + 1 : 1;
+        vbaAccessEvents.push({ EventID: nextEvtId, EventTitle: titleVal, EventDate: '2026-12-06', LocationName: locVal });
+        renderVbaAccessPreviews();
+        logs.push(`[Access] บันทึกพารามิเตอร์ลงตาราง Events -> EventID=${nextEvtId}, EventTitle="${titleVal}", Location="${locVal}"`);
+      }
+
+      // Simulate Recordset SELECT output
+      if (/rs\.Open/i.test(code) && /SELECT/i.test(code)) {
+        const deptFilter = code.match(/Department\s*=\s*'([^']+)'/i);
+        const filtered = deptFilter
+          ? vbaAccessEmployees.filter(e => e.Department.toUpperCase() === deptFilter[1].toUpperCase())
+          : vbaAccessEmployees;
+        logs.push(`[Recordset] พบข้อมูล ${filtered.length} แถว:`);
+        filtered.forEach(r => logs.push(`  ${r.ID}   |   ${r.FullName}   |   ${r.Department}   |   ${r.Salary}`));
+      }
+
+      // Extract Debug.Print messages
+      const dbgMatches = [...code.matchAll(/Debug\.Print\s+"([^"]+)"/gi)];
+      dbgMatches.forEach(m => logs.push(m[1]));
+
+      if (logs.length === 0) {
+        logs.push('เชื่อมต่อและรันโค้ด VBA สำเร็จ (State = 1 -> Closed)');
+      }
+
+      immEl.textContent = logs.join('\n');
+      showToast('รันโค้ด VBA จำลองสำเร็จ!');
+    }
+
+    function initCodingClassroom() {
+      resetSqlLabDb(true);
+      selectSqlLesson(0);
+      resetVbaLabDb(true);
+      selectVbaLesson(0);
+    }
+
+    // ==========================================
+    // 9. ROOM 3: LINE-BY-LINE & WORD-BY-WORD CODE ANATOMY
+    // ==========================================
+    const codeAnatomySamples = [
+      {
+        id: 'sql-groupby-having',
+        badge: 'SQL • สรุปยอดและกรองกลุ่ม',
+        file: 'group_by_having.sql',
+        title: 'SELECT ... GROUP BY ... HAVING (สรุปยอดพนักงานและเงินเดือนรายแผนก)',
+        purpose: 'ใช้สรุปตัวเลขจำนวนคนและยอดเงินเดือนรวมแยกตามแผนก แล้วกรองเอาเฉพาะแผนกใหญ่ที่มีพนักงานตั้งแต่ 3 คนขึ้นไป เพื่อนำไปทำรายงานผู้บริหาร',
+        speakSummary: 'ซี-เล็คท์ ดิ-พาร์ท-เม้นท์, เคานท์ สตาร์ แอส โท-เทิล สตาฟ, ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่ ฟรอม เอ็ม-พลอย-ยีส์ กรุ๊ป บาย ดิ-พาร์ท-เม้นท์ แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี',
+        code: `SELECT department, COUNT(*) AS total_staff, SUM(salary) AS total_salary\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 3;`,
+        lines: [
+          {
+            lineNo: 1,
+            lineCode: 'SELECT department, COUNT(*) AS total_staff, SUM(salary) AS total_salary',
+            speakThai: 'ซี-เล็คท์ ดิ-พาร์ท-เม้นท์, เคานท์ สตาร์ แอส โท-เทิล สตาฟ, ซัม แซ-ละ-รี่ แอส โท-เทิล แซ-ละ-รี่',
+            whatItDoes: 'ระบุคอลัมน์ผลลัพธ์ที่ต้องการให้แสดง 3 คอลัมน์ คือ ชื่อแผนก จำนวนพนักงานทั้งหมดในกลุ่ม และผลรวมเงินเดือนในกลุ่ม',
+            usedWith: 'ใช้กับชื่อคอลัมน์ department, ฟังก์ชันนับ COUNT(*), ฟังก์ชันรวม SUM(salary) และคีย์เวิร์ด AS สำหรับตั้งชื่อคอลัมน์ใหม่',
+            whyNeeded: 'เพื่อให้ได้ตารางสรุปที่อ่านง่ายและตั้งชื่อคอลัมน์ผลลัพธ์ให้สื่อความหมายชัดเจน (total_staff และ total_salary)'
+          },
+          {
+            lineNo: 2,
+            lineCode: 'FROM employees',
+            speakThai: 'ฟรอม เอ็ม-พลอย-ยีส์',
+            whatItDoes: 'ชี้เป้าไปยังตารางต้นทางชื่อ employees เพื่อดึงข้อมูลดิบของพนักงานทั้งหมดเข้าสู่กระบวนการประมวลผล',
+            usedWith: 'ใช้กับคำสั่ง SELECT และชื่อตารางฐานข้อมูล (employees)',
+            whyNeeded: 'เพราะ SQL ต้องรู้ก่อนว่าข้อมูลตั้งต้นอยู่ที่ตารางไหน จึงจะนำไปกรองหรือจัดกลุ่มต่อได้'
+          },
+          {
+            lineNo: 3,
+            lineCode: 'GROUP BY department',
+            speakThai: 'กรุ๊ป บาย ดิ-พาร์ท-เม้นท์',
+            whatItDoes: 'ยุบแถวพนักงานที่มีค่าในคอลัมน์ department เหมือนกันให้อยู่ในกลุ่มเดียวกัน เช่น กลุ่ม ROUTER, กลุ่ม QA',
+            usedWith: 'ใช้คู่กับ Aggregate Functions เช่น COUNT(*) และ SUM(salary) และคอลัมน์ที่ต้องการแบ่งกลุ่ม',
+            whyNeeded: 'หากไม่ใส่ GROUP BY ฟังก์ชัน COUNT(*) และ SUM(salary) จะรวมข้อมูลทั้งตารางเป็นเพียง 1 แถวเดียว ไม่แยกตามแผนก'
+          },
+          {
+            lineNo: 4,
+            lineCode: 'HAVING COUNT(*) >= 3;',
+            speakThai: 'แฮฟ-วิ่ง เคานท์ สตาร์ เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี',
+            whatItDoes: 'กรองเฉพาะกลุ่มที่ถูกจัดไว้ใน GROUP BY ซึ่งมีจำนวนสมาชิก (COUNT(*)) มากกว่าหรือเท่ากับ 3 แถวขึ้นไป แล้วปิดท้ายคำสั่งด้วยเครื่องหมายอัฒภาค (;)',
+            usedWith: 'ใช้กับเงื่อนไขของฟังก์ชันสรุปผล (เช่น COUNT(*), SUM()) หลัง GROUP BY และปิดท้ายประโยคด้วย ;',
+            whyNeeded: 'เพราะเงื่อนไขที่เกี่ยวกับผลรวมหรือจำนวนของ "กลุ่ม" ต้องใช้ HAVING ไม่ใช่ WHERE (WHERE ใช้กรองแถวดิบก่อนจัดกลุ่ม)'
+          }
+        ],
+        words: [
+          { token: 'SELECT', phonetic: 'ซี-เล็คท์', role: 'คำสั่งหลัก (DQL)', usedWith: 'คอลัมน์หรือนิพจน์ที่ต้องการแสดงผล', purpose: 'สั่งให้ฐานข้อมูลเลือกคอลัมน์หรือค่าคำนวณมาแสดงในผลลัพธ์' },
+          { token: 'department', phonetic: 'ดิ-พาร์ท-เม้นท์', role: 'ชื่อคอลัมน์ (Column)', usedWith: 'SELECT และ GROUP BY', purpose: 'อ้างอิงคอลัมน์ชื่อแผนกในตาราง employees เพื่อแสดงผลและจัดกลุ่ม' },
+          { token: 'COUNT(*)', phonetic: 'เคานท์ สตาร์', role: 'ฟังก์ชันนับจำนวน (Aggregate)', usedWith: 'SELECT และ HAVING', purpose: 'นับจำนวนแถวข้อมูลทั้งหมดในแต่ละกลุ่ม (* หมายถึงนับทุกแถวในกลุ่ม)' },
+          { token: 'AS', phonetic: 'แอส', role: 'คีย์เวิร์ดตั้งชื่อเล่น (Alias)', usedWith: 'หลังนิพจน์หรือคอลัมน์ เช่น COUNT(*) AS total_staff', purpose: 'เปลี่ยนชื่อหัวคอลัมน์ในผลลัพธ์ให้อ่านเข้าใจง่ายขึ้น' },
+          { token: 'total_staff / total_salary', phonetic: 'โท-เทิล สตาฟ / โท-เทิล แซ-ละ-รี่', role: 'ชื่อคอลัมน์ผลลัพธ์ (Alias Name)', usedWith: 'หลังคำว่า AS', purpose: 'ตั้งชื่อคอลัมน์ใหม่สำหรับจำนวนพนักงานรวมและยอดเงินเดือนรวม' },
+          { token: 'SUM(salary)', phonetic: 'ซัม แซ-ละ-รี่', role: 'ฟังก์ชันหาผลรวม (Aggregate)', usedWith: 'คอลัมน์ตัวเลข (salary) และ GROUP BY', purpose: 'บวกค่าเงินเดือนของสมาชิกทุกคนในแต่ละกลุ่มรวมกัน' },
+          { token: 'FROM', phonetic: 'ฟรอม', role: 'คีย์เวิร์ดระบุตาราง', usedWith: 'ชื่อตาราง เช่น employees', purpose: 'ระบุแหล่งที่มาของตารางข้อมูลที่จะนำไปใช้งาน' },
+          { token: 'GROUP BY', phonetic: 'กรุ๊ป บาย', role: 'คำสั่งจัดกลุ่มข้อมูล', usedWith: 'ชื่อคอลัมน์ที่ใช้แบ่งกลุ่ม (department)', purpose: 'จัดกลุ่มแถวข้อมูลที่มีค่าเดียวกันเข้าด้วยกันก่อนคำนวณสรุปผล' },
+          { token: 'HAVING', phonetic: 'แฮฟ-วิ่ง', role: 'คำสั่งกรองกลุ่มผลลัพธ์', usedWith: 'เงื่อนไขของ COUNT / SUM / AVG หลัง GROUP BY', purpose: 'คัดกรองเฉพาะกลุ่มที่ผ่านเกณฑ์เงื่อนไขหลังจัดกลุ่มเสร็จแล้ว' },
+          { token: '>= 3 ;', phonetic: 'เกรท-เทอร์ แดน ออร์ อี-ควอล ทู ทรี', role: 'ตัวดำเนินการเปรียบเทียบ & จบคำสั่ง', usedWith: 'ตัวเลขเกณฑ์ (3) และเครื่องหมายปิดท้ายประโยค (;)', purpose: 'กำหนดเกณฑ์ว่าต้องมีตั้งแต่ 3 ขึ้นไป และปิดท้ายคำสั่ง SQL' }
+        ]
+      },
+      {
+        id: 'sql-inner-join',
+        badge: 'SQL • เชื่อม 2 ตาราง',
+        file: 'inner_join_departments.sql',
+        title: 'SELECT ... INNER JOIN ... ON (เชื่อมข้อมูลพนักงานกับชื่อแผนกและผู้จัดการ)',
+        purpose: 'ใช้ดึงข้อมูลจาก 2 ตารางที่สัมพันธ์กัน (employees และ departments) มาแสดงรวมกันในตารางเดียวโดยอ้างอิงจากรหัสแผนกที่ตรงกัน',
+        speakSummary: 'ซี-เล็คท์ อี ด็อท ไอ-ดี, อี ด็อท เนม, ดี ด็อท เด็พท์ เนม ฟรอม เอ็ม-พลอย-ยีส์ อี อิน-เนอร์ จอยน์ ดิ-พาร์ท-เม้นท์ส ดี ออน อี ด็อท ดิ-พาร์ท-เม้นท์ อี-ควอลส์ ดี ด็อท เด็พท์ โค้ด',
+        code: `SELECT e.id, e.name, d.dept_name, d.manager_name\nFROM employees e\nINNER JOIN departments d\n  ON e.department = d.dept_code;`,
+        lines: [
+          {
+            lineNo: 1,
+            lineCode: 'SELECT e.id, e.name, d.dept_name, d.manager_name',
+            speakThai: 'ซี-เล็คท์ อี ด็อท ไอ-ดี, อี ด็อท เนม, ดี ด็อท เด็พท์ เนม, ดี ด็อท แม-เน-เจอร์ เนม',
+            whatItDoes: 'เลือกคอลัมน์ id และ name จากตารางพนักงาน (e) มาแสดงร่วมกับคอลัมน์ dept_name และ manager_name จากตารางแผนก (d)',
+            usedWith: 'ใช้กับคำนำหน้าชื่อเล่นตาราง (e. และ d.) ตามด้วยชื่อคอลัมน์',
+            whyNeeded: 'เมื่อเชื่อมหลายตาราง บางตารางอาจมีชื่อคอลัมน์ซ้ำกัน การใส่ e. หรือ d. นำหน้าช่วยให้ระบุชัดเจนว่าดึงมาจากตารางไหน'
+          },
+          {
+            lineNo: 2,
+            lineCode: 'FROM employees e',
+            speakThai: 'ฟรอม เอ็ม-พลอย-ยีส์ อี',
+            whatItDoes: 'กำหนดตารางหลักเริ่มต้นคือ employees และตั้งชื่อย่อว่า e',
+            usedWith: 'ใช้กับชื่อตารางและชื่อย่อ (Table Alias)',
+            whyNeeded: 'ช่วยให้เขียนอ้างอิงคอลัมน์สั้นลง อ่านง่ายขึ้น และลดความยาวของโค้ด'
+          },
+          {
+            lineNo: 3,
+            lineCode: 'INNER JOIN departments d',
+            speakThai: 'อิน-เนอร์ จอยน์ ดิ-พาร์ท-เม้นท์ส ดี',
+            whatItDoes: 'สั่งเชื่อมตาราง departments (ตั้งชื่อย่อว่า d) เข้ากับตาราง employees โดยจะเก็บเฉพาะแถวที่จับคู่กันได้ทั้งสองตาราง',
+            usedWith: 'ใช้คู่กับเงื่อนไข ON ในบรรทัดถัดไป',
+            whyNeeded: 'เพราะตารางพนักงานเก็บแค่รหัสแผนก การ INNER JOIN ช่วยดึงชื่อเต็มของแผนกและผู้จัดการมาแสดงโดยไม่ต้องเก็บซ้ำ'
+          },
+          {
+            lineNo: 4,
+            lineCode: '  ON e.department = d.dept_code;',
+            speakThai: 'ออน อี ด็อท ดิ-พาร์ท-เม้นท์ อี-ควอลส์ ดี ด็อท เด็พท์ โค้ด',
+            whatItDoes: 'ระบุกติกาการจับคู่แถวระหว่าง 2 ตาราง โดยดูว่าคอลัมน์ e.department ตรงกับคอลัมน์ d.dept_code หรือไม่',
+            usedWith: 'ใช้กับคีย์เวิร์ด ON และคอลัมน์เชื่อมโยง (Foreign Key = Primary Key)',
+            whyNeeded: 'หากไม่ระบุ ON ฐานข้อมูลจะไม่รู้ว่าจะจับคู่พนักงานคนไหนกับแผนกใด'
+          }
+        ],
+        words: [
+          { token: 'e.id / e.name', phonetic: 'อี ด็อท ไอ-ดี / อี ด็อท เนม', role: 'คอลัมน์พร้อมคำนำหน้าตาราง e', usedWith: 'SELECT', purpose: 'ดึงรหัสและชื่อพนักงานจากตาราง employees (ชื่อย่อ e)' },
+          { token: 'd.dept_name / d.manager_name', phonetic: 'ดี ด็อท เด็พท์ เนม / ดี ด็อท แม-เน-เจอร์ เนม', role: 'คอลัมน์พร้อมคำนำหน้าตาราง d', usedWith: 'SELECT', purpose: 'ดึงชื่อแผนกและชื่อผู้จัดการจากตาราง departments (ชื่อย่อ d)' },
+          { token: 'employees e', phonetic: 'เอ็ม-พลอย-ยีส์ อี', role: 'ตารางหลักและชื่อย่อ', usedWith: 'FROM', purpose: 'ระบุตารางพนักงานและกำหนดตัวย่อ e แทนชื่อเต็ม' },
+          { token: 'INNER JOIN', phonetic: 'อิน-เนอร์ จอยน์', role: 'คำสั่งเชื่อมตารางแบบตัดเฉพาะคู่ที่ตรงกัน', usedWith: 'ตารางที่สอง และคีย์เวิร์ด ON', purpose: 'รวม 2 ตารางเข้าด้วยกัน เฉพาะแถวที่มีข้อมูลเชื่อมโยงกันครบทั้งสองฝั่ง' },
+          { token: 'departments d', phonetic: 'ดิ-พาร์ท-เม้นท์ส ดี', role: 'ตารางรองและชื่อย่อ', usedWith: 'INNER JOIN', purpose: 'ระบุตารางแผนกและกำหนดตัวย่อ d แทนชื่อเต็ม' },
+          { token: 'ON', phonetic: 'ออน', role: 'คีย์เวิร์ดกำหนดเงื่อนไขการเชื่อมตาราง', usedWith: 'นิพจน์เปรียบเทียบคอลัมน์เชื่อมระหว่าง 2 ตาราง', purpose: 'บอกฐานข้อมูลว่าใช้คอลัมน์ใดเป็นตัวจับคู่ระหว่างตารางซ้ายและขวา' },
+          { token: 'e.department = d.dept_code', phonetic: 'อี ด็อท ดิ-พาร์ท-เม้นท์ อี-ควอลส์ ดี ด็อท เด็พท์ โค้ด', role: 'เงื่อนไขจับคู่คีย์ (Join Condition)', usedWith: 'ON', purpose: 'จับคู่รหัสแผนกในตารางพนักงานให้ตรงกับรหัสแผนกหลักในตารางแผนก' }
+        ]
+      },
+      {
+        id: 'vba-adodb-connect',
+        badge: 'VBA + Access • เชื่อมต่อฐานข้อมูล',
+        file: 'connect_access_adodb.bas',
+        title: 'Sub ConnectAccess_ADODB() (เชื่อมต่อ Excel VBA เข้ากับไฟล์ Database1.accdb)',
+        purpose: 'ใช้เปิดการเชื่อมต่อระหว่างโค้ด VBA ใน Excel กับไฟล์ฐานข้อมูล Microsoft Access (.accdb) เพื่อเตรียมส่งคำสั่ง SQL อ่านหรือบันทึกข้อมูล แล้วปิดการเชื่อมต่ออย่างปลอดภัย',
+        speakSummary: 'ซับ คอน-เน็คท์ แอค-เซส เอ-ดี-โอ-ดี-บี, ดิม คอนน์ แอส อ็อบ-เจ็คท์, เซ็ท คอนน์ อี-ควอลส์ ครี-เอท อ็อบ-เจ็คท์ แอค-ทีฟ-เอ็กซ์ ดา-ต้า อ็อบ-เจ็คท์ส คอน-เน็ค-ชั่น, คอนน์ โอ-เพ่น, คอนน์ โคลส, เซ็ท คอนน์ อี-ควอลส์ นัท-ธิง, เอ็นด์ ซับ',
+        code: `Sub ConnectAccess_ADODB()\n    Dim conn As Object\n    Dim dbPath As String\n    dbPath = ThisWorkbook.Path & "\\Database1.accdb"\n    Set conn = CreateObject("ADODB.Connection")\n    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"\n    conn.Close\n    Set conn = Nothing\nEnd Sub`,
+        lines: [
+          {
+            lineNo: 1,
+            lineCode: 'Sub ConnectAccess_ADODB()',
+            speakThai: 'ซับ คอน-เน็คท์ แอค-เซส เอ-ดี-โอ-ดี-บี',
+            whatItDoes: 'ประกาศเริ่มต้นกลุ่มคำสั่งย่อย (Subroutine) ชื่อ ConnectAccess_ADODB',
+            usedWith: 'ปิดท้ายด้วยคำสั่ง End Sub',
+            whyNeeded: 'ใช้จัดกลุ่มคำสั่ง VBA ให้เป็นชุดงานที่กดรันด้วยปุ่ม F5 หรือเรียกใช้จากปุ่มบนชีตได้'
+          },
+          {
+            lineNo: 2,
+            lineCode: '    Dim conn As Object',
+            speakThai: 'ดิม คอนน์ แอส อ็อบ-เจ็คท์',
+            whatItDoes: 'จองตัวแปรชื่อ conn ชนิด Object เพื่อเก็บอ็อบเจกต์การเชื่อมต่อฐานข้อมูล',
+            usedWith: 'คำสั่ง Dim และ Set เมื่อกำหนดอ็อบเจกต์',
+            whyNeeded: 'เพื่อสร้างตัวแทนของสายเชื่อมต่อฐานข้อมูลในหน่วยความจำของ VBA'
+          },
+          {
+            lineNo: 3,
+            lineCode: '    Dim dbPath As String',
+            speakThai: 'ดิม ดี-บี พาธ แอส สตริง',
+            whatItDoes: 'จองตัวแปรชื่อ dbPath ชนิดข้อความ (String) สำหรับเก็บเส้นทางที่อยู่ของไฟล์ฐานข้อมูล',
+            usedWith: 'คำสั่ง Dim และตัวดำเนินการต่อข้อความ &',
+            whyNeeded: 'เพื่อให้เก็บตำแหน่งไฟล์ Database1.accdb ไว้เรียกใช้ง่ายและอ่านโค้ดได้ชัดเจน'
+          },
+          {
+            lineNo: 4,
+            lineCode: '    dbPath = ThisWorkbook.Path & "\\Database1.accdb"',
+            speakThai: 'ดี-บี พาธ อี-ควอลส์ ดิส-เวิร์ค-บุ๊ค พาธ แอนด์ ดา-ต้า-เบส วัน ด็อท เอ-ซี-ซี-ดี-บี',
+            whatItDoes: 'นำโฟลเดอร์ของไฟล์ Excel ปัจจุบัน (ThisWorkbook.Path) มาต่อกับชื่อไฟล์ \\Database1.accdb',
+            usedWith: 'ThisWorkbook.Path และเครื่องหมาย & สำหรับต่อข้อความ',
+            whyNeeded: 'ช่วยให้ย้ายโฟลเดอร์งานไปไว้ที่เครื่องอื่นหรือไดรฟ์อื่นได้โดยไม่ต้องแก้เส้นทางไฟล์โค้ดใหม่'
+          },
+          {
+            lineNo: 5,
+            lineCode: '    Set conn = CreateObject("ADODB.Connection")',
+            speakThai: 'เซ็ท คอนน์ อี-ควอลส์ ครี-เอท อ็อบ-เจ็คท์ แอค-ทีฟ-เอ็กซ์ ดา-ต้า อ็อบ-เจ็คท์ส คอน-เน็ค-ชั่น',
+            whatItDoes: 'สร้างอินสแตนซ์ของ ADODB.Connection แบบ Late Binding แล้วผูกเข้ากับตัวแปร conn ด้วยคำว่า Set',
+            usedWith: 'คีย์เวิร์ด Set และฟังก์ชัน CreateObject(...)',
+            whyNeeded: 'ช่วยให้โค้ดรันได้ทันทีโดยไม่ต้องไปตั้งค่าอ้างอิงไลบรารี (Tools > References) บนทุกเครื่อง'
+          },
+          {
+            lineNo: 6,
+            lineCode: '    conn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & dbPath & ";"',
+            speakThai: 'คอนน์ โอ-เพ่น โพร-ไว-เดอร์ อี-ควอลส์ ไม-โคร-ซอฟท์ เอ-ซี-อี โอ-แอล-อี-ดี-บี ทเวลฟ์ ด็อท ซี-โร ดา-ต้า ซอร์ส อี-ควอลส์ ดี-บี พาธ',
+            whatItDoes: 'สั่งเปิดการเชื่อมต่อจริงไปยังไฟล์ Access ผ่านไดรเวอร์ Microsoft.ACE.OLEDB.12.0 และระบุที่อยู่ไฟล์ใน Data Source',
+            usedWith: 'เมธอด .Open และ Connection String ของไฟล์ .accdb',
+            whyNeeded: 'หากไม่สั่ง .Open จะไม่สามารถส่งคำสั่ง SQL หรือดึงข้อมูลจากไฟล์ Access ได้'
+          },
+          {
+            lineNo: 7,
+            lineCode: '    conn.Close',
+            speakThai: 'คอนน์ โคลส',
+            whatItDoes: 'สั่งปิดการเชื่อมต่อฐานข้อมูลเมื่อใช้งานเสร็จสิ้น',
+            usedWith: 'อ็อบเจกต์ conn ที่เปิดไว้ด้วย conn.Open',
+            whyNeeded: 'เพื่อปลดล็อกไฟล์ฐานข้อมูลและลดโอกาสเกิดไฟล์ล็อก (.laccdb) ค้าง'
+          },
+          {
+            lineNo: 8,
+            lineCode: '    Set conn = Nothing',
+            speakThai: 'เซ็ท คอนน์ อี-ควอลส์ นัท-ธิง',
+            whatItDoes: 'ล้างค่าอ็อบเจกต์ conn และคืนหน่วยความจำกลับสู่ระบบ',
+            usedWith: 'คีย์เวิร์ด Set และ Nothing',
+            whyNeeded: 'เป็นแนวปฏิบัติที่ดี (Best Practice) ของ VBA เพื่อจัดการหน่วยความจำให้สะอาด'
+          },
+          {
+            lineNo: 9,
+            lineCode: 'End Sub',
+            speakThai: 'เอ็นด์ ซับ',
+            whatItDoes: 'ระบุจุดสิ้นสุดของ Subroutine ConnectAccess_ADODB',
+            usedWith: 'Sub ... ในบรรทัดแรก',
+            whyNeeded: 'ปิดบล็อกคำสั่งย่อยให้สมบูรณ์ตามไวยากรณ์ของ VBA'
+          }
+        ],
+        words: [
+          { token: 'Sub / End Sub', phonetic: 'ซับ / เอ็นด์ ซับ', role: 'โครงสร้างเปิด-ปิดชุดคำสั่งย่อย', usedWith: 'ชื่อฟังก์ชันย่อยและพารามิเตอร์', purpose: 'กำหนดขอบเขตเริ่มต้นและสิ้นสุดของชุดคำสั่ง VBA' },
+          { token: 'Dim ... As ...', phonetic: 'ดิม แอส', role: 'คำสั่งประกาศตัวแปรและชนิดข้อมูล', usedWith: 'ชื่อตัวแปร และชนิดข้อมูล (Object, String)', purpose: 'จองพื้นที่ในหน่วยความจำและกำหนดชนิดของข้อมูลที่จะเก็บ' },
+          { token: 'ThisWorkbook.Path', phonetic: 'ดิส-เวิร์ค-บุ๊ค พาธ', role: 'พร็อพเพอร์ตี้ที่อยู่โฟลเดอร์ไฟล์ Excel', usedWith: 'ตัวดำเนินการ & ต่อชื่อไฟล์', purpose: 'ดึงพาธโฟลเดอร์ที่ไฟล์ Excel ปัจจุบันถูกบันทึกอยู่อัตโนมัติ' },
+          { token: 'Set ... = CreateObject(...)', phonetic: 'เซ็ท ครี-เอท อ็อบ-เจ็คท์', role: 'การสร้างอ็อบเจกต์แบบ Late Binding', usedWith: '"ADODB.Connection"', purpose: 'สร้างอ็อบเจกต์เชื่อมต่อฐานข้อมูลโดยไม่ต้องพึ่ง Reference ล่วงหน้า' },
+          { token: 'conn.Open ...', phonetic: 'คอนน์ โอ-เพ่น', role: 'เมธอดเปิดการเชื่อมต่อ', usedWith: 'Connection String (Provider & Data Source)', purpose: 'เปิดช่องทางการสื่อสารระหว่าง VBA กับไฟล์ฐานข้อมูล Access' },
+          { token: 'Microsoft.ACE.OLEDB.12.0', phonetic: 'ไม-โคร-ซอฟท์ เอ-ซี-อี โอ-แอล-อี-ดี-บี ทเวลฟ์ ด็อท ซี-โร', role: 'ชื่อ Provider สำหรับไฟล์ Access', usedWith: 'Connection String ใน conn.Open', purpose: 'ระบุตัวกลางสำหรับอ่าน/เขียนไฟล์ฐานข้อมูล .accdb และ .mdb' },
+          { token: 'conn.Close / Nothing', phonetic: 'คอนน์ โคลส / นัท-ธิง', role: 'การปิดการเชื่อมต่อและคืนหน่วยความจำ', usedWith: 'Set conn = Nothing', purpose: 'ปิดการเชื่อมต่ออย่างปลอดภัยและคืนทรัพยากรระบบหลังจบงาน' }
+        ]
+      }
+    ];
+
+    let activeAnatomyIdx = 0;
+
+    function initCodeAnatomyRoom() {
+      selectAnatomySample(0);
+    }
+
+    function selectAnatomySample(idx) {
+      activeAnatomyIdx = idx;
+      const sample = codeAnatomySamples[idx];
+
+      document.getElementById('anatomyCodeList').innerHTML = codeAnatomySamples.map((item, i) => `
+        <button type="button" onclick="selectAnatomySample(${i})" class="w-full text-left p-3 rounded-2xl border transition ${
+          i === idx ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+        }">
+          <div class="text-[11px] font-bold ${i === idx ? 'text-slate-900' : 'text-amber-700'}">${item.badge}</div>
+          <div class="text-xs sm:text-sm font-bold mt-0.5">${item.title}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('anatomyHeaderCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-xs font-bold">${sample.badge}</span>
+          <span class="text-xs font-semibold text-amber-950">เจาะลึกทีละบรรทัด + ทีละคำ</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">${sample.title}</h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>ภาพรวมว่าใช้เพื่ออะไร:</strong> ${sample.purpose}</p>
+      `;
+
+      document.getElementById('anatomyFileTitle').textContent = sample.file;
+      document.getElementById('anatomyFullCodePre').innerHTML = highlightCode(sample.code);
+
+      const speakBtn = document.getElementById('anatomySpeakBtn');
+      speakBtn.onclick = () => speakThai(sample.speakSummary);
+
+      const copyBtn = document.getElementById('anatomyCopyBtn');
+      copyBtn.onclick = () => copyCode(sample.code);
+
+      document.getElementById('anatomyLinesContainer').innerHTML = sample.lines.map(ln => `
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-code text-xs font-bold">บรรทัดที่ ${ln.lineNo}</span>
+            <button type="button" onclick="speakThai('${ln.speakThai.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+              🔊 อ่านบรรทัดนี้
+            </button>
+          </div>
+          <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-3 rounded-xl overflow-x-auto leading-relaxed">${highlightCode(ln.lineCode)}</pre>
+          <p class="text-xs font-semibold text-indigo-700">🗣️ คำอ่าน: ${ln.speakThai}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-slate-700">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-900 mb-0.5">ทำหน้าที่อะไร:</div>
+              <div>${ln.whatItDoes}</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <div class="font-bold text-indigo-900 mb-0.5">ใช้กับอะไร:</div>
+              <div>${ln.usedWith}</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <div class="font-bold text-emerald-900 mb-0.5">ใช้เพื่ออะไร:</div>
+              <div>${ln.whyNeeded}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('anatomyWordsContainer').innerHTML = sample.words.map(w => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+          <div class="space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <code class="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 font-code text-xs font-bold">${w.token}</code>
+              <button type="button" onclick="speakThai('${w.phonetic.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-semibold transition shrink-0">
+                🔊 ชายไทย
+              </button>
+            </div>
+            <div class="text-xs font-semibold text-indigo-700">🗣️ คำอ่าน: ${w.phonetic}</div>
+            <div class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 inline-block px-2 py-0.5 rounded-md">${w.role}</div>
+          </div>
+          <div class="space-y-1 text-xs text-slate-700 pt-1 border-t border-slate-200/80">
+            <div><span class="font-bold text-slate-900">ใช้กับอะไร:</span> ${w.usedWith}</div>
+            <div><span class="font-bold text-emerald-900">เพื่ออะไร:</span> ${w.purpose}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // 10. ROOM 4: CUSTOM PASTE & FILE UPLOAD ANALYZER
+    // ==========================================
+    const customSampleSnippets = {
+      sql: `SELECT department, COUNT(*) AS total_staff, SUM(salary) AS total_salary\nFROM employees\nWHERE salary >= 20000\nGROUP BY department\nHAVING COUNT(*) >= 2\nORDER BY total_salary DESC;`,
+      vba: `Dim FilePath As Variant\nFilePath = Application.GetOpenFilename( _\n    FileFilter:="Text Files (*.txt),*.txt", _\n    Title:="Select TEXT File")\nIf FilePath <> False Then\n    Workbooks.OpenText Filename:=FilePath\nEnd If`
+    };
+
+    const tokenDictionary = {
+      // VBA File Dialog & Line Continuation Tokens
+      'APPLICATION': { phonetic: 'แอป-พลิ-เค-ชั่น', role: 'อ็อบเจกต์หลักของโปรแกรม Excel', usedWith: 'Application.GetOpenFilename, Application.ScreenUpdating', purpose: 'อ้างอิงตัวโปรแกรม Excel ทั้งหมดเพื่อเรียกใช้หน้าต่างเลือกไฟล์หรือคำสั่งระดับโปรแกรม' },
+      'GETOPENFILENAME': { phonetic: 'เก็ท โอ-เพ่น ไฟล์-เนม', role: 'คำสั่งเปิดหน้าต่าง Browse เพื่อเลือกไฟล์', usedWith: 'Application.GetOpenFilename(FileFilter:=..., Title:=...)', purpose: 'เปิดหน้าต่างให้ผู้ใช้เลือกไฟล์จากโฟลเดอร์ แล้วคืนค่าเส้นทางและชื่อไฟล์ที่เลือก (หรือ False ถ้ากดยกเลิก)' },
+      'FILEFILTER': { phonetic: 'ไฟล์-ฟิล-เตอร์', role: 'พารามิเตอร์กรองนามสกุลไฟล์ที่แสดงในหน้าต่างเลือกไฟล์', usedWith: 'FileFilter:="Text Files (*.txt),*.txt"', purpose: 'กำหนดให้หน้าต่างเลือกไฟล์แสดงเฉพาะนามสกุลไฟล์ที่ต้องการ เช่น .txt หรือ .xlsx' },
+      'TITLE': { phonetic: 'ไท-เทิล', role: 'พารามิเตอร์ตั้งชื่อหัวข้อหน้าต่าง Dialog', usedWith: 'Title:="Select TEXT File"', purpose: 'กำหนดข้อความหัวข้อด้านบนสุดของหน้าต่าง Browse เลือกไฟล์' },
+      '_': { phonetic: 'อัน-เดอร์-สกอร์ (Line Continuation)', role: 'เครื่องหมายต่อคำสั่ง VBA ไปยังบรรทัดถัดไป', usedWith: 'วางท้ายบรรทัดโดยมีเว้นวรรคนำหน้า เช่น ( _', purpose: 'ใช้ตัดคำสั่ง VBA ที่ยาวเกินไปให้ขึ้นบรรทัดใหม่ได้โดยไม่เกิด Syntax Error' },
+      'WORKBOOKS': { phonetic: 'เวิร์ค-บุ๊คส์', role: 'คอลเลกชันสมุดงาน Excel ทั้งหมด', usedWith: 'Workbooks.Open หรือ Workbooks.OpenText', purpose: 'จัดการเปิด ปิด หรืออ้างอิงไฟล์สมุดงาน Excel' },
+      'OPENTEXT': { phonetic: 'โอ-เพ่น เท็กซ์', role: 'คำสั่งเปิดไฟล์ข้อความ (.txt / .csv) เข้ามาใน Excel', usedWith: 'Workbooks.OpenText Filename:=FilePath', purpose: 'ดึงไฟล์ข้อความตามตำแหน่งที่เลือกมาเปิดแปลงเป็นตารางใน Excel' },
+      'FILENAME': { phonetic: 'ไฟล์-เนม', role: 'พารามิเตอร์ระบุตำแหน่งและชื่อไฟล์ที่จะเปิด', usedWith: 'Filename:=FilePath', purpose: 'ส่งพาธไฟล์ที่ผู้ใช้เลือกให้กับคำสั่งเปิดไฟล์' },
+      'VARIANT': { phonetic: 'แว-รี-แอ้นท์', role: 'ชนิดข้อมูลอเนกประสงค์ใน VBA', usedWith: 'Dim FilePath As Variant', purpose: 'เก็บได้ทั้งข้อความเส้นทางไฟล์ (String) และค่า False เมื่อผู้ใช้กดยกเลิกหน้าต่างเลือกไฟล์' },
+
+      // SQL Keywords & Clauses
+      'SELECT': { phonetic: 'ซี-เล็คท์', role: 'คำสั่งดึงข้อมูล (SQL DQL)', usedWith: 'ชื่อคอลัมน์ นิพจน์ หรือฟังก์ชัน เช่น COUNT(*), SUM()', purpose: 'ระบุคอลัมน์หรือค่าคำนวณที่ต้องการให้ฐานข้อมูลแสดงผลลัพธ์' },
+      'FROM': { phonetic: 'ฟรอม', role: 'คีย์เวิร์ดระบุตารางต้นทาง', usedWith: 'ชื่อตาราง เช่น employees, departments', purpose: 'ระบุว่าข้อมูลหลักที่ต้องการประมวลผลมาจากตารางใด' },
+      'WHERE': { phonetic: 'แวร์', role: 'คำสั่งกรองแถวข้อมูลตามเงื่อนไข', usedWith: 'เงื่อนไขเปรียบเทียบ (=, >, <, >=, <=, LIKE, IN, BETWEEN, AND, OR)', purpose: 'คัดกรองเฉพาะแถวข้อมูลที่ตรงกับเงื่อนไขก่อนจัดกลุ่มหรือแสดงผล' },
+      'GROUP': { phonetic: 'กรุ๊ป', role: 'ส่วนหนึ่งของคำสั่งจัดกลุ่ม GROUP BY', usedWith: 'คำว่า BY ตามด้วยคอลัมน์ที่ต้องการแบ่งกลุ่ม', purpose: 'จัดกลุ่มแถวที่มีค่าเหมือนกันเข้าด้วยกันเพื่อสรุปผลรายกลุ่ม' },
+      'BY': { phonetic: 'บาย', role: 'คำเชื่อมระบุเกณฑ์จัดกลุ่มหรือเรียงลำดับ', usedWith: 'GROUP BY (จัดกลุ่ม) หรือ ORDER BY (เรียงลำดับ)', purpose: 'ระบุคอลัมน์ที่ใช้เป็นหลักในการจัดกลุ่มหรือเรียงลำดับข้อมูล' },
+      'HAVING': { phonetic: 'แฮฟ-วิ่ง', role: 'คำสั่งกรองกลุ่มข้อมูลหลัง GROUP BY', usedWith: 'เงื่อนไขของฟังก์ชันสรุปผล เช่น COUNT(*) >= 3, SUM(salary) > 50000', purpose: 'คัดกรองเฉพาะกลุ่มที่ผ่านเกณฑ์หลังจากคำนวณยอดรวมหรือจำนวนเสร็จแล้ว' },
+      'ORDER': { phonetic: 'ออร์-เดอร์', role: 'ส่วนหนึ่งของคำสั่งเรียงลำดับ ORDER BY', usedWith: 'BY ตามด้วยคอลัมน์ และ ASC หรือ DESC', purpose: 'กำหนดการเรียงลำดับแถวผลลัพธ์ก่อนแสดงผล' },
+      'ASC': { phonetic: 'แอส-เซน-ดิ้ง', role: 'เรียงลำดับจากน้อยไปมาก (A-Z / เก่าไปใหม่)', usedWith: 'ORDER BY คอลัมน์ ASC', purpose: 'เรียงลำดับข้อมูลจากค่าน้อยที่สุดไปหาค่ามากที่สุด' },
+      'DESC': { phonetic: 'ดี-เซน-ดิ้ง', role: 'เรียงลำดับจากมากไปน้อย (Z-A / ใหม่ไปเก่า)', usedWith: 'ORDER BY คอลัมน์ DESC', purpose: 'เรียงลำดับข้อมูลจากค่ามากที่สุดไปหาค่าน้อยที่สุด' },
+      'AS': { phonetic: 'แอส', role: 'คีย์เวิร์ดตั้งชื่อเล่น (Alias)', usedWith: 'คอลัมน์ ฟังก์ชัน หรือตาราง เพื่อตั้งชื่อใหม่ให้อ่านง่าย', purpose: 'กำหนดชื่อแสดงผลใหม่ให้คอลัมน์หรือชื่อย่อให้ตาราง' },
+      'FILEPATH': { phonetic: 'ไฟล์-พาธ', role: 'ตัวแปรเก็บเส้นทางและชื่อไฟล์', usedWith: 'Dim FilePath As Variant และ Application.GetOpenFilename', purpose: 'เก็บที่อยู่เต็มของไฟล์ที่ผู้ใช้เลือกจากหน้าต่าง Browse' },
+      'COUNT': { phonetic: 'เคานท์', role: 'ฟังก์ชันนับจำนวนแถว (Aggregate)', usedWith: 'COUNT(*) หรือ COUNT(ชื่อคอลัมน์)', purpose: 'นับจำนวนรายการทั้งหมดในแต่ละกลุ่มหรือทั้งตาราง' },
+      'SUM': { phonetic: 'ซัม', role: 'ฟังก์ชันหาผลรวมตัวเลข (Aggregate)', usedWith: 'SUM(ชื่อคอลัมน์ตัวเลข)', purpose: 'บวกผลรวมค่าตัวเลขในคอลัมน์ที่ระบุ' },
+      'EMPLOYEES': { phonetic: 'เอ็ม-พลอย-ยีส์', role: 'ชื่อตารางพนักงาน', usedWith: 'FROM employees, INSERT INTO employees, UPDATE employees', purpose: 'อ้างอิงตารางเก็บข้อมูลพนักงานในฐานข้อมูล' },
+      'DEPARTMENT': { phonetic: 'ดิ-พาร์ท-เม้นท์', role: 'ชื่อคอลัมน์แผนก', usedWith: 'SELECT, WHERE, GROUP BY', purpose: 'ระบุรหัสหรือชื่อแผนกของพนักงาน' },
+      'SALARY': { phonetic: 'แซ-ละ-รี่', role: 'ชื่อคอลัมน์เงินเดือน', usedWith: 'SELECT, WHERE, SUM(salary), ORDER BY', purpose: 'เก็บและคำนวณข้อมูลเงินเดือนพนักงาน' },
+      'TOTAL_STAFF': { phonetic: 'โท-เทิล สตาฟ', role: 'ชื่อคอลัมน์ผลลัพธ์จำนวนพนักงาน', usedWith: 'COUNT(*) AS total_staff', purpose: 'ตั้งชื่อหัวคอลัมน์ผลลัพธ์ของจำนวนพนักงานรวม' },
+      'TOTAL_SALARY': { phonetic: 'โท-เทิล แซ-ละ-รี่', role: 'ชื่อคอลัมน์ผลลัพธ์เงินเดือนรวม', usedWith: 'SUM(salary) AS total_salary', purpose: 'ตั้งชื่อหัวคอลัมน์ผลลัพธ์ของยอดเงินเดือนรวม' },
+      'INSERT': { phonetic: 'อิน-เสิร์ท', role: 'คำสั่งเพิ่มข้อมูลใหม่ (SQL DML)', usedWith: 'INTO ชื่อตาราง (...) VALUES (...)', purpose: 'แทรกแถวข้อมูลใหม่เข้าไปในตารางฐานข้อมูล' },
+      'INTO': { phonetic: 'อิน-ทู', role: 'คำเชื่อมระบุตารางปลายทาง', usedWith: 'INSERT INTO ชื่อตาราง', purpose: 'ระบุตารางที่จะนำข้อมูลใหม่เข้าไปบันทึก' },
+      'VALUES': { phonetic: 'แวล-ยูส์', role: 'คีย์เวิร์ดระบุค่าข้อมูลที่จะเพิ่ม', usedWith: 'วงเล็บรายการค่า (...)', purpose: 'ส่งค่าข้อมูลแต่ละคอลัมน์เรียงตามลำดับเพื่อบันทึกลงตาราง' },
+      'UPDATE': { phonetic: 'อัป-เดท', role: 'คำสั่งแก้ไขข้อมูลเดิม (SQL DML)', usedWith: 'ชื่อตาราง SET คอลัมน์ = ค่าใหม่ WHERE ...', purpose: 'ปรับปรุงค่าข้อมูลที่มีอยู่แล้วในตารางตามเงื่อนไขที่กำหนด' },
+      'SET': { phonetic: 'เซ็ท', role: 'คีย์เวิร์ดกำหนดค่าใหม่ที่จะแก้ไข', usedWith: 'UPDATE ชื่อตาราง SET คอลัมน์ = ค่าใหม่', purpose: 'ระบุคอลัมน์และค่าใหม่ที่ต้องการอัปเดต' },
+      'DELETE': { phonetic: 'ดี-ลีท', role: 'คำสั่งลบแถวข้อมูล (SQL DML)', usedWith: 'FROM ชื่อตาราง WHERE ...', purpose: 'ลบแถวข้อมูลออกจากตารางตามเงื่อนไขที่ระบุ' },
+      'JOIN': { phonetic: 'จอยน์', role: 'คำสั่งเชื่อมตารางเข้าด้วยกัน', usedWith: 'INNER JOIN / LEFT JOIN ชื่อตาราง ON เงื่อนไขเชื่อม', purpose: 'นำข้อมูลจากอีกตารางมาเชื่อมโยงกันตามคอลัมน์ที่สัมพันธ์กัน' },
+      'INNER': { phonetic: 'อิน-เนอร์', role: 'ประเภท JOIN แบบเอาเฉพาะคู่ที่ตรงกันทั้ง 2 ตาราง', usedWith: 'JOIN ... ON ...', purpose: 'แสดงเฉพาะแถวที่มีข้อมูลจับคู่กันได้ทั้งสองตาราง' },
+      'LEFT': { phonetic: 'เลฟท์', role: 'ประเภท JOIN แบบเก็บตารางฝั่งซ้ายทั้งหมด', usedWith: 'JOIN ... ON ...', purpose: 'เก็บแถวจากตารางฝั่งซ้ายไว้ทั้งหมด แม้ฝั่งขวาไม่มีคู่ (ให้เป็น NULL)' },
+      'ON': { phonetic: 'ออน', role: 'คีย์เวิร์ดระบุเงื่อนไขการจับคู่ตาราง', usedWith: 'JOIN ตาราง ON ตาราง1.คอลัมน์ = ตาราง2.คอลัมน์', purpose: 'กำหนดคอลัมน์คีย์ที่ใช้จับคู่ข้อมูลระหว่างสองตาราง' },
+      'AND': { phonetic: 'แอนด์', role: 'ตัวดำเนินการตรรกะ "และ"', usedWith: 'WHERE หรือ HAVING เพื่อเชื่อมเงื่อนไขที่ต้องเป็นจริงพร้อมกัน', purpose: 'บังคับให้ทุกเงื่อนไขที่เชื่อมด้วย AND เป็นจริงทั้งหมด' },
+      'OR': { phonetic: 'ออร์', role: 'ตัวดำเนินการตรรกะ "หรือ"', usedWith: 'WHERE หรือ HAVING เพื่อเชื่อมเงื่อนไขทางเลือก', purpose: 'ให้แถวผ่านเงื่อนไขเมื่อเงื่อนไขใดเงื่อนไขหนึ่งเป็นจริง' },
+      'LIKE': { phonetic: 'ไลค์', role: 'ตัวดำเนินการค้นหารูปแบบข้อความ', usedWith: 'WHERE คอลัมน์ LIKE \'รูปแบบ%\'', purpose: 'ค้นหาข้อความที่ตรงกับบางส่วนหรือรูปแบบที่กำหนดร่วมกับ % หรือ _' },
+      'BETWEEN': { phonetic: 'บี-ทวีน', role: 'ตัวดำเนินการกำหนดช่วงค่า (ระหว่าง ... ถึง ...)', usedWith: 'WHERE คอลัมน์ BETWEEN ค่าต้น AND ค่าปลาย', purpose: 'กรองข้อมูลที่อยู่ระหว่างค่าเริ่มต้นถึงค่าสิ้นสุด (รวมขอบด้วย)' },
+      'IN': { phonetic: 'อิน', role: 'ตัวดำเนินการตรวจสอบว่าอยู่ในรายการที่กำหนดหรือไม่', usedWith: 'WHERE คอลัมน์ IN (\'A\', \'B\', \'C\')', purpose: 'ตรวจสอบว่าค่าตรงกับรายการใดรายการหนึ่งในวงเล็บหรือไม่' },
+      'NULL': { phonetic: 'นัล', role: 'ค่าว่าง / ไม่มีข้อมูลในฐานข้อมูล', usedWith: 'IS NULL หรือ IS NOT NULL หรือ COALESCE() / Nz()', purpose: 'แสดงถึงช่องข้อมูลที่ยังไม่มีค่าหรือปล่อยว่างไว้' },
+      'CREATE': { phonetic: 'ครี-เอท', role: 'คำสั่งสร้างอ็อบเจกต์ฐานข้อมูล (DDL)', usedWith: 'TABLE ชื่อตาราง (...)', purpose: 'สร้างตารางหรือโครงสร้างใหม่ในฐานข้อมูล' },
+      'TABLE': { phonetic: 'เท-เบิล', role: 'ตารางเก็บข้อมูลในฐานข้อมูล', usedWith: 'CREATE TABLE, ALTER TABLE, DROP TABLE', purpose: 'ระบุว่ากำลังทำงานกับโครงสร้างตารางข้อมูล' },
+      'PRIMARY': { phonetic: 'ไพ-มา-รี่', role: 'ส่วนหนึ่งของ PRIMARY KEY (คีย์หลัก)', usedWith: 'KEY หลังคอลัมน์หรือท้ายคำสั่งสร้างตาราง', purpose: 'ระบุคีย์หลักประจำแถวที่ห้ามซ้ำและห้ามว่าง' },
+      'FOREIGN': { phonetic: 'ฟอ-เรน', role: 'ส่วนหนึ่งของ FOREIGN KEY (คีย์นอก)', usedWith: 'KEY (...) REFERENCES ตารางแม่(...)', purpose: 'เชื่อมความสัมพันธ์ของคอลัมน์ไปยังคีย์หลักของอีกตาราง' },
+      'KEY': { phonetic: 'คีย์', role: 'คีย์ในโครงสร้างตาราง', usedWith: 'PRIMARY KEY หรือ FOREIGN KEY', purpose: 'กำหนดคุณสมบัติคีย์หลักหรือคีย์เชื่อมโยงของตาราง' },
+
+      // VBA Keywords & Objects
+      'SUB': { phonetic: 'ซับ', role: 'คำสั่งเปิดบล็อกชุดคำสั่งย่อย (VBA Subroutine)', usedWith: 'ชื่อ Sub และปิดท้ายด้วย End Sub', purpose: 'สร้างชุดคำสั่ง VBA สำหรับทำงานหรือรับคำสั่งรัน' },
+      'END': { phonetic: 'เอ็นด์', role: 'คำสั่งปิดบล็อกโครงสร้าง (End Sub / End If / End Function)', usedWith: 'Sub, Function, If, Select', purpose: 'ระบุจุดสิ้นสุดของบล็อกคำสั่งใน VBA' },
+      'FUNCTION': { phonetic: 'ฟัง-ก์-ชั่น', role: 'คำสั่งสร้างฟังก์ชันที่คืนค่ากลับได้ (VBA Function)', usedWith: 'พารามิเตอร์ ชนิดค่าคืนกลับ และ End Function', purpose: 'สร้างฟังก์ชันที่ประมวลผลและส่งผลลัพธ์กลับไปให้ผู้เรียกใช้' },
+      'DIM': { phonetic: 'ดิม', role: 'คำสั่งประกาศตัวแปรใน VBA', usedWith: 'ชื่อตัวแปร As ชนิดข้อมูล', purpose: 'จองพื้นที่ในหน่วยความจำเพื่อเก็บข้อมูลตามชื่อและชนิดที่กำหนด' },
+      'SET': { phonetic: 'เซ็ท', role: 'คำสั่งกำหนดค่าอ็อบเจกต์ใน VBA', usedWith: 'ตัวแปร Object = อ็อบเจกต์หรือ CreateObject(...)', purpose: 'ผูกอ้างอิงอ็อบเจกต์ (เช่น Connection, Recordset, Worksheet) เข้ากับตัวแปร' },
+      'IF': { phonetic: 'อิฟ', role: 'คำสั่งตรวจสอบเงื่อนไขใน VBA', usedWith: 'Then ... Else ... End If', purpose: 'เลือกทำงานตามเงื่อนไขที่เป็นจริงหรือเท็จ' },
+      'THEN': { phonetic: 'เด็น', role: 'คีย์เวิร์ดหลังเงื่อนไขในคำสั่ง If', usedWith: 'If เงื่อนไข Then ...', purpose: 'ระบุส่วนคำสั่งที่จะทำงานเมื่อเงื่อนไขเป็นจริง' },
+      'ELSE': { phonetic: 'เอ็ลส์', role: 'คีย์เวิร์ดระบุกรณีอื่นเมื่อเงื่อนไขไม่เป็นจริง', usedWith: 'If ... Then ... Else ... End If', purpose: 'กำหนดทางเลือกสำรองเมื่อเงื่อนไขหลักไม่เป็นจริง' },
+      'FOR': { phonetic: 'ฟอร์', role: 'คำสั่งเริ่มต้นการวนซ้ำแบบกำหนดรอบ', usedWith: 'ตัวแปร = ค่าเริ่ม To ค่าจบ ... Next', purpose: 'วนรันคำสั่งซ้ำตามช่วงลำดับที่กำหนด' },
+      'NEXT': { phonetic: 'เน็กซ์', role: 'คำสั่งเลื่อนรอบถัดไปของลูป For', usedWith: 'For ตัวแปร = ... Next ตัวแปร', purpose: 'ขยับตัวแปรนับรอบไปยังค่าถัดไปและวนซ้ำต่อ' },
+      'DO': { phonetic: 'ดู', role: 'คำสั่งเริ่มต้นบล็อกการวนซ้ำแบบมีเงื่อนไข', usedWith: 'Until หรือ While ... Loop', purpose: 'เริ่มต้นลูปทำงานซ้ำจนกว่าเงื่อนไขจะเป็นไปตามที่กำหนด' },
+      'UNTIL': { phonetic: 'อัน-ทิล', role: 'คำสั่งวนซ้ำ "จนกว่า" เงื่อนไขจะเป็นจริง', usedWith: 'Do Until เงื่อนไข (เช่น rs.EOF)', purpose: 'ทำซ้ำต่อไปเรื่อย ๆ จนกว่าเงื่อนไขจะกลายเป็นจริง (เช่น อ่านจนสุด Recordset)' },
+      'LOOP': { phonetic: 'ลูป', role: 'คำสั่งปิดท้ายบล็อก Do Until / Do While', usedWith: 'Do Until / Do While ... Loop', purpose: 'วนกลับไปตรวจสอบเงื่อนไขที่ต้นบล็อก Do ใหม่' },
+      'STRING': { phonetic: 'สตริง', role: 'ชนิดข้อมูลข้อความตัวอักษร', usedWith: 'Dim ตัวแปร As String', purpose: 'เก็บข้อมูลตัวอักษร ข้อความ หรือข้อความ SQL' },
+      'LONG': { phonetic: 'ลอง', role: 'ชนิดข้อมูลจำนวนเต็มขนาดใหญ่', usedWith: 'Dim ตัวแปร As Long', purpose: 'เก็บตัวเลขจำนวนเต็ม (นิยมใช้แทน Integer ใน VBA)' },
+      'DATE': { phonetic: 'เดท', role: 'ชนิดข้อมูลวันที่/เวลา หรือฟังก์ชันคืนค่าวันปัจจุบัน', usedWith: 'Dim ตัวแปร As Date หรือค่าวันที่ปัจจุบัน', purpose: 'จัดการข้อมูลวันที่และเวลาอย่างถูกต้องตามชนิดข้อมูล' },
+      'OBJECT': { phonetic: 'อ็อบ-เจ็คท์', role: 'ชนิดข้อมูลอ็อบเจกต์ทั่วไปใน VBA', usedWith: 'Dim ตัวแปร As Object', purpose: 'เก็บอ็อบเจกต์ เช่น ADODB.Connection, ADODB.Recordset, Command' },
+      'CREATEOBJECT': { phonetic: 'ครี-เอท อ็อบ-เจ็คท์', role: 'ฟังก์ชันสร้างอ็อบเจกต์แบบ Late Binding ใน VBA', usedWith: 'Set ตัวแปร = CreateObject("ชื่ออ็อบเจกต์")', purpose: 'สร้างอ็อบเจกต์ภายนอก/COM เช่น ADODB.Connection โดยไม่ต้องตั้ง Reference' },
+      'THISWORKBOOK': { phonetic: 'ดิส-เวิร์ค-บุ๊ค', role: 'อ็อบเจกต์สมุดงาน Excel ปัจจุบันที่รันโค้ดอยู่', usedWith: '.Path หรือ .Sheets(...)', purpose: 'อ้างอิงถึงไฟล์ Excel ที่โค้ด VBA กำลังทำงานอยู่' },
+      'PATH': { phonetic: 'พาธ', role: 'พร็อพเพอร์ตี้ที่อยู่โฟลเดอร์ของไฟล์', usedWith: 'ThisWorkbook.Path', purpose: 'ดึงตำแหน่งโฟลเดอร์ที่เก็บไฟล์งานปัจจุบัน' },
+      'OPEN': { phonetic: 'โอ-เพ่น', role: 'เมธอดเปิดการเชื่อมต่อหรือเปิด Recordset', usedWith: 'conn.Open ConnectionString หรือ rs.Open SQL, conn', purpose: 'เปิดการเชื่อมต่อไปยังฐานข้อมูลหรือเปิดชุดข้อมูล Recordset เพื่ออ่าน' },
+      'CLOSE': { phonetic: 'โคลส', role: 'เมธอดปิดการเชื่อมต่อหรือปิด Recordset', usedWith: 'conn.Close หรือ rs.Close', purpose: 'ปิดการเชื่อมต่อหรือชุดข้อมูลเพื่อคืนทรัพยากรและปลดล็อกไฟล์' },
+      'EXECUTE': { phonetic: 'เอ็ก-ซี-คิวท์', role: 'เมธอดสั่งรันคำสั่ง SQL ที่เปลี่ยนแปลงข้อมูลหรือคำสั่ง Command', usedWith: 'conn.Execute sql หรือ cmd.Execute', purpose: 'ส่งคำสั่ง INSERT, UPDATE, DELETE หรือคำสั่ง Action ไปประมวลผลในฐานข้อมูล' },
+      'NOTHING': { phonetic: 'นัท-ธิง', role: 'ค่าว่างของตัวแปรอ็อบเจกต์ใน VBA', usedWith: 'Set ตัวแปรObject = Nothing', purpose: 'ยกเลิกการอ้างอิงอ็อบเจกต์และคืนหน่วยความจำเมื่อเลิกใช้' },
+
+      // Additional Common Words & Names for Pure Thai Phonetic Reading
+      'TOTAL': { phonetic: 'โท-เทิล', role: 'คำศัพท์ผลรวม/ทั้งหมด', usedWith: 'total_staff, total_salary', purpose: 'สื่อความหมายว่าผลรวมหรือจำนวนทั้งหมด' },
+      'STAFF': { phonetic: 'สตาฟ', role: 'คำศัพท์พนักงาน/บุคลากร', usedWith: 'total_staff', purpose: 'สื่อความหมายถึงจำนวนพนักงาน' },
+      'NAME': { phonetic: 'เนม', role: 'ชื่อคอลัมน์หรือคำศัพท์ชื่อ', usedWith: 'name, dept_name, manager_name', purpose: 'เก็บข้อมูลชื่อ' },
+      'ID': { phonetic: 'ไอ-ดี', role: 'คอลัมน์รหัสประจำตัว', usedWith: 'id, EventID', purpose: 'เก็บหมายเลขรหัสอ้างอิง' },
+      'TEXT': { phonetic: 'เท็กซ์', role: 'คำศัพท์ข้อความ', usedWith: 'Text Files, OpenText', purpose: 'สื่อถึงข้อมูลข้อความตัวอักษร' },
+      'FILES': { phonetic: 'ไฟล์ส', role: 'คำศัพท์ไฟล์ข้อมูล', usedWith: 'Text Files', purpose: 'สื่อถึงไฟล์ข้อมูล' },
+      'FILE': { phonetic: 'ไฟล์', role: 'คำศัพท์ไฟล์', usedWith: 'Select TEXT File', purpose: 'สื่อถึงไฟล์ข้อมูล' },
+      'TXT': { phonetic: 'ที-เอ็กซ์-ที', role: 'นามสกุลไฟล์ข้อความ (.txt)', usedWith: '*.txt', purpose: 'ระบุชนิดไฟล์ข้อความธรรมดา' },
+      'FALSE': { phonetic: 'ฟอลส์', role: 'ค่าตรรกะเท็จ (หรือค่าเมื่อผู้ใช้กดยกเลิก)', usedWith: 'If FilePath <> False Then', purpose: 'ตรวจสอบว่าผู้ใช้ไม่ได้กดยกเลิกการทำงาน' },
+      'TRUE': { phonetic: 'ทรู', role: 'ค่าตรรกะจริง', usedWith: 'Boolean / เงื่อนไข', purpose: 'ระบุค่าความจริงเป็นจริง' },
+      'CONN': { phonetic: 'คอนน์', role: 'ตัวแปรเชื่อมต่อฐานข้อมูล', usedWith: 'Dim conn As Object', purpose: 'เก็บอ็อบเจกต์การเชื่อมต่อฐานข้อมูล' },
+      'RS': { phonetic: 'อาร์-เอส', role: 'ตัวแปรชุดข้อมูล Recordset', usedWith: 'Dim rs As Object', purpose: 'เก็บผลลัพธ์ข้อมูลที่ดึงมาจากฐานข้อมูล' },
+      'CMD': { phonetic: 'ซี-เอ็ม-ดี', role: 'ตัวแปรคำสั่ง ADODB.Command', usedWith: 'Dim cmd As Object', purpose: 'เก็บคำสั่ง SQL แบบมีพารามิเตอร์' },
+      'SQL': { phonetic: 'เอส-คิว-แอล', role: 'ตัวแปรหรือคำศัพท์ภาษา SQL', usedWith: 'Dim sql As String', purpose: 'เก็บข้อความคำสั่ง SQL' },
+      'DBPATH': { phonetic: 'ดี-บี พาธ', role: 'ตัวแปรเก็บเส้นทางไฟล์ฐานข้อมูล', usedWith: 'Dim dbPath As String', purpose: 'เก็บตำแหน่งไฟล์ฐานข้อมูล Access' },
+      'MSGBOX': { phonetic: 'เมส-เสจ-บ็อกซ์', role: 'คำสั่งแสดงกล่องข้อความแจ้งเตือน', usedWith: 'MsgBox "ข้อความ"', purpose: 'แสดงหน้าต่างข้อความแจ้งให้ผู้ใช้ทราบ' },
+      'DEBUG': { phonetic: 'ดี-บัก', role: 'อ็อบเจกต์ตรวจสอบโค้ด', usedWith: 'Debug.Print', purpose: 'พิมพ์ค่าออกหน้าต่าง Immediate Window เพื่อตรวจสอบ' },
+      'PRINT': { phonetic: 'พริ้นท์', role: 'เมธอดพิมพ์ข้อความใน Immediate Window', usedWith: 'Debug.Print', purpose: 'แสดงค่าตัวแปรหรือข้อความระหว่างทดสอบโค้ด' }
+    };
+
+    function initCustomCodeAnalyzer() {
+      document.getElementById('customCodeInput').value = customSampleSnippets.sql;
+      analyzeCustomCode();
+    }
+
+    function loadCustomSample(type) {
+      const textarea = document.getElementById('customCodeInput');
+      const label = document.getElementById('customEditorLabel');
+      document.getElementById('customFileMetaBar').classList.add('hidden');
+      if (type === 'vba') {
+        textarea.value = customSampleSnippets.vba;
+        label.textContent = 'sample_vba_access.bas';
+      } else {
+        textarea.value = customSampleSnippets.sql;
+        label.textContent = 'sample_sql_query.sql';
+      }
+      analyzeCustomCode();
+      showToast(`โหลดตัวอย่างโค้ด ${type.toUpperCase()} แล้ว`);
+    }
+
+    function clearCustomCodeLab() {
+      document.getElementById('customCodeInput').value = '';
+      document.getElementById('customFileMetaBar').classList.add('hidden');
+      document.getElementById('customEditorLabel').textContent = 'custom_paste_or_upload.code';
+      document.getElementById('customAnalysisResults').innerHTML = `
+        <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-sm text-slate-500">
+          ว่างเปล่าพร้อมใช้งาน — คัดลอกโค้ดมาวางในช่องด้านบน หรือกดปุ่ม <strong>📂 อัปโหลดไฟล์โค้ด</strong> แล้วกด <strong>🔬 วิเคราะห์โค้ดทีละคำ•ทีละบรรทัด</strong>
+        </div>`;
+    }
+
+    function handleCustomCodeFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = String(e.target.result || '');
+        document.getElementById('customCodeInput').value = content;
+        document.getElementById('customEditorLabel').textContent = file.name;
+        document.getElementById('customUploadedFileName').textContent = file.name;
+        document.getElementById('customUploadedFileSize').textContent = file.size.toLocaleString();
+        document.getElementById('customFileMetaBar').classList.remove('hidden');
+        analyzeCustomCode();
+        showToast(`อัปโหลดไฟล์ "${file.name}" และวิเคราะห์เรียบร้อยแล้ว`);
+      };
+      reader.onerror = function () {
+        showToast('ไม่สามารถอ่านไฟล์ที่เลือกได้ กรุณาตรวจสอบไฟล์ข้อความ/โค้ด', '⚠️');
+      };
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    function transliterateEnglishWordToThai(word) {
+      if (!word) return '';
+      if (/[\u0E00-\u0E7F]/.test(word) && !/[a-zA-Z]/.test(word)) return word;
+
+      const upper = word.toUpperCase();
+      if (tokenDictionary[upper]) return tokenDictionary[upper].phonetic;
+
+      const subParts = word
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+        .split(/[_\-\s]+/)
+        .filter(Boolean);
+
+      if (subParts.length > 1) {
+        return subParts.map(p => transliterateEnglishWordToThai(p)).join('-');
+      }
+
+      const letterMap = {
+        A: 'เอ', B: 'บี', C: 'ซี', D: 'ดี', E: 'อี', F: 'เอฟ', G: 'จี',
+        H: 'เอช', I: 'ไอ', J: 'เจ', K: 'เค', L: 'แอล', M: 'เอ็ม', N: 'เอ็น',
+        O: 'โอ', P: 'พี', Q: 'คิว', R: 'อาร์', S: 'เอส', T: 'ที', U: 'ยู',
+        V: 'วี', W: 'ดับเบิล-ยู', X: 'เอ็กซ์', Y: 'วาย', Z: 'แซด'
+      };
+
+      let s = word.toLowerCase();
+      const syllabicRules = [
+        [/tion/g, 'ชั่น'],
+        [/sion/g, 'ชั่น'],
+        [/ment/g, 'เม้นท์'],
+        [/able/g, 'เอ-เบิล'],
+        [/ible/g, 'อิ-เบิล'],
+        [/ing/g, 'อิ้ง'],
+        [/ight/g, 'ไอท์'],
+        [/ough/g, 'โอ'],
+        [/ph/g, 'ฟ'],
+        [/sh/g, 'ช'],
+        [/ch/g, 'ช'],
+        [/th/g, 'ธ'],
+        [/wh/g, 'ว'],
+        [/qu/g, 'คว'],
+        [/ck/g, 'ค'],
+        [/ee/g, 'อี'],
+        [/ea/g, 'อี'],
+        [/oo/g, 'อู'],
+        [/ai/g, 'เอ'],
+        [/ay/g, 'เอ'],
+        [/oa/g, 'โอ'],
+        [/ow/g, 'าว'],
+        [/ou/g, 'าว'],
+        [/er$/g, 'เออร์'],
+        [/or$/g, 'ออร์'],
+        [/ar/g, 'อาร์'],
+        [/al/g, 'ออล']
+      ];
+
+      if (s.length <= 3 && !/[aeiou]/.test(s)) {
+        return s.toUpperCase().split('').map(ch => letterMap[ch] || ch).join('-');
+      }
+
+      for (const [rx, th] of syllabicRules) {
+        s = s.replace(rx, th);
+      }
+
+      const charMap = {
+        a: 'อะ', b: 'บ', c: 'ค', d: 'ด', e: 'เอ', f: 'ฟ', g: 'ก',
+        h: 'ฮ', i: 'อิ', j: 'จ', k: 'ค', l: 'ล', m: 'ม', n: 'น',
+        o: 'โอ', p: 'พ', q: 'ค', r: 'ร', s: 'ส', t: 'ท', u: 'อุ',
+        v: 'ว', w: 'ว', x: 'กซ', y: 'ย', z: 'ซ'
+      };
+
+      const converted = s.split('').map(ch => charMap[ch] || ch).join('');
+      return converted.replace(/([อะเออิโออุ])([อะเออิโออุ])/g, '$1-$2');
+    }
+
+    function convertStringContentToThaiPhonetic(strText) {
+      const inner = strText.replace(/^['"]|['"]$/g, '').trim();
+      if (!inner) return 'ข้อความว่าง';
+      return inner
+        .replace(/\\\./g, ' ')
+        .replace(/\\/g, ' แบ็กสแลช ')
+        .replace(/\*\./g, ' สตาร์ ด็อท ')
+        .replace(/\./g, ' ด็อท ')
+        .replace(/,/g, ' คอมม่า ')
+        .replace(/[()]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(w => {
+          if (/^[a-zA-Z0-9_-]+$/.test(w)) return transliterateEnglishWordToThai(w);
+          return w;
+        })
+        .join(' ');
+    }
+
+    function generateThaiPhoneticForCode(text) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned) return 'บรรทัดเว้นว่าง';
+      const tokens = cleaned.match(/('[^']*'|"[^"]*"|\b[a-zA-Z_][a-zA-Z0-9_]*\b|\d+(?:\.\d+)?|>=|<=|<>|!=|:=|[=<>+\-*/&_.,])/g) || [];
+      const symbolPhonetics = {
+        '=': 'อี-ควอลส์',
+        ':=': 'โคลอน อี-ควอลส์',
+        '>=': 'เกรท-เทอร์ แดน ออร์ อี-ควอล ทู',
+        '<=': 'เลส แดน ออร์ อี-ควอล ทู',
+        '<>': 'น็อท อี-ควอล ทู',
+        '!=': 'น็อท อี-ควอล ทู',
+        '>': 'เกรท-เทอร์ แดน',
+        '<': 'เลส แดน',
+        '+': 'พลัส',
+        '-': 'ไม-นัส',
+        '*': 'สตาร์',
+        '/': 'สแลช',
+        '&': 'แอนด์',
+        '_': 'อัน-เดอร์-สกอร์',
+        '.': 'ด็อท',
+        ',': 'คอมม่า'
+      };
+      const parts = tokens.map(tk => {
+        const up = tk.toUpperCase();
+        if (tokenDictionary[up]) return tokenDictionary[up].phonetic;
+        if (symbolPhonetics[tk]) return symbolPhonetics[tk];
+        if (/^'[^']*'$/.test(tk) || /^"[^"]*"$/.test(tk)) {
+          return convertStringContentToThaiPhonetic(tk);
+        }
+        return transliterateEnglishWordToThai(tk);
+      });
+      return parts.join(' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function describeLineSmart(lineText) {
+      const trimmed = lineText.trim();
+      const upper = trimmed.toUpperCase();
+      const linePhonetic = generateThaiPhoneticForCode(trimmed);
+
+      if (!trimmed) {
+        return {
+          linePhonetic: 'บรรทัดเว้นว่าง',
+          partsList: [],
+          whatItDoes: 'บรรทัดเว้นว่าง (Blank Line) สำหรับเว้นวรรคสายตา',
+          usedWith: 'ใช้คั่นระหว่างบล็อกคำสั่งหรือบรรทัดโค้ด',
+          whyNeeded: 'ช่วยให้โค้ดอ่านง่าย แยกสัดส่วนชัดเจน ไม่ติดกันเป็นก้อนเดียว'
+        };
+      }
+      if (trimmed.startsWith('--') || trimmed.startsWith("'")) {
+        return {
+          linePhonetic: `คอม-เม้นท์: ${trimmed.replace(/^(--|')\s*/, '')}`,
+          partsList: [{ part: trimmed, phonetic: 'คอม-เม้นท์ (หมายเหตุ)', desc: 'ข้อความหมายเหตุ (Comment) ที่ตัวแปลภาษาจะข้ามไม่นำไปประมวลผล' }],
+          whatItDoes: 'บรรทัดคอมเมนต์ (Comment) ที่ตัวแปลภาษาหรือฐานข้อมูลจะข้ามไม่นำไปรัน',
+          worksWith: 'ทำงานร่วมกับเครื่องหมาย -- (SQL) หรือ \' (VBA) และข้อความอธิบายต่อท้าย',
+          usedWith: 'ใช้คั่นหรือกำกับคำอธิบายในไฟล์โค้ด',
+          whyNeeded: 'ใช้จดบันทึกอธิบายเหตุผลหรือคำเตือนให้ผู้พัฒนาหรือทีมงานอ่านเข้าใจง่าย'
+        };
+      }
+      if (/GETOPENFILENAME/i.test(trimmed)) {
+        const varMatch = trimmed.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=/);
+        const varName = varMatch ? varMatch[1] : 'FilePath';
+        const parts = [
+          { part: varName, phonetic: generateThaiPhoneticForCode(varName), desc: 'ตัวแปรสำหรับเก็บตำแหน่งและชื่อไฟล์ที่ผู้ใช้เลือก (หรือเก็บค่า False หากกด Cancel)' },
+          { part: '=', phonetic: 'อี-ควอลส์', desc: 'เครื่องหมายกำหนดค่า นำผลลัพธ์จากฝั่งขวามาเก็บไว้ในตัวแปรฝั่งซ้าย' },
+          { part: 'Application.GetOpenFilename', phonetic: 'แอป-พลิ-เค-ชั่น ด็อท เก็ท โอ-เพ่น ไฟล์-เนม', desc: 'คำสั่งเปิดหน้าต่าง Browse ของ Windows/Excel เพื่อให้ผู้ใช้คลิกเลือกไฟล์' }
+        ];
+        if (/FileFilter\s*:=/i.test(trimmed)) {
+          const ff = trimmed.match(/FileFilter\s*:=\s*"[^"]*"/i);
+          parts.push({ part: ff ? ff[0] : 'FileFilter:=...', phonetic: 'ไฟล์-ฟิล-เตอร์ โคลอน อี-ควอลส์ เท็กซ์ ไฟล์ส', desc: 'กำหนดตัวกรองให้แสดงเฉพาะนามสกุลไฟล์ที่ระบุในหน้าต่างเลือกไฟล์' });
+        }
+        if (/Title\s*:=/i.test(trimmed)) {
+          const tt = trimmed.match(/Title\s*:=\s*"[^"]*"/i);
+          parts.push({ part: tt ? tt[0] : 'Title:=...', phonetic: 'ไท-เทิล โคลอน อี-ควอลส์ ซี-เล็คท์ เท็กซ์ ไฟล์', desc: 'ตั้งชื่อหัวข้อด้านบนสุดของหน้าต่าง Browse เลือกไฟล์' });
+        }
+        if (/\s+_$/.test(trimmed)) {
+          parts.push({ part: '_', phonetic: 'อัน-เดอร์-สกอร์', desc: 'เครื่องหมายต่อคำสั่ง VBA ไปยังบรรทัดถัดไป (Line Continuation)' });
+        }
+        return {
+          linePhonetic,
+          partsList: parts,
+          whatItDoes: `เปิดหน้าต่าง Browse ให้ผู้ใช้เลือกไฟล์ แล้วนำตำแหน่งและชื่อไฟล์ที่ได้มาเก็บไว้ในตัวแปร ${varName}`,
+          worksWith: 'ทำงานร่วมกับหน้าต่างเลือกไฟล์ของโปรแกรม Excel และตัวแปรรับค่าเส้นทางไฟล์',
+          actualBehavior: `ระบบจะเด้งหน้าต่าง File Explorer ขึ้นมาให้ผู้ใช้เลือกไฟล์ เมื่อกด Open จะคืนค่าพาธเต็ม เช่น "D:\\data.txt" เข้าตัวแปร ${varName}`,
+          usedWith: 'ใช้กับงานนำเข้าไฟล์ข้อความ (.txt / .csv) หรือไฟล์ Excel อื่น ๆ',
+          whyNeeded: 'เพื่อให้ผู้ใช้เลือกไฟล์เองได้อิสระโดยไม่ต้องเขียนชื่อไฟล์ตายตัวลงในโค้ด'
+        };
+      }
+      if (/FileFilter\s*:=/i.test(trimmed)) {
+        const ff = trimmed.match(/FileFilter\s*:=\s*"[^"]*"/i);
+        const parts = [
+          { part: ff ? ff[0] : trimmed.replace(/\s*_$/, ''), phonetic: 'ไฟล์-ฟิล-เตอร์ โคลอน อี-ควอลส์ เท็กซ์ ไฟล์ส', desc: 'กำหนดตัวกรองให้หน้าต่างเลือกไฟล์แสดงเฉพาะไฟล์นามสกุลที่ระบุไว้' }
+        ];
+        if (/\s+_$/.test(trimmed)) {
+          parts.push({ part: '_', phonetic: 'อัน-เดอร์-สกอร์', desc: 'เครื่องหมายต่อคำสั่ง VBA ไปยังบรรทัดถัดไป' });
+        }
+        return {
+          linePhonetic,
+          partsList: parts,
+          whatItDoes: 'กำหนดตัวกรองนามสกุลไฟล์ (FileFilter) ให้หน้าต่างเลือกไฟล์แสดงเฉพาะประเภทที่ต้องการ',
+          worksWith: 'ทำงานร่วมกับพารามิเตอร์ของ Application.GetOpenFilename',
+          actualBehavior: 'กรองรายการไฟล์ในหน้าต่าง Browse ให้มองเห็นเฉพาะไฟล์ตามนามสกุลที่กำหนด',
+          usedWith: 'ใช้กับคำสั่ง Application.GetOpenFilename',
+          whyNeeded: 'ป้องกันผู้ใช้เผลอเลือกไฟล์ผิดประเภทเข้ามาประมวลผล'
+        };
+      }
+      if (/Title\s*:=/i.test(trimmed)) {
+        const tt = trimmed.match(/Title\s*:=\s*"[^"]*"/i);
+        const parts = [
+          { part: tt ? tt[0] : trimmed.replace(/\s*_$/, ''), phonetic: 'ไท-เทิล โคลอน อี-ควอลส์ ซี-เล็คท์ เท็กซ์ ไฟล์', desc: 'ตั้งชื่อหัวข้อหน้าต่างเลือกไฟล์ตามข้อความที่กำหนด' }
+        ];
+        if (/\s+_$/.test(trimmed)) {
+          parts.push({ part: '_', phonetic: 'อัน-เดอร์-สกอร์', desc: 'เครื่องหมายต่อคำสั่ง VBA ไปยังบรรทัดถัดไป' });
+        }
+        return {
+          linePhonetic,
+          partsList: parts,
+          whatItDoes: 'ตั้งข้อความหัวข้อ (Title) ที่แถบด้านบนของหน้าต่างเลือกไฟล์',
+          worksWith: 'ทำงานร่วมกับพารามิเตอร์ของ Application.GetOpenFilename',
+          actualBehavior: 'เปลี่ยนข้อความตรงแถบ Title Bar ของหน้าต่าง Browse ให้สื่อความหมายชัดเจน',
+          usedWith: 'ใช้กับคำสั่ง Application.GetOpenFilename',
+          whyNeeded: 'ช่วยให้ผู้ใช้รู้ทันทีว่าหน้าต่างนี้กำลังให้เลือกไฟล์อะไร'
+        };
+      }
+      if (upper.startsWith('SELECT')) {
+        const colsPart = trimmed.replace(/^SELECT\s+/i, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'SELECT', phonetic: 'ซี-เล็คท์', desc: 'คำสั่งเริ่มต้นสำหรับดึงข้อมูลจากฐานข้อมูล' },
+            { part: colsPart, phonetic: generateThaiPhoneticForCode(colsPart), desc: 'รายการคอลัมน์หรือฟังก์ชันคำนวณที่ต้องการแสดงในผลลัพธ์' }
+          ],
+          whatItDoes: 'ระบุคอลัมน์ ฟังก์ชัน หรือค่าที่ต้องการเลือกดึงมาแสดงในผลลัพธ์ (หรือใช้คู่กับ TOP / DISTINCT)',
+          worksWith: 'ทำงานร่วมกับรายการคอลัมน์, COUNT(*), SUM(...), AS ชื่อคอลัมน์ใหม่ และคำสั่ง FROM',
+          usedWith: 'ใช้กับตารางฐานข้อมูลเพื่อเลือกคอลัมน์หรือค่าคำนวณที่ต้องการ',
+          whyNeeded: 'เพื่อกำหนดว่าต้องการดูข้อมูลคอลัมน์ใดหรือค่าสรุปใดจากผลลัพธ์การสืบค้น'
+        };
+      }
+      if (upper.startsWith('FROM')) {
+        const tblPart = trimmed.replace(/^FROM\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'FROM', phonetic: 'ฟรอม', desc: 'คีย์เวิร์ดระบุแหล่งที่มาของตารางข้อมูล' },
+            { part: tblPart, phonetic: generateThaiPhoneticForCode(tblPart), desc: 'ชื่อตารางหลักที่ต้องการดึงข้อมูลมาใช้งาน' }
+          ],
+          whatItDoes: 'ระบุตารางข้อมูลหลักที่ต้องการดึงข้อมูลมาประมวลผล',
+          worksWith: 'ทำงานร่วมกับชื่อตารางฐานข้อมูล (เช่น employees), ชื่อย่อ (Alias) และคำสั่ง JOIN',
+          usedWith: 'ใช้กับตารางต้นทางของคำสั่ง SELECT / DELETE',
+          whyNeeded: 'เพื่อให้ฐานข้อมูลรู้ว่าแหล่งข้อมูลตั้งต้นอยู่ที่ตารางใด'
+        };
+      }
+      if (upper.startsWith('WHERE')) {
+        const condPart = trimmed.replace(/^WHERE\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'WHERE', phonetic: 'แวร์', desc: 'คำสั่งระบุเงื่อนไขคัดกรองแถวข้อมูล' },
+            { part: condPart, phonetic: generateThaiPhoneticForCode(condPart), desc: 'เงื่อนไขที่ใช้ตรวจสอบแต่ละแถวว่าตรงตามเกณฑ์หรือไม่' }
+          ],
+          whatItDoes: 'กำหนดเงื่อนไขคัดกรองแถวข้อมูลเฉพาะแถวที่ตรงตามเกณฑ์ที่ระบุ',
+          worksWith: 'ทำงานร่วมกับแถวข้อมูลจาก FROM/JOIN, ตัวดำเนินการเปรียบเทียบ (=, >, <, >=, <=, LIKE, IN, BETWEEN) และ AND / OR',
+          usedWith: 'ใช้กับคอลัมน์ของตารางเพื่อกรองแถวดิบก่อนจัดกลุ่มหรือก่อนแก้ไข/ลบ',
+          whyNeeded: 'เพื่อดึงเฉพาะข้อมูลที่ต้องการใช้งานจริง ลดปริมาณข้อมูลและคัดแถวที่ไม่เกี่ยวข้องออก'
+        };
+      }
+      if (upper.startsWith('GROUP BY')) {
+        const grpPart = trimmed.replace(/^GROUP\s+BY\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'GROUP BY', phonetic: 'กรุ๊ป บาย', desc: 'คำสั่งยุบรวมแถวข้อมูลที่มีค่าเหมือนกันเข้าเป็นกลุ่ม' },
+            { part: grpPart, phonetic: generateThaiPhoneticForCode(grpPart), desc: 'คอลัมน์ที่ใช้เป็นเกณฑ์แบ่งกลุ่มข้อมูล' }
+          ],
+          whatItDoes: 'จัดกลุ่มแถวข้อมูลที่มีค่าในคอลัมน์ที่ระบุเหมือนกันให้อยู่เป็นกลุ่มเดียวกัน',
+          worksWith: 'ทำงานร่วมกับคอลัมน์แบ่งกลุ่ม และฟังก์ชันสรุปผลอย่าง COUNT(), SUM(), AVG(), MIN(), MAX()',
+          usedWith: 'ใช้กับข้อมูลที่ผ่าน FROM และ WHERE มาแล้ว เพื่อรวมยอดแยกเป็นกลุ่ม',
+          whyNeeded: 'เพื่อให้คำนวณยอดรวมหรือจำนวนแยกเป็นรายกลุ่ม เช่น รายแผนกหรือรายหมวดหมู่'
+        };
+      }
+      if (upper.startsWith('HAVING')) {
+        const havPart = trimmed.replace(/^HAVING\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'HAVING', phonetic: 'แฮฟ-วิ่ง', desc: 'คำสั่งกรองเฉพาะกลุ่มที่ผ่านเงื่อนไขหลังจัดกลุ่ม GROUP BY แล้ว' },
+            { part: havPart, phonetic: generateThaiPhoneticForCode(havPart), desc: 'เงื่อนไขตรวจสอบค่าสรุปของแต่ละกลุ่ม (เช่น COUNT(*) >= 2)' }
+          ],
+          whatItDoes: 'กรองกลุ่มผลลัพธ์ที่ผ่านการจัดกลุ่มและคำนวณค่าสรุปแล้ว เฉพาะกลุ่มที่ตรงเงื่อนไข',
+          worksWith: 'ทำงานร่วมกับกลุ่มที่ได้จาก GROUP BY และนิพจน์ฟังก์ชันสรุปผล เช่น COUNT(*) >= 3 หรือ SUM(salary) >= 50000',
+          usedWith: 'ใช้กับเงื่อนไขระดับกลุ่มหลัง GROUP BY (ก่อน SELECT และ ORDER BY)',
+          whyNeeded: 'ใช้กรองระดับ "กลุ่ม" หลังจัดกลุ่ม (ต่างจาก WHERE ที่กรองแถวดิบก่อนจัดกลุ่ม)'
+        };
+      }
+      if (upper.startsWith('ORDER BY')) {
+        const ordPart = trimmed.replace(/^ORDER\s+BY\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'ORDER BY', phonetic: 'ออร์-เดอร์ บาย', desc: 'คำสั่งจัดเรียงลำดับแถวผลลัพธ์' },
+            { part: ordPart, phonetic: generateThaiPhoneticForCode(ordPart), desc: 'คอลัมน์และทิศทางการเรียงลำดับ (ASC น้อยไปมาก / DESC มากไปน้อย)' }
+          ],
+          whatItDoes: 'เรียงลำดับแถวผลลัพธ์ตามคอลัมน์ที่ระบุ จากน้อยไปมาก (ASC) หรือมากไปน้อย (DESC)',
+          worksWith: 'ทำงานร่วมกับชุดผลลัพธ์ที่ได้จาก SELECT, ชื่อคอลัมน์หรือชื่อ Alias และคำสั่ง ASC / DESC',
+          usedWith: 'ใช้กับคอลัมน์หรือค่าที่ต้องการจัดลำดับก่อนส่งผลลัพธ์ออก',
+          whyNeeded: 'เพื่อให้ผลลัพธ์เรียงลำดับตามความสำคัญ เช่น ยอดเงินสูงสุดหรือวันที่ล่าสุดอยู่ด้านบน'
+        };
+      }
+      if (upper.startsWith('INSERT INTO')) {
+        const insPart = trimmed.replace(/^INSERT\s+INTO\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'INSERT INTO', phonetic: 'อิน-เสิร์ท อิน-ทู', desc: 'คำสั่งเพิ่มแถวข้อมูลใหม่ลงในตาราง' },
+            { part: insPart, phonetic: generateThaiPhoneticForCode(insPart), desc: 'ชื่อตาราง รายชื่อคอลัมน์ และค่าข้อมูลใน VALUES (...)' }
+          ],
+          whatItDoes: 'เพิ่มแถวข้อมูลใหม่เข้าไปในตารางฐานข้อมูลตามคอลัมน์และค่าที่กำหนด',
+          worksWith: 'ทำงานร่วมกับตารางเป้าหมาย, รายชื่อคอลัมน์ในวงเล็บ และชุดค่าใน VALUES (...)',
+          usedWith: 'ใช้กับตารางฐานข้อมูลเพื่อบันทึกแถวข้อมูลใหม่',
+          whyNeeded: 'ใช้บันทึกข้อมูลรายการใหม่เข้าระบบฐานข้อมูล'
+        };
+      }
+      if (upper.startsWith('UPDATE')) {
+        const updPart = trimmed.replace(/^UPDATE\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'UPDATE', phonetic: 'อัป-เดท', desc: 'คำสั่งแก้ไขข้อมูลที่มีอยู่เดิมในตาราง' },
+            { part: updPart, phonetic: generateThaiPhoneticForCode(updPart), desc: 'ชื่อตาราง คอลัมน์ที่ต้องการเปลี่ยนค่า (SET) และเงื่อนไขแถวเป้าหมาย (WHERE)' }
+          ],
+          whatItDoes: 'แก้ไขปรับปรุงค่าของคอลัมน์ในแถวข้อมูลที่มีอยู่แล้วในตาราง',
+          worksWith: 'ทำงานร่วมกับตารางเป้าหมาย, SET คอลัมน์ = ค่าใหม่ และเงื่อนไข WHERE เพื่อจำกัดแถวที่จะแก้',
+          usedWith: 'ใช้กับข้อมูลที่มีอยู่แล้วในตาราง (ควรใช้คู่กับ WHERE เสมอ)',
+          whyNeeded: 'ใช้เปลี่ยนค่าข้อมูลเก่าให้เป็นข้อมูลปัจจุบันโดยไม่ต้องสร้างแถวใหม่'
+        };
+      }
+      if (upper.startsWith('DELETE')) {
+        const delPart = trimmed.replace(/^DELETE\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'DELETE', phonetic: 'ดี-ลีท', desc: 'คำสั่งลบแถวข้อมูลออกจากตาราง' },
+            { part: delPart, phonetic: generateThaiPhoneticForCode(delPart), desc: 'ชื่อตาราง (FROM) และเงื่อนไขระบุแถวที่จะลบ (WHERE)' }
+          ],
+          whatItDoes: 'ลบแถวข้อมูลออกจากตารางตามเงื่อนไขที่กำหนด',
+          worksWith: 'ทำงานร่วมกับ FROM ชื่อตาราง และเงื่อนไข WHERE ที่ระบุแถวเป้าหมาย',
+          usedWith: 'ใช้กับแถวข้อมูลในตารางที่ต้องการลบออก',
+          whyNeeded: 'ใช้ลบข้อมูลที่ไม่ต้องการหรือข้อมูลทดสอบออกจากฐานข้อมูล (ควรระวังเงื่อนไข WHERE เสมอ)'
+        };
+      }
+      if (/\b(INNER\s+JOIN|LEFT\s+JOIN|RIGHT\s+JOIN|JOIN)\b/i.test(trimmed)) {
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'JOIN', phonetic: 'จอยน์', desc: 'คำสั่งเชื่อมตารางรองเข้ากับตารางหลัก' },
+            { part: trimmed, phonetic: linePhonetic, desc: 'ระบุประเภทการเชื่อม (INNER/LEFT) และชื่อตารางที่นำมาเชื่อม' }
+          ],
+          whatItDoes: 'เชื่อมตารางอื่นเข้ากับตารางหลักเพื่อดึงข้อมูลที่สัมพันธ์กันมาแสดงร่วมกัน',
+          worksWith: 'ทำงานร่วมกับตารางหลักจาก FROM, ชื่อตารางที่นำมาเชื่อม และคีย์เวิร์ด ON',
+          usedWith: 'ใช้กับตารางที่มีคีย์เชื่อมโยงกัน เช่น รหัสแผนกหรือรหัสลูกค้า',
+          whyNeeded: 'ช่วยให้รวมข้อมูลจากหลายตารางที่แยกเก็บตามหลักฐานข้อมูลเชิงสัมพันธ์ได้'
+        };
+      }
+      if (/^\s*ON\b/i.test(trimmed)) {
+        const onPart = trimmed.replace(/^ON\s+/i, '').replace(/;$/, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'ON', phonetic: 'ออน', desc: 'คีย์เวิร์ดกำหนดเงื่อนไขการจับคู่คอลัมน์ระหว่าง 2 ตาราง' },
+            { part: onPart, phonetic: generateThaiPhoneticForCode(onPart), desc: 'คู่คอลัมน์คีย์ที่ใช้เชื่อมข้อมูลให้ตรงกัน' }
+          ],
+          whatItDoes: 'ระบุเงื่อนไขการจับคู่คอลัมน์ระหว่างตารางที่นำมา JOIN กัน',
+          worksWith: 'ทำงานร่วมกับคอลัมน์ของตารางซ้ายและตารางขวา เช่น ตาราง1.รหัส = ตาราง2.รหัส',
+          usedWith: 'ใช้กับคำสั่ง JOIN เพื่อจับคู่แถวข้อมูลให้ตรงกัน',
+          whyNeeded: 'เพื่อให้ฐานข้อมูลรู้ว่าแถวใดของตารางหนึ่งสอดคล้องกับแถวใดของอีกตารางหนึ่ง'
+        };
+      }
+      if (/^(PUBLIC\s+|PRIVATE\s+)?(SUB|FUNCTION)\b/i.test(trimmed)) {
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'Sub / Function', phonetic: 'ซับ / ฟัง-ก์-ชั่น', desc: 'คำสั่งเปิดบล็อกชุดคำสั่งย่อยใน VBA' },
+            { part: trimmed, phonetic: linePhonetic, desc: 'ชื่อชุดคำสั่งและวงเล็บรับพารามิเตอร์' }
+          ],
+          whatItDoes: 'ประกาศเริ่มต้น Sub หรือ Function ใน VBA พร้อมชื่อและพารามิเตอร์ (ถ้ามี)',
+          worksWith: 'ทำงานร่วมกับชื่อฟังก์ชัน/ซับ, รายการพารามิเตอร์ในวงเล็บ และปิดท้ายด้วย End Sub / End Function',
+          usedWith: 'ใช้กับบล็อกคำสั่ง VBA และผู้เรียกใช้งานหรือปุ่มกด',
+          whyNeeded: 'ใช้จัดระเบียบชุดคำสั่ง VBA ให้เรียกใช้งานซ้ำหรือกดรันได้เป็นสัดส่วน'
+        };
+      }
+      if (/^END\s+(SUB|FUNCTION|IF|SELECT)\b/i.test(trimmed)) {
+        return {
+          linePhonetic,
+          partsList: [
+            { part: trimmed, phonetic: linePhonetic, desc: 'คำสั่งปิดขอบเขตของบล็อกคำสั่งใน VBA ให้สมบูรณ์' }
+          ],
+          whatItDoes: 'ปิดบล็อกคำสั่งของ Sub, Function, If หรือ Select Case ใน VBA',
+          worksWith: 'ทำงานคู่กับคำสั่งเปิดบล็อกที่สอดคล้องกันด้านบน',
+          usedWith: 'ใช้ปิดขอบเขตบล็อกคำสั่งในโมดูลหรือฟอร์ม VBA',
+          whyNeeded: 'เพื่อกำหนดขอบเขตสิ้นสุดของบล็อกคำสั่งให้ถูกต้องตามไวยากรณ์ VBA'
+        };
+      }
+      if (/^DIM\b/i.test(trimmed)) {
+        const dimMatch = trimmed.match(/^Dim\s+([a-zA-Z0-9_,\s]+)\s+As\s+([a-zA-Z0-9_]+)/i);
+        const parts = dimMatch ? [
+          { part: 'Dim', phonetic: 'ดิม', desc: 'คำสั่งประกาศจองตัวแปรในหน่วยความจำของ VBA' },
+          { part: dimMatch[1].trim(), phonetic: generateThaiPhoneticForCode(dimMatch[1].trim()), desc: 'ชื่อตัวแปรที่ตั้งขึ้นเพื่อเก็บข้อมูล' },
+          { part: `As ${dimMatch[2]}`, phonetic: `แอส ${generateThaiPhoneticForCode(dimMatch[2])}`, desc: `กำหนดชนิดข้อมูลของตัวแปรเป็น ${dimMatch[2]}` }
+        ] : [{ part: trimmed, phonetic: linePhonetic, desc: 'ประกาศตัวแปรและชนิดข้อมูลใน VBA' }];
+        return {
+          linePhonetic,
+          partsList: parts,
+          whatItDoes: 'ประกาศตัวแปรและชนิดข้อมูลเพื่อจองพื้นที่เก็บค่าในหน่วยความจำของ VBA',
+          worksWith: 'ทำงานร่วมกับชื่อตัวแปร และชนิดข้อมูล เช่น String, Long, Date, Boolean, Variant, Object',
+          usedWith: 'ใช้กับหน่วยความจำของ VBA เพื่อเก็บค่าชั่วคราวหรืออ็อบเจกต์ระหว่างรันโค้ด',
+          whyNeeded: 'ช่วยให้จัดการค่าในโค้ดได้เป็นระเบียบและลดข้อผิดพลาดจากชนิดข้อมูลไม่ตรงกัน'
+        };
+      }
+      if (/^SET\b/i.test(trimmed)) {
+        const setPart = trimmed.replace(/^Set\s+/i, '');
+        return {
+          linePhonetic,
+          partsList: [
+            { part: 'Set', phonetic: 'เซ็ท', desc: 'คำสั่งบังคับของ VBA สำหรับกำหนดอ็อบเจกต์ให้กับตัวแปร' },
+            { part: setPart, phonetic: generateThaiPhoneticForCode(setPart), desc: 'ชื่อตัวแปรอ็อบเจกต์และอ็อบเจกต์ปลายทางที่สร้างหรืออ้างอิง' }
+          ],
+          whatItDoes: 'กำหนดค่าอ้างอิงอ็อบเจกต์ (Object) ให้กับตัวแปรใน VBA',
+          worksWith: 'ทำงานร่วมกับตัวแปร Object, เครื่องหมาย = และอ็อบเจกต์หรือ CreateObject(...) หรือ Nothing',
+          usedWith: 'ใช้กับอ็อบเจกต์ เช่น Connection, Recordset, Command หรือ Worksheet',
+          whyNeeded: 'ใน VBA การกำหนดค่าให้อ็อบเจกต์ต้องใช้คำว่า Set นำหน้าเสมอ'
+        };
+      }
+      if (/\.OPEN\b/i.test(trimmed)) {
+        return {
+          linePhonetic,
+          partsList: [
+            { part: '.Open', phonetic: 'ด็อท โอ-เพ่น', desc: 'เมธอดสั่งเปิดการเชื่อมต่อฐานข้อมูลหรือเปิดชุดข้อมูล Recordset' },
+            { part: trimmed, phonetic: linePhonetic, desc: 'ระบุ Connection String ที่อยู่ไฟล์หรือคำสั่ง SQL ที่ต้องการเปิดใช้งาน' }
+          ],
+          whatItDoes: 'สั่งเปิดการเชื่อมต่อฐานข้อมูล (.Open) หรือเปิด Recordset เพื่ออ่านข้อมูล',
+          worksWith: 'ทำงานร่วมกับ Connection String ที่ระบุที่อยู่ไฟล์ (.accdb/.mdb) หรือคำสั่ง SQL และอ็อบเจกต์ Connection',
+          actualBehavior: 'โค้ดจะวิ่งไปตามเส้นทางไฟล์ (เช่น ThisWorkbook.Path & "\\Database1.accdb") แล้วเรียกไดรเวอร์เปิดไฟล์ฐานข้อมูลขึ้นมาพร้อมใช้งาน (อาจสร้างไฟล์ล็อกชั่วคราว .laccdb ขณะเปิด)',
+          usedWith: 'ใช้กับไฟล์ฐานข้อมูล Access (.accdb) หรือชุดข้อมูล Recordset',
+          whyNeeded: 'เพื่อเปิดช่องทางสื่อสารกับไฟล์ฐานข้อมูลจริงก่อนส่งคำสั่งหรือดึงข้อมูล'
+        };
+      }
+      if (/\.EXECUTE\b/i.test(trimmed)) {
+        return {
+          linePhonetic,
+          partsList: [
+            { part: '.Execute', phonetic: 'ด็อท เอ็ก-ซี-คิวท์', desc: 'เมธอดสั่งรันคำสั่ง SQL หรือ ADODB.Command ลงสู่ฐานข้อมูล' },
+            { part: trimmed, phonetic: linePhonetic, desc: 'คำสั่งที่ส่งไปประมวลผลในฐานข้อมูลจริง' }
+          ],
+          whatItDoes: 'สั่งประมวลผลคำสั่ง SQL หรือ ADODB.Command ลงสู่ฐานข้อมูล',
+          worksWith: 'ทำงานร่วมกับสตริงคำสั่ง SQL (เช่น INSERT, UPDATE, DELETE) หรืออ็อบเจกต์ Command และ Connection',
+          actualBehavior: 'โค้ดจะส่งคำสั่ง SQL ข้ามสายเชื่อมต่อเข้าไปยังเอนจินของฐานข้อมูล เพื่อวิ่งไปแทรก แก้ไข หรือลบแถวข้อมูลในตารางจริงทันที',
+          usedWith: 'ใช้กับตารางข้อมูลในฐานข้อมูลเพื่อเพิ่ม แก้ไข หรือลบข้อมูลจริง',
+          whyNeeded: 'เพื่อให้คำสั่งเปลี่ยนแปลงข้อมูลหรือคำสั่ง Command ทำงานจริงในฐานข้อมูล'
+        };
+      }
+      if (/\.CLOSE\b/i.test(trimmed)) {
+        return {
+          linePhonetic,
+          partsList: [
+            { part: '.Close', phonetic: 'ด็อท โคลส', desc: 'เมธอดปิดการเชื่อมต่อฐานข้อมูลหรือปิด Recordset เมื่อเลิกใช้งาน' }
+          ],
+          whatItDoes: 'สั่งปิดการเชื่อมต่อฐานข้อมูลหรือ Recordset หลังใช้งานเสร็จ',
+          worksWith: 'ทำงานร่วมกับอ็อบเจกต์ Connection หรือ Recordset ที่เปิดใช้งานอยู่',
+          actualBehavior: 'โค้ดจะตัดการเชื่อมต่อกับไฟล์ฐานข้อมูล ปิดสตรีมข้อมูล และปล่อยไฟล์ให้พ้นจากสถานะกำลังถูกใช้งานอยู่',
+          usedWith: 'ใช้กับสายเชื่อมต่อฐานข้อมูลหรือ Recordset ที่เปิดไว้',
+          whyNeeded: 'เพื่อคืนทรัพยากรระบบและป้องกันการล็อกไฟล์ฐานข้อมูลค้าง'
+        };
+      }
+
+      // Dynamic token breakdown for any other line
+      const lineTokens = trimmed.match(/([a-zA-Z_][a-zA-Z0-9_.]*\s*:=\s*"[^"]*"|[a-zA-Z_][a-zA-Z0-9_.]*|'[^']*'|"[^"]*"|>=|<=|<>|!=|=|_)/g) || [];
+      const dynamicParts = [];
+      const seenPart = new Set();
+      for (const p of lineTokens) {
+        if (!seenPart.has(p)) {
+          seenPart.add(p);
+          const cleanKey = p.split(':=')[0].split('.').pop().toUpperCase();
+          const info = tokenDictionary[cleanKey];
+          dynamicParts.push({
+            part: p,
+            phonetic: info ? info.phonetic : generateThaiPhoneticForCode(p),
+            desc: info ? info.purpose : `ส่วนประกอบของคำสั่งในบรรทัดนี้ (${describeTokenSmart(p).role})`
+          });
+        }
+      }
+
+      return {
+        linePhonetic,
+        partsList: dynamicParts,
+        whatItDoes: `ประมวลผลคำสั่ง/นิพจน์ในบรรทัด: "${trimmed}"`,
+        worksWith: 'ทำงานร่วมกับคำสั่ง ตัวแปร ฟังก์ชัน หรือค่าข้อมูลที่ปรากฏในบรรทัดนี้',
+        actualBehavior: `ระบบจะประเมินค่าหรือสั่งงานตามนิพจน์ "${trimmed}" บนข้อมูล/อ็อบเจกต์ที่เกี่ยวข้องในจังหวะที่โค้ดวิ่งมาถึงบรรทัดนี้`,
+        usedWith: 'ใช้กับข้อมูลหรืออ็อบเจกต์ที่เกี่ยวข้องในบริบทของโค้ด',
+        whyNeeded: 'ใช้ดำเนินตรรกะหรือส่งต่อค่าข้อมูลตามลำดับการทำงานของโปรแกรม'
+      };
+    }
+
+    function describeTokenSmart(rawToken) {
+      const upper = rawToken.toUpperCase();
+      if (tokenDictionary[upper]) {
+        return {
+          token: rawToken,
+          actualBehavior: `เมื่อโค้ดทำงาน คำว่า "${rawToken}" จะทำหน้าที่${tokenDictionary[upper].purpose}`,
+          ...tokenDictionary[upper]
+        };
+      }
+      if (/^\d+(\.\d+)?$/.test(rawToken)) {
+        return {
+          token: rawToken,
+          phonetic: `ตัวเลข ${rawToken}`,
+          role: 'ค่าคงที่ตัวเลข (Numeric Literal)',
+          worksWith: 'ทำงานร่วมกับเงื่อนไขเปรียบเทียบ นิพจน์คำนวณ หรือคอลัมน์ตัวเลข',
+          actualBehavior: `ใช้ค่าตัวเลข ${rawToken} เป็นค่าอ้างอิงในการเปรียบเทียบ คำนวณ หรือกำหนดค่าในตัวแปร/คอลัมน์`,
+          usedWith: 'เงื่อนไขเปรียบเทียบ การคำนวณ หรือค่าข้อมูลตัวเลข',
+          purpose: 'ระบุค่าตัวเลขคงที่สำหรับเปรียบเทียบ คำนวณ หรือบันทึกข้อมูล'
+        };
+      }
+      if (/^'[^']*'$/.test(rawToken) || /^"[^"]*"$/.test(rawToken)) {
+        return {
+          token: rawToken,
+          phonetic: `ข้อความ ${convertStringContentToThaiPhonetic(rawToken)}`,
+          role: 'ค่าคงที่ข้อความ (String Literal)',
+          worksWith: 'ทำงานร่วมกับเงื่อนไข WHERE, การต่อข้อความ หรือพารามิเตอร์รับค่า',
+          actualBehavior: `นำข้อความ ${rawToken} ไปใช้เป็นค่าสตริง เช่น ชื่อไฟล์ พาธ ชื่อแผนก หรือคำสั่ง SQL`,
+          usedWith: 'เงื่อนไข WHERE, การต่อข้อความ หรือค่าพารามิเตอร์',
+          purpose: 'ระบุค่าข้อความตัวอักษรคงที่ตามที่ต้องการตรวจสอบหรือบันทึก'
+        };
+      }
+      if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(rawToken)) {
+        return {
+          token: rawToken,
+          phonetic: transliterateEnglishWordToThai(rawToken),
+          role: 'ชื่อระบุตัวตน (Identifier: ชื่อคอลัมน์ / ตาราง / ตัวแปร / ชื่อเล่น)',
+          worksWith: 'ทำงานร่วมกับคำสั่ง SQL หรือคำสั่ง VBA ที่อ้างอิงถึงชื่อนี้',
+          actualBehavior: `อ้างอิงถึงชื่อ "${rawToken}" เพื่ออ่านค่า เขียนค่า หรือชี้ไปยังคอลัมน์/ตาราง/ตัวแปรที่เกี่ยวข้องขณะรัน`,
+          usedWith: 'คำสั่ง SQL หรือคำสั่ง VBA ที่อ้างอิงถึงชื่อนี้',
+          purpose: 'ใช้เรียกชื่อคอลัมน์ ตาราง ตัวแปร ฟังก์ชัน หรือชื่อเล่น (Alias) ที่ผู้เขียนกำหนด'
+        };
+      }
+      return {
+        token: rawToken,
+        phonetic: generateThaiPhoneticForCode(rawToken) || 'สัญลักษณ์ในโค้ด',
+        role: 'ตัวดำเนินการ / เครื่องหมายไวยากรณ์ (Operator / Punctuation)',
+        worksWith: 'ทำงานร่วมกับคีย์เวิร์ด ตัวแปร หรือค่าข้อมูลรอบข้าง',
+        actualBehavior: `ใช้สัญลักษณ์ "${rawToken}" เพื่อเชื่อมนิพจน์ เปรียบเทียบค่า หรือแบ่งโครงสร้างคำสั่งให้ตัวแปลภาษาเข้าใจ`,
+        usedWith: 'คีย์เวิร์ด ตัวแปร หรือค่าข้อมูลรอบข้าง',
+        purpose: 'กำหนดโครงสร้างไวยากรณ์ การเปรียบเทียบ การจัดกลุ่ม หรือการจบคำสั่ง'
+      };
+    }
+
+    function analyzeCustomCode() {
+      const rawCode = document.getElementById('customCodeInput').value;
+      const resultsEl = document.getElementById('customAnalysisResults');
+
+      if (!rawCode.trim()) {
+        resultsEl.innerHTML = `
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
+            ⚠️ ยังไม่มีโค้ดให้วิเคราะห์ กรุณาวางโค้ดหรืออัปโหลดไฟล์ก่อน แล้วกด <strong>🔬 วิเคราะห์โค้ดทีละคำ•ทีละบรรทัด</strong>
+          </div>`;
+        return;
+      }
+
+      const lines = rawCode.split(/\r?\n/);
+      const lineItems = lines.map((lineText, idx) => ({
+        lineNo: idx + 1,
+        lineText,
+        ...describeLineSmart(lineText)
+      }));
+
+      // Extract unique meaningful tokens in order of appearance (including standalone _)
+      const rawTokens = rawCode.match(/('[^']*'|"[^"]*"|\b[a-zA-Z_][a-zA-Z0-9_]*\b|\d+(?:\.\d+)?|>=|<=|<>|!=|:=|[=<>+\-*/(),.;&])/g) || [];
+      const seenTokens = new Set();
+      const uniqueTokens = [];
+      for (const tk of rawTokens) {
+        const key = tk.toUpperCase();
+        if (!seenTokens.has(key) && !/^[,().;]$/.test(tk)) {
+          seenTokens.add(key);
+          uniqueTokens.push(describeTokenSmart(tk));
+        }
+      }
+
+      const summarySpeech = lineItems
+        .filter(l => l.lineText.trim() && !l.lineText.trim().startsWith('--') && !l.lineText.trim().startsWith("'"))
+        .slice(0, 5)
+        .map(l => `บรรทัดที่ ${l.lineNo}: ${l.whatItDoes} ทำงานร่วมกับ ${l.worksWith || l.usedWith}`)
+        .join(' ');
+
+      resultsEl.innerHTML = `
+        <!-- Summary Bar -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-emerald-400">✅ วิเคราะห์โค้ดเสร็จสมบูรณ์</div>
+              <div class="text-sm sm:text-base font-bold">
+                พบทั้งหมด <span class="text-amber-300">${lines.length} บรรทัด</span> และแยกคำ/คีย์เวิร์ดสำคัญได้ <span class="text-sky-300">${uniqueTokens.length} คำ</span>
+              </div>
+              <p class="text-xs text-slate-300">ดูคำอธิบายแบบทีละส่วน ทีละบรรทัดด้านล่าง และเจาะลึกแยกทีละคำในส่วนถัดไป</p>
+            </div>
+            <button type="button" onclick="speakThai('${summarySpeech.replace(/'/g, "\\'")}')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0 transition">
+              🔊 ฟังสรุปการทำงาน
+            </button>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+            <span class="font-bold text-amber-300">⚙️ การทำงานจริงเบื้องหลังของโค้ดนี้:</span> โค้ดนี้จะเริ่มทำงานตามลำดับบรรทัด โดยดึงค่า/พาธ/อ็อบเจกต์หรือเปิดไฟล์/การเชื่อมต่อที่ระบุ วิ่งไปอ่านหรือจัดการข้อมูลในตาราง/ตัวแปร/ชีตที่เกี่ยวข้อง แล้วส่งต่อผลลัพธ์ตามเงื่อนไขหรือคำสั่งที่เขียนไว้จนจบกระบวนการ
+          </div>
+        </div>
+
+        <!-- Part 1: Line-by-Line -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="border-b border-slate-200 pb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">1) อธิบายทีละส่วน & ทีละบรรทัด (${lines.length} บรรทัด)</span>
+            <h4 class="text-base sm:text-lg font-bold text-slate-900 mt-1">แต่ละบรรทัดอธิบายทีละส่วน ทำงานจริงอย่างไร และทำอะไรกับอะไร</h4>
+          </div>
+          <div class="space-y-3">
+            ${lineItems.map(item => `
+              <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-code text-xs font-bold">บรรทัดที่ ${item.lineNo}</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="speakThai('${(item.linePhonetic || '').replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                      🔊 อ่านคำอ่านโค้ด
+                    </button>
+                    <button type="button" onclick="speakThai('บรรทัดที่ ${item.lineNo} ${(item.partsList || []).map(p => `${p.phonetic || p.part} คือ ${p.desc}`).join(' ').replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                      🔊 อ่านอธิบายทีละส่วน
+                    </button>
+                  </div>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-3 rounded-xl overflow-x-auto leading-relaxed">${highlightCode(item.lineText || ' ')}</pre>
+                <div class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-100 px-3 py-2 rounded-xl">
+                  🗣️ <strong>คำอ่านไทยทั้งบรรทัด:</strong> <span class="text-indigo-700">${item.linePhonetic || '-'}</span>
+                </div>
+                ${item.partsList && item.partsList.length ? `
+                  <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3 space-y-1.5">
+                    <div class="text-xs font-bold text-indigo-950">📌 อธิบายทีละส่วน (พร้อมคำอ่านไทย):</div>
+                    <ul class="space-y-1.5 text-xs text-slate-800">
+                      ${item.partsList.map(p => `
+                        <li class="leading-relaxed">
+                          <code class="px-1.5 py-0.5 rounded bg-white border border-indigo-200 font-code font-bold text-indigo-900">${p.part}</code>
+                          ${p.phonetic ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">[อ่านว่า: ${p.phonetic}]</span>` : ''}
+                          <span class="font-bold text-indigo-700"> คือ </span>
+                          <span>${p.desc}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2 text-xs text-slate-700">
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-slate-900 mb-0.5">ทำหน้าที่อะไร:</div>
+                    <div>${item.whatItDoes}</div>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-amber-900 mb-0.5">การทำงานจริงเบื้องหลัง:</div>
+                    <div>${item.actualBehavior || item.whatItDoes}</div>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-sky-900 mb-0.5">ทำงานกับอะไร:</div>
+                    <div>${item.worksWith || item.usedWith}</div>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 mb-0.5">ใช้กับอะไร:</div>
+                    <div>${item.usedWith}</div>
+                  </div>
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-emerald-900 mb-0.5">ใช้เพื่ออะไร:</div>
+                    <div>${item.whyNeeded}</div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Part 2: Word-by-Word -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="border-b border-slate-200 pb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">2) แกะทีละคำ / คีย์เวิร์ด / ตัวแปร (${uniqueTokens.length} คำ)</span>
+            <h4 class="text-base sm:text-lg font-bold text-slate-900 mt-1">รายละเอียดของแต่ละคำ คำอ่านไทย การทำงานจริง ทำอะไรกับอะไร และเพื่ออะไร</h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${uniqueTokens.map(tk => `
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+                <div class="space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <code class="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 font-code text-xs font-bold break-all">${tk.token}</code>
+                    <button type="button" onclick="speakThai('${tk.phonetic.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-semibold transition shrink-0">
+                      🔊 ชายไทย
+                    </button>
+                  </div>
+                  <div class="text-xs font-semibold text-indigo-700">🗣️ คำอ่าน: ${tk.phonetic}</div>
+                  <div class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 inline-block px-2 py-0.5 rounded-md">${tk.role}</div>
+                </div>
+                <div class="space-y-1 text-xs text-slate-700 pt-1 border-t border-slate-200/80">
+                  <div><span class="font-bold text-amber-900">การทำงานจริง:</span> ${tk.actualBehavior || tk.purpose}</div>
+                  <div><span class="font-bold text-sky-900">ทำงานกับอะไร:</span> ${tk.worksWith || tk.usedWith}</div>
+                  <div><span class="font-bold text-slate-900">ใช้กับอะไร:</span> ${tk.usedWith}</div>
+                  <div><span class="font-bold text-emerald-900">เพื่ออะไร:</span> ${tk.purpose}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
   </script>
 </body>
 </html>
